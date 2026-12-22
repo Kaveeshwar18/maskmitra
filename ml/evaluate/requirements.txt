@@ -1,0 +1,5 @@
+# For the comparison, in its own environment, so the app keeps its own versions:
+#   python3.12 -m venv .venv && .venv/bin/pip install -r evaluate/requirements.txt
+-r ../../backend/requirements.txt
+presidio-analyzer==2.2.366
+https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl

@@ -1,0 +1,129 @@
+"""The exam of Phase 8: are the messages fair, and is the counting right? All data is fake."""
+
+import sys
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+sys.path += [str(Path(__file__).parents[2] / "ml" / "evaluate")]
+
+from measure import Result, false_alarms, leaks, merge, ordinary_text_hidden, score_type
+from messages import MARK, load, problems, read_marks
+
+# --- The messages ------------------------------------------------------------------------------
+
+
+def test_the_exam_has_the_promised_messages() -> None:
+    messages = load()
+    assert [message["id"] for message in messages] == list(range(1, 501))
+    assert len({message["message"] for message in messages}) == 500
+    styles = Counter(message["style"] for message in messages)
+    languages = Counter(message["language"] for message in messages)
+    assert min(styles["misspelled"], styles["odd spacing"]) >= 30
+    assert min(languages["english"], languages["hinglish"]) >= 150
+    kinds = [{kind for kind, _ in MARK.findall(message["message"])} for message in messages]
+    assert sum(found <= {"PLACE"} for found in kinds) >= 100  # nothing private in them
+
+
+def test_the_exam_shares_nothing_with_the_training() -> None:
+    assert {m["id"]: found for m in load() if (found := problems(m["message"]))} == {}
+
+
+@pytest.mark.parametrize(
+    "message, problem",
+    [
+        ("thanks, [NAME Rahul Zed]", "the name rahul"),
+        ("[ADDRESS 5 MG Road, Satna]", "mg road is in the training"),
+        ("so mera naam [NAME Zed] hai", "mera naam {name} hai"),
+        ("call [PHNE 98765 43210]", "unknown mark"),
+    ],
+)
+def test_a_message_that_is_not_allowed_is_noticed(message: str, problem: str) -> None:
+    assert problem in " ".join(problems(message))
+
+
+def test_marks_become_positions() -> None:
+    text, spans = read_marks("hi [NAME Zed], key [API_KEY ab~~cd]!")
+    assert text == "hi Zed, key abcd!"
+    assert [(text[start:end], kind) for start, end, kind in spans] == [
+        ("Zed", "NAME"),
+        ("abcd", "API_KEY"),
+    ]
+
+
+# --- The counting ------------------------------------------------------------------------------
+
+
+def result(marked: str, *found: tuple[str, str]) -> Result:
+    """found: the text that a system hid, and what it took it for."""
+    text, answers = read_marks(marked)
+    spans = [(text.index(part), text.index(part) + len(part), kind) for part, kind in found]
+    return Result(text, answers, spans)
+
+
+def test_half_a_number_counts_as_half() -> None:
+    half = result("call [PHONE 98765 43210] now", ("98765", "PHONE"))
+    score = score_type([half], "PHONE")
+    assert (score["recall"], score["precision"], round(score["f1"], 2)) == (0.5, 1.0, 0.67)
+
+    too_much = result("call [PHONE 98765 43210] now", ("call 98765 43210 now", "PHONE"))
+    score = score_type([too_much], "PHONE")
+    assert (score["recall"], round(score["precision"], 2)) == (1.0, 0.59)  # 10 of 17
+
+
+def test_every_item_counts_the_same_whether_long_or_short() -> None:
+    long = result("[ADDRESS 12 Very Long Lane, Behind The Old Mill, Satna]")
+    short = result("[ADDRESS 5 A Lane]", ("5 A Lane", "ADDRESS"))
+    assert score_type([long, short], "ADDRESS")["recall"] == 0.5
+
+
+def test_the_wrong_type_is_wrong_but_not_a_leak() -> None:
+    confused = result("[AADHAAR 9999 1111 2222]", ("9999 1111 2222", "PHONE"))
+    assert score_type([confused], "AADHAAR")["recall"] == 0
+    assert score_type([confused], "PHONE")["precision"] == 0
+    assert leaks([confused])["messages_with_a_leak"] == 0
+    assert false_alarms([confused])["wrong_detections"] == 0
+
+
+def test_leaks_are_counted_per_message() -> None:
+    clean = result("[NAME Zed] [NAME Yan]", ("Zed", "NAME"), ("Yan", "NAME"))
+    partly = result("[NAME Zed] [NAME Yan]", ("Ze", "NAME"), ("Yan", "NAME"))
+    completely = result("[NAME Zed] [NAME Yan]", ("Zed", "DATE_TIME"))
+    nothing_private = result("hello [PLACE Pune]")
+    count = leaks([clean, partly, completely, nothing_private])
+    assert count["messages_with_private_data"] == 3
+    assert count["messages_with_a_leak"] == 2
+    assert count["messages_with_a_completely_visible_item"] == 1
+
+
+def test_a_place_alone_is_neutral_as_an_address_but_wrong_as_a_person() -> None:
+    as_address = result("rain in [PLACE Pune]", ("Pune", "ADDRESS"))
+    as_person = result("rain in [PLACE Pune]", ("Pune", "NAME"))
+    assert false_alarms([as_address])["wrong_detections"] == 0
+    assert score_type([as_address], "ADDRESS")["finds"] == 0
+    assert false_alarms([as_person])["wrong_detections"] == 1
+
+
+def test_other_private_numbers_are_neutral() -> None:
+    account = result("a/c [OTHER 9876543210]", ("9876543210", "PHONE"))
+    assert false_alarms([account]) == {
+        "wrong_detections": 0,
+        "messages_without_private_data": 0,  # and not an example of a harmless message either
+        "of_these_with_a_wrong_detection": 0,
+        "share": 0.0,
+    }
+
+
+def test_types_that_we_do_not_have_are_not_called_wrong() -> None:
+    date = result("meet on 4 May", ("4 May", "DATE_TIME"))
+    assert false_alarms([date])["wrong_detections"] == 0
+    assert ordinary_text_hidden([date]) == 0.4  # but the text is gone: 4 of 10 letters
+
+
+def test_overlapping_finds_count_once() -> None:
+    assert merge([(5, 9, "NAME"), (0, 6, "NAME"), (5, 9, "PHONE"), (9, 12, "NAME")]) == [
+        (0, 9, "NAME"),
+        (9, 12, "NAME"),
+        (5, 9, "PHONE"),
+    ]
