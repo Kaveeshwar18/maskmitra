@@ -15,12 +15,16 @@ import { SavedChats } from "./SavedChats";
 import { TurnView } from "./TurnView";
 import { Wordmark } from "./Wordmark";
 
-type Props = { firstChats: SavedChat[]; onLoggedOut: () => void };
+type Props = {
+  firstChats: SavedChat[];
+  onLoggedOut: () => void;
+  onDashboard?: () => void; // only for admins
+};
 
 const HEADER_BUTTON =
-  "h-10 rounded-md px-3 font-medium hover:bg-line active:bg-line/60 pointer-coarse:h-12";
+  "h-10 rounded-md px-2 font-medium whitespace-nowrap hover:bg-line active:bg-line/60 pointer-coarse:h-12 md:px-3";
 
-export function ChatPage({ firstChats, onLoggedOut }: Props) {
+export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
   const [chat, tell] = useReducer(updateChat, EMPTY_CHAT);
   const [chats, setChats] = useState(firstChats);
   const [problem, setProblem] = useState("");
@@ -88,7 +92,7 @@ export function ChatPage({ firstChats, onLoggedOut }: Props) {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-7xl flex-col px-4 md:px-6">
-      <header className="flex h-16 items-center">
+      <header className="flex min-h-16 flex-wrap items-center">
         <Wordmark />
         <div className="ml-auto flex items-center">
           <button
@@ -103,6 +107,11 @@ export function ChatPage({ firstChats, onLoggedOut }: Props) {
           {chat.turns.length > 0 && (
             <button type="button" onClick={startNew} className={HEADER_BUTTON}>
               New chat
+            </button>
+          )}
+          {onDashboard && (
+            <button type="button" onClick={onDashboard} className={HEADER_BUTTON}>
+              Dashboard
             </button>
           )}
           <button

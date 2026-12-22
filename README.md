@@ -11,8 +11,9 @@ again.
 | The AI replies | `Dear [EMAIL_1], we received your PAN [PAN_1].` |
 | You see | `Dear priya@example.com, we received your PAN ABCDE1234F.` |
 
-**Status:** phases 1 to 5 of 9 are done. You can log in, chat in the browser, and see side by side
-what you typed and what the AI saw. Chats are saved, with the real values encrypted. A fake AI is built in, so you can try it without a key. The connection
+**Status:** phases 1 to 6 of 9 are done. You can log in, chat in the browser, and see side by side
+what you typed and what the AI saw. Chats are saved, with the real values encrypted.
+Admins see a dashboard with counts only. A fake AI is built in, so you can try it without a key. The connection
 to a real AI, Groq, follows its documentation but has not been tried with a real key yet.
 
 ## Why
@@ -61,8 +62,8 @@ Passwords and API keys are removed for good. They are never stored and never put
 | 3. LLM connection | `/api/chat`, with a fake AI for testing and Groq as the real one | Done |
 | 4. Chat page | "What you typed" beside "What the AI saw" | Done |
 | 5. Database and login | User accounts, and real values stored encrypted | Done |
-| 6. Admin dashboard | Counts by type and by day, never messages | Next |
-| 7. Name and address model | A spaCy model trained on made-up sentences | Planned |
+| 6. Admin dashboard | Counts by type and by day, never messages | Done |
+| 7. Name and address model | A spaCy model trained on made-up sentences | Next |
 | 8. Evaluation | 500 labelled test messages, compared with Microsoft Presidio | Planned |
 | 9. Finish and publish | Docker, a deployment guide and a demo | Planned |
 
@@ -137,6 +138,7 @@ switch off your VPN.
   reads every column of every table and looks for private values.
 - You can reach only your own chats. The server checks it on every request, and somebody else's chat
   looks like one that does not exist.
+- Admins see counts only. A normal user who asks for them gets error 403.
 - Passwords are stored as Argon2 hashes, and the login cookie cannot be read by scripts.
 - Error replies and logs never contain the message.
 - The page shows AI replies as plain text, so a reply can never run code in it.

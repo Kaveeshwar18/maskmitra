@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.crypto import decrypt, encrypt, keyed_hash
 from app.db.engine import open_session
-from app.db.models import Conversation, DetectionEvent, Message, VaultEntry
+from app.db.models import CheckedMessage, Conversation, DetectionEvent, Message, VaultEntry
 from app.detection.base import Match
 from app.llm import base as llm
 from app.masking.vault import Vault, clean
@@ -73,6 +73,7 @@ def save_exchange(
                 for m in exchange
             )
             db.add_all(_encrypted_entry(conversation.id, *new) for new in vault.new)
+            db.add(CheckedMessage(user_id=user_id))
             db.add_all(
                 DetectionEvent(
                     user_id=user_id,

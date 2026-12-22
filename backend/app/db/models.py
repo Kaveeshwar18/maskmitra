@@ -64,8 +64,21 @@ class VaultEntry(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 
+class CheckedMessage(Base):
+    """One row for each message that was checked, without its text.
+
+    Counting the messages table instead would make the totals shrink when a chat is deleted.
+    """
+
+    __tablename__ = "checked_messages"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
 class DetectionEvent(Base):
-    """What was found, but never the value. Phase 6 counts these."""
+    """What was found, but never the value. The admin dashboard counts these."""
 
     __tablename__ = "detection_events"
 

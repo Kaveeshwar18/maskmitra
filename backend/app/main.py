@@ -10,7 +10,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.api import auth, chat, conversations, mask
+from app.api import admin, auth, chat, conversations, mask
 from app.core.crypto import make_key
 from app.core.safe_log import log_error, logger
 from app.core.settings import load_env_file
@@ -39,6 +39,7 @@ app = FastAPI(
     telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False},
 )
 app.include_router(auth.router)
+app.include_router(admin.router)
 app.include_router(mask.router)
 app.include_router(chat.router)
 app.include_router(conversations.router)

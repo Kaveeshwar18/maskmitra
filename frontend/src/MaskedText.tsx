@@ -1,7 +1,7 @@
 import { splitLabels } from "./labels";
 
 // The names are written out in full, because Tailwind only creates the classes it can read here.
-const COLOURS: Record<string, string> = {
+export const COLOURS: Record<string, string> = {
   AADHAAR: "bg-tape-aadhaar",
   PAN: "bg-tape-pan",
   PHONE: "bg-tape-phone",
@@ -11,6 +11,8 @@ const COLOURS: Record<string, string> = {
   NAME: "bg-tape-name",
   ADDRESS: "bg-tape-address",
   REMOVED: "bg-ink text-paper", // a black strip, because this value is gone for good
+  API_KEY: "bg-ink text-paper",
+  PASSWORD: "bg-ink text-paper",
 };
 
 /** Text as the AI saw it, with each label on its own colour of tape. */

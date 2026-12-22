@@ -51,6 +51,21 @@ def current_user(token: Annotated[str | None, Cookie(alias=COOKIE)] = None) -> U
 CurrentUser = Annotated[User, Depends(current_user)]
 
 
+def only_admins(user: CurrentUser) -> None:
+    if user.role != "admin":
+        raise HTTPException(403, "Only admins can open this.")
+
+
+class Account(BaseModel):
+    role: str
+
+
+@router.get("/me")
+def who_am_i(user: CurrentUser) -> Account:
+    """Tells the page whether to show the dashboard button. The server still checks every time."""
+    return Account(role=user.role)
+
+
 @router.post("/register", status_code=204)
 def register(credentials: Credentials, request: Request, response: Response) -> None:
     """Create an account with the role "user", and log in."""

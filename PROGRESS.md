@@ -7,8 +7,8 @@
 | 3 | LLM connection | Done, 22 December 2026 |
 | 4 | Chat page | Done, 22 December 2026 |
 | 5 | Database and login | Done, 22 December 2026 |
-| 6 | Admin dashboard | Next |
-| 7 | Name and address model | |
+| 6 | Admin dashboard | Done, 22 December 2026 |
+| 7 | Name and address model | Next |
 | 8 | Evaluation | |
 | 9 | Finish and publish | |
 
@@ -24,11 +24,12 @@ http://localhost:5173
 
 More:
 
-- Tests: `.venv/bin/pytest` in `backend` (279 pass, needs the database) and `npm test` in
-  `frontend` (26 pass)
+- Tests: `.venv/bin/pytest` in `backend` (293 pass, needs the database) and `npm test` in
+  `frontend` (31 pass)
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo: `.venv/bin/python demo.py` in `backend`
 - Create an admin: `.venv/bin/python create_admin.py` in `backend`
+- After getting a new version of the code: `.venv/bin/alembic upgrade head` in `backend`
 - Look into the database: `docker compose exec db psql -U maskmitra`
 - Stop the database: `docker compose stop`. The saved chats stay. `docker compose down -v` deletes
   them for good.
@@ -155,6 +156,27 @@ More:
 - There is no way yet to change or reset a password, or to delete an account.
 - In an old chat, a value typed in two styles shows in its first style, and removed passwords stay
   removed.
+
+## Phase 6: admin dashboard
+
+### Choices worth remembering
+
+- **The server decides who is an admin**, on every request. The page only hides the button.
+- **The answer has no room for text.** It holds numbers, days and the names of the types.
+- **Checked messages have their own small table**, with a user and a time but no text. Counting the
+  saved messages instead would make the totals shrink when somebody deletes a chat.
+- **A day starts at midnight in India**, not in UTC.
+- **All bars have one colour**, because their length shows the number. Only the names have the tape
+  colours, the same ones as in the chat.
+- **The chart library is loaded only for the dashboard**, so the chat stays light.
+
+### Known limits
+
+- Counts say something too. With a single user, the numbers are the numbers of that person.
+- A message counts once the AI has answered. Blocked and failed messages are not in the totals.
+- A wrong detection counts as hidden like a right one. Phase 8 measures how often that happens.
+- The type filter does not change "Messages checked", because a message has no type.
+- One view can cover at most 366 days.
 
 ## To do later
 

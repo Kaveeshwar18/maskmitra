@@ -12,6 +12,21 @@ export type SavedChat = { id: string; title: string; created_at: string };
 /** A saved message, as the AI saw it and with the real values put back. */
 export type SavedMessage = { role: string; masked_text: string; text: string };
 
+export type DayCount = { day: string; messages: number; items: number };
+
+/** The dashboard's numbers. There is no field for any text. */
+export type Stats = {
+  start: string;
+  end: string;
+  messages_checked: number;
+  items_hidden: number;
+  by_type: Record<string, number>;
+  by_day: DayCount[];
+};
+
+/** Empty means: not chosen, so the backend decides. */
+export type Filters = { start: string; end: string; type: string };
+
 /** A problem with a text that can be shown to the user. */
 export class ApiError extends Error {
   readonly status: number;
@@ -50,6 +65,15 @@ export function register(email: string, password: string): Promise<void> {
 
 export function logOut(): Promise<void> {
   return request("POST", "/api/auth/logout");
+}
+
+export function whoAmI(): Promise<{ role: string }> {
+  return request("GET", "/api/auth/me");
+}
+
+export function getStats(filters: Filters): Promise<Stats> {
+  const chosen = Object.entries(filters).filter(([, value]) => value !== "");
+  return request("GET", `/api/admin/stats?${new URLSearchParams(chosen)}`);
 }
 
 async function request<Answer>(method: string, path: string, body?: object): Promise<Answer> {
