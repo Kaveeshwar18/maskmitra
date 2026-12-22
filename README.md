@@ -11,7 +11,7 @@ again.
 | The AI replies | `Dear [EMAIL_1], we received your PAN [PAN_1].` |
 | You see | `Dear priya@example.com, we received your PAN ABCDE1234F.` |
 
-**Status:** phases 1 to 6 of 9 are done. You can log in, chat in the browser, and see side by side
+**Status:** phases 1 to 7 of 9 are done. You can log in, chat in the browser, and see side by side
 what you typed and what the AI saw. Chats are saved, with the real values encrypted.
 Admins see a dashboard with counts only. A fake AI is built in, so you can try it without a key. The connection
 to a real AI, Groq, follows its documentation but has not been tried with a real key yet.
@@ -49,7 +49,7 @@ flowchart TD
 | IFSC | `[IFSC_1]` | Bank branch codes |
 | API key | `[REMOVED_API_KEY]` | Known formats, and random text near words like "key" or "token" |
 | Password | `[REMOVED_PASSWORD]` | By the words around it, such as "password is" or "password hai" |
-| Name, address | `[NAME_1]`, `[ADDRESS_1]` | Planned for phase 7, with a trained model |
+| Name, address | `[NAME_1]`, `[ADDRESS_1]` | Our own small spaCy model, trained on made-up sentences |
 
 Passwords and API keys are removed for good. They are never stored and never put back.
 
@@ -63,8 +63,8 @@ Passwords and API keys are removed for good. They are never stored and never put
 | 4. Chat page | "What you typed" beside "What the AI saw" | Done |
 | 5. Database and login | User accounts, and real values stored encrypted | Done |
 | 6. Admin dashboard | Counts by type and by day, never messages | Done |
-| 7. Name and address model | A spaCy model trained on made-up sentences | Next |
-| 8. Evaluation | 500 labelled test messages, compared with Microsoft Presidio | Planned |
+| 7. Name and address model | A spaCy model trained on made-up sentences | Done |
+| 8. Evaluation | 500 labelled test messages, compared with Microsoft Presidio | Next |
 | 9. Finish and publish | Docker, a deployment guide and a demo | Planned |
 
 ## Folders
@@ -84,7 +84,12 @@ backend/
   create_admin.py
 frontend/
   src/           the chat page, in React
-ml/              phases 7 and 8
+  models/names/  the trained name and address model
+ml/
+  train/         word lists, sentence maker and training
+  evaluate/      scoring
+  data/          check sentences, written by hand
+  results.json   scores of the last training
 docker-compose.yml   the PostgreSQL database
 PROGRESS.md      status, choices made, and all known limits
 ```
@@ -150,7 +155,8 @@ switch off your VPN.
 
 - No detector finds everything. For example, a password in loose wording can get through, as in
   "she told me her password, butterfly".
-- Names and addresses reach the AI and the database as typed until phase 7, so use fake data only.
+- Names and addresses are found by a small model, which misses some and sometimes hides an ordinary
+  word. A missed name reaches the AI and the database as typed, so use fake data only.
 - Accuracy on realistic messages has not been measured yet. That is phase 8.
 - Masking lowers the risk, but it does not by itself make a company legally compliant.
 

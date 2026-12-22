@@ -8,8 +8,8 @@
 | 4 | Chat page | Done, 22 December 2026 |
 | 5 | Database and login | Done, 22 December 2026 |
 | 6 | Admin dashboard | Done, 22 December 2026 |
-| 7 | Name and address model | Next |
-| 8 | Evaluation | |
+| 7 | Name and address model | Done, 22 December 2026 |
+| 8 | Evaluation | Next |
 | 9 | Finish and publish | |
 
 ## How to run it
@@ -24,12 +24,15 @@ http://localhost:5173
 
 More:
 
-- Tests: `.venv/bin/pytest` in `backend` (293 pass, needs the database) and `npm test` in
+- Tests: `.venv/bin/pytest` in `backend` (309 pass, needs the database) and `npm test` in
   `frontend` (31 pass)
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo: `.venv/bin/python demo.py` in `backend`
 - Create an admin: `.venv/bin/python create_admin.py` in `backend`
 - After getting a new version of the code: `.venv/bin/alembic upgrade head` in `backend`
+- Train the name model again, about 3 minutes, from the `ml` folder. The first line only once:
+  `../backend/.venv/bin/pip install -r requirements.txt`
+  `../backend/.venv/bin/python train/train.py`
 - Look into the database: `docker compose exec db psql -U maskmitra`
 - Stop the database: `docker compose stop`. The saved chats stay. `docker compose down -v` deletes
   them for good.
@@ -56,7 +59,6 @@ More:
 
 ### Known limits
 
-- Names and addresses are visible until Phase 7.
 - Not in the list of types, so never hidden: bank account numbers, card numbers, PINs, OTPs and
   dates of birth.
 - Some passwords still get through: a plain word with loose wording (`she told me her password,
@@ -104,7 +106,7 @@ More:
   (error 401). The request follows the documentation, but no real answer has been seen.
 - Groq blocks some networks. With a VPN on, it refused the connection at first (error 403) and
   accepted it later.
-- Names, addresses and everything else on the Phase 1 list of limits reach the AI as typed.
+- Everything on the lists of limits of Phase 1 and Phase 7 reaches the AI as typed.
 - The AI sees the latest 20 messages of a conversation, not older ones.
 
 ## Phase 4: chat page
@@ -177,6 +179,56 @@ More:
 - A wrong detection counts as hidden like a right one. Phase 8 measures how often that happens.
 - The type filter does not change "Messages checked", because a message has no type.
 - One view can cover at most 366 days.
+
+## Phase 7: name and address model
+
+Scores from `ml/results.json`, counted word by word. F1 joins two questions in one number: how much
+of the private text was hidden, and how much of the hidden text was really private.
+
+| | Names, F1 | Addresses, F1 | Messages with a false alarm |
+|---|---|---|---|
+| **800 generated test sentences** | | | |
+| Our model | 0.80 | 0.98 | 11% |
+| Ready-made spaCy model | 0.38 | 0.13 | 32% |
+| **70 sentences written by hand** | | | |
+| Our model | 0.83 | 0.92 | 13% |
+| Ready-made spaCy model | 0.33 | 0.28 | 70% |
+
+"False alarm" counts only messages without any private data.
+
+**These numbers are too friendly to our model.** The test sentences come from the same generator as
+the practice sentences, only with other words and patterns. The handwritten ones guided the
+improvements, so they are not a fair exam any more. Phase 8 is the real test.
+
+### Choices worth remembering
+
+- **Transfer learning.** Training starts from spaCy's ready-made English model (MIT licence). From
+  zero, names reached 0.70 on the handwritten sentences. From the ready-made model, 0.81.
+- **New practice sentences in every round**, so the model cannot learn them by heart.
+- **Names, places and patterns are divided before any sentence is made.** A test checks that the
+  groups share nothing, because a shared name would be data leakage.
+- **Training stops when validation stops improving** for 3 rounds, and the best round is kept.
+- **Ordinary words matter as much as names.** With too few of them, the model decided that every
+  unknown word is a name.
+- **The fixed rules always win over the model.** Otherwise a password could be stored as a name.
+- **A known name stays hidden** in the rest of the chat, even where the model sees only half of it.
+- **`NAME_CONFIDENCE` in `.env`** sets how sure the model must be. The default is 0.5. On the
+  validation sentences, 0.1 hides 81% of the name words with 22% false alarms, and 0.9 hides 68%
+  with 5%.
+- **The trained model is in Git** (6 MB), so the app works without training first. The word list that
+  spaCy's model brings along was removed, because real email addresses from the web were in it.
+
+### Known limits
+
+- About one in five name words is missed, more often in small letters and without words such as
+  "naam" around them, as in `Sent 2k to bablu`.
+- Some ordinary words are hidden by mistake, mostly unknown ones with a capital letter.
+- Names and addresses in Hindi letters are not found. The model never saw any.
+- A part of a known name is not linked to it: "Priya Sharma" and "Priya" get two labels.
+- Two people with the same name share a label.
+- A city alone counts as not private.
+- Luck plays a role. Two trainings that differ only in their starting point scored 0.80 and 0.83 for
+  names on the handwritten sentences. The one that passed all tests was kept.
 
 ## To do later
 

@@ -1,0 +1,72 @@
+# Written by hand, without the patterns in words.py. Made-up people and places.
+# Private parts are in brackets: [NAME ...] or [ADDRESS ...]. Titles such as Mrs are not private.
+hey its [NAME Tanisha], sorry for the late reply!!
+can u help me write a sorry note to [NAME Yuvraj] i forgot his bday
+[NAME Omkar Belsare] sir ne aaj class cancel kar di
+Kal raat [NAME Shabnam] aunty gir gayi thi, unko hospital le gaye
+pls draft a legal notice against [NAME Devendra Pal Rathi] for cheque bounce
+i think [NAME nitya] is angry with me what do i say to her
+FROM: [NAME Keerthana Sundaram]
+The tenant, [NAME Joseph D'Souza], refused to vacate the house.
+mai [NAME sukhwinder] ka chota bhai hu
+Our team is [NAME Anvesh], [NAME Tarini] and [NAME Mohd Kaif].
+[NAME Pushpa Devi] ka pension 3 mahine se ruka hai
+What gift should I buy for [NAME Aarohi] who loves painting?
+meri wife ka naam form me [NAME Rukmini Bai] hona chahiye
+Interview feedback: [NAME Lokesh Wadhwa] was confident but weak in SQL
+aap [NAME Zeenat] madam se mil lijiye counter 4 pe
+Sent 2k to [NAME bablu] yesterday for the cricket kit
+Congratulate [NAME Thejaswini] on her promotion in two lines
+[NAME Gurmeet] paaji ka dhaba kaunsa best hai highway pe
+I, [NAME Hemlata Chaturvedi], hereby declare that the information is true.
+bhaiya mera naam [NAME Chhotu] hai, 10th fail hu, job milegi?
+son of Late Shri [NAME Ramdhari Prasad], aged 45
+[NAME Aswathy P Nair] submitted the assignment two days late
+ask [NAME bikash] if he can cover my shift
+[NAME Ngangom Bidyarani] won the first prize in boxing
+the driver [NAME Santosh] was rude and drove too fast
+you can come to [ADDRESS 14, Jasmine Court, Pali Hill, Bandra West, Mumbai 400050]
+hamara naya office [ADDRESS C-88 Okhla Phase 1, New Delhi] me shift ho gaya
+drop me at [ADDRESS 27 Rose Garden Lane near Sunflower school Dehradun]
+[ADDRESS Qtr No 12, Type III, CPWD Colony, Vasant Vihar] me paani leak ho raha hai
+Current residence is [ADDRESS #45, 2nd Main, 7th Block, Jayanagar, Bengaluru - 560082]
+[ADDRESS gram Bhitauli, thana Itaunja, jila Lucknow] ka rehne wala hu
+can you find the distance from [ADDRESS Flat 9B, Tower 3, Prateek Laurel, Sector 120 Noida] to the airport
+ghar ka pata likho [ADDRESS 3/112 kabir chaura varanasi 221001]
+My PG is in [ADDRESS House 221, Lane 5, Laxmi Nagar, Delhi 110092] and the wifi is terrible
+Site visit tomorrow at [ADDRESS Survey No. 76/2, Kompally Village, Medchal Road, Hyderabad]
+[NAME Ritesh Barnwal], [ADDRESS Ward No 8, Station Para, Katihar, Bihar 854105]
+Parcel for Mrs. [NAME Philomina Fernandes], [ADDRESS 5 Villa Aurora, Dona Paula, Goa 403004]
+[NAME farida] khala ab [ADDRESS 19 mominpura, nagpur] me rehti hai
+Bill to Sukanya Traders, owner [NAME Sukanya R], [ADDRESS 33 Bazaar Street, Kumbakonam 612001]
+mr [NAME iqbal] vacated [ADDRESS shop no 7 crawford market mumbai] last week
+i feel hopeless about my exams, any advice
+Kya Pune me barish ho rahi hai abhi?
+Asha hai ki aap theek honge
+My laptop hangs whenever I open Chrome
+Reliance Jio ka recharge plan batao under 300
+Sagar means ocean in Hindi, right?
+Explain GST in 5 bullet points
+Why did India lose the match on Sunday?
+Karan is a word for reason in Sanskrit grammar?
+translate good morning in tamil
+SBI ka customer care number kya hai
+We stayed in Goa for four days and it was lovely
+Which laptop is best for a data science student?
+main bohot pareshan hu, neend nahi aati
+Maa ke haath ka khana miss kar raha hu
+write a caption for my trip to Manali with friends
+Mathura aur Vrindavan ek din me ghoom sakte hai kya
+Is Python better than Java for beginners?
+roti sabzi recipe for bachelor
+The parcel was damaged and nobody picks up the phone
+How to convince parents for a gap year
+kaam nahi mil raha, resume me kya likhu
+Hindi me 10 lines on Holi likho
+Dear Sir/Madam, I am writing to request a refund.
+The meeting with the finance team moved to 4 pm
+chhutti ka application 2 din ke liye, reason fever
+hostel ka khana bahut kharab hai, complaint likho
+What are the visa rules for Canada students?
+Main Road pe traffic bahut hai aaj
+suno, kal milte hai college ke baad

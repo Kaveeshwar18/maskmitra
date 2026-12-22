@@ -1,6 +1,7 @@
 """Runs every detector and decides which matches to keep."""
 
 import re
+from collections.abc import Iterable
 from dataclasses import replace
 
 from app.detection import (
@@ -8,6 +9,7 @@ from app.detection import (
     api_key,
     email_address,
     ifsc,
+    names,
     pan,
     password,
     phone,
@@ -26,14 +28,15 @@ DETECTORS = (
     api_key.find,
     password.find,
     typed_label.find,
+    names.find,
 )
 
 FOUR_OR_MORE = re.compile(rf"[A-Za-z0-9](?:{SEPARATORS}[A-Za-z0-9]){{3,}}")
 
 
-def detect(text: str) -> list[Match]:
-    """Find all private data, in reading order."""
-    matches = [match for find in DETECTORS for match in find(text)]
+def detect(text: str, known: Iterable[Match] = ()) -> list[Match]:
+    """Find all private data, in reading order. known are names from earlier in the chat."""
+    matches = [*known, *(match for find in DETECTORS for match in find(text))]
     winners = drop_overlaps(text, matches)
     return sorted(winners + find_leftovers(text, matches, winners), key=lambda m: m.start)
 
@@ -41,11 +44,14 @@ def detect(text: str) -> list[Match]:
 def drop_overlaps(text: str, matches: list[Match]) -> list[Match]:
     """Where matches overlap, keep the most confident one, or the longest if they tie."""
 
-    def strength(match: Match) -> tuple[float, int, int]:
+    def strength(match: Match) -> tuple[bool, float, int, int]:
+        # The fixed rules always win over the model. Otherwise a password could be taken for a
+        # name, and be stored, although passwords must be removed for good.
+        by_rule = match.detector not in (names.DETECTOR, names.KNOWN)
         # Only letters and digits count as length. Otherwise a wide gap between two phone
         # numbers makes a wrong match across the gap look longer than either number.
         length = sum(character.isalnum() for character in text[match.start : match.end])
-        return match.confidence, length, -match.start
+        return by_rule, match.confidence, length, -match.start
 
     kept: list[Match] = []
     taken: set[int] = set()  # positions in the text that a kept match already covers

@@ -89,6 +89,7 @@ def test_mistyped_aadhaar_stays_hidden_in_later_messages() -> None:
     vault = Vault()
     mask("my aadhaar is 9999 4105 7059", vault)
     assert mask("I checked 9999-4105-7059 again", vault)[0] == "I checked [AADHAAR_1] again"
+    assert mask("9999-4105-7059है", vault)[0] == "[AADHAAR_1]है"  # glued to a Hindi word
     assert mask("parcel 1999941057059", vault)[0] == "parcel 1999941057059"  # a longer number
 
 

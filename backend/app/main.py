@@ -15,6 +15,7 @@ from app.core.crypto import make_key
 from app.core.safe_log import log_error, logger
 from app.core.settings import load_env_file
 from app.db.engine import check_database
+from app.detection.names import load_model, minimum_confidence
 from app.llm.base import LLMError
 from app.llm.choose import get_llm
 from app.masking.mask import MaskingError
@@ -27,6 +28,8 @@ async def check_settings(app: FastAPI) -> AsyncIterator[None]:
     """Stop the app right at the start, with a clear message, if something is not set up."""
     get_llm()
     make_key("check")
+    minimum_confidence()
+    load_model()
     check_database()
     yield
 

@@ -9,6 +9,8 @@ export const TYPE_NAMES: Record<string, string> = {
   IFSC: "IFSC",
   API_KEY: "API key",
   PASSWORD: "Password",
+  NAME: "Name",
+  ADDRESS: "Address",
 };
 
 /** "2026-12-22" becomes "22 Dec 2026", or "22 Dec" for the narrow chart axis. */

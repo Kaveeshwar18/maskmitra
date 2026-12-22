@@ -28,7 +28,7 @@ def mask(text: str, vault: Vault) -> tuple[str, list[Match]]:
     """Return the text with labels in place of private data, and what was found."""
     try:
         text = INVISIBLE.sub("", text)  # first, so that no detector can be fooled
-        matches = detect(text)
+        matches = detect(text, vault.find_known_names(text))
         # Labels are given from first to last, so the first phone number is [PHONE_1].
         labels = [_label(match, text, vault) for match in matches]
         # Swapping goes from last to first, so the earlier positions stay correct.

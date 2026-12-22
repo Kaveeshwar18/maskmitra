@@ -2,13 +2,16 @@
 
 import re
 
-from app.detection.base import SEPARATORS
+from app.detection import names
+from app.detection.base import SEPARATORS, Match
 
 
 def clean(data_type: str, value: str) -> str:
     """Turn different ways of writing one value into the same text, so they share a label."""
     if data_type in ("EMAIL", "UPI", "TEXT"):
         return value.lower()  # dots and dashes matter here: a.b@example.com is not ab@example.com
+    if data_type in ("NAME", "ADDRESS"):
+        return " ".join(re.findall(r"\w+", value.lower()))  # keeps letters of every script
     cleaned = re.sub(r"[^a-z0-9]", "", value.lower())
     return cleaned[-10:] if data_type == "PHONE" else cleaned  # drops +91 or 0
 
@@ -42,6 +45,18 @@ class Vault:
     def value_for(self, label: str) -> str | None:
         return self._values.get(label)
 
+    def find_known_names(self, text: str) -> list[Match]:
+        """Find names and addresses from earlier in the chat, because the model can miss some.
+
+        Example: it knows "Priya Sharma", and later only spots half of "PRIYA sharma".
+        """
+        return [
+            Match(data_type, *found.span(), 1.0, names.KNOWN)
+            for data_type, cleaned in self._labels
+            if data_type in ("NAME", "ADDRESS")
+            for found in _whole_word(cleaned).finditer(text)
+        ]
+
     def hide_known(self, masked_text: str) -> str:
         """Last check: hide any value from this conversation that is still visible.
 
@@ -49,7 +64,12 @@ class Vault:
         """
         for (data_type, cleaned), label in self._labels.items():
             if data_type != "TEXT":  # a typed "[PAN_1]" looks the same as our real label
-                value = SEPARATORS.join(re.escape(character) for character in cleaned)
-                whole_word = rf"(?<![A-Za-z0-9]){value}(?![A-Za-z0-9])"
-                masked_text = re.sub(whole_word, label, masked_text, flags=re.IGNORECASE)
+                masked_text = _whole_word(cleaned).sub(label, masked_text)
         return masked_text
+
+
+def _whole_word(cleaned: str) -> re.Pattern[str]:
+    """Match a cleaned value in any style, but not inside a longer word."""
+    value = SEPARATORS.join(re.escape(character) for character in cleaned)
+    # The _ protects labels: somebody called Pan must not change [PAN_1].
+    return re.compile(rf"(?<![A-Za-z0-9_]){value}(?![A-Za-z0-9_])", re.IGNORECASE)

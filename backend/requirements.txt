@@ -5,6 +5,7 @@ fastapi==0.168.4
 httpx==0.28.1
 psycopg[binary]==3.3.10
 pydantic==2.14.4
+spacy==3.8.21
 sqlalchemy==2.1.10
 uvicorn==0.58.0
 

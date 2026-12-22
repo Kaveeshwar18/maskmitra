@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-22",
+  "minutes": 1.9,
+  "practice_sentences": 66000,
+  "rounds": [
+    {
+      "round": 1,
+      "train": 0.645,
+      "validation": 0.572
+    },
+    {
+      "round": 2,
+      "train": 0.879,
+      "validation": 0.796
+    },
+    {
+      "round": 3,
+      "train": 0.94,
+      "validation": 0.837
+    },
+    {
+      "round": 4,
+      "train": 0.968,
+      "validation": 0.851
+    },
+    {
+      "round": 5,
+      "train": 0.977,
+      "validation": 0.857
+    },
+    {
+      "round": 6,
+      "train": 0.991,
+      "validation": 0.869
+    },
+    {
+      "round": 7,
+      "train": 0.995,
+      "validation": 0.875
+    },
+    {
+      "round": 8,
+      "train": 0.996,
+      "validation": 0.88
+    },
+    {
+      "round": 9,
+      "train": 0.998,
+      "validation": 0.877
+    },
+    {
+      "round": 10,
+      "train": 0.998,
+      "validation": 0.877
+    },
+    {
+      "round": 11,
+      "train": 1.0,
+      "validation": 0.873
+    }
+  ],
+  "comparison": {
+    "generated test sentences": {
+      "our model": {
+        "NAME": {
+          "precision": 0.841,
+          "recall": 0.761,
+          "f1": 0.799,
+          "exact": 0.716
+        },
+        "ADDRESS": {
+          "precision": 0.989,
+          "recall": 0.961,
+          "f1": 0.975,
+          "exact": 0.862
+        },
+        "false_alarms": 0.108
+      },
+      "baseline en_core_web_sm": {
+        "NAME": {
+          "precision": 0.316,
+          "recall": 0.461,
+          "f1": 0.375,
+          "exact": 0.259
+        },
+        "ADDRESS": {
+          "precision": 0.505,
+          "recall": 0.073,
+          "f1": 0.127,
+          "exact": 0.003
+        },
+        "false_alarms": 0.324
+      }
+    },
+    "handwritten sentences": {
+      "our model": {
+        "NAME": {
+          "precision": 0.851,
+          "recall": 0.8,
+          "f1": 0.825,
+          "exact": 0.75
+        },
+        "ADDRESS": {
+          "precision": 0.979,
+          "recall": 0.861,
+          "f1": 0.916,
+          "exact": 0.733
+        },
+        "false_alarms": 0.133
+      },
+      "baseline en_core_web_sm": {
+        "NAME": {
+          "precision": 0.243,
+          "recall": 0.5,
+          "f1": 0.327,
+          "exact": 0.344
+        },
+        "ADDRESS": {
+          "precision": 0.556,
+          "recall": 0.185,
+          "f1": 0.278,
+          "exact": 0.0
+        },
+        "false_alarms": 0.7
+      }
+    }
+  },
+  "confidence_on_validation": {
+    "0.1": {
+      "NAME": {
+        "precision": 0.795,
+        "recall": 0.811,
+        "f1": 0.803,
+        "exact": 0.75
+      },
+      "ADDRESS": {
+        "precision": 0.956,
+        "recall": 0.967,
+        "f1": 0.961,
+        "exact": 0.805
+      },
+      "false_alarms": 0.219
+    },
+    "0.3": {
+      "NAME": {
+        "precision": 0.83,
+        "recall": 0.781,
+        "f1": 0.805,
+        "exact": 0.713
+      },
+      "ADDRESS": {
+        "precision": 0.955,
+        "recall": 0.965,
+        "f1": 0.96,
+        "exact": 0.799
+      },
+      "false_alarms": 0.178
+    },
+    "0.5": {
+      "NAME": {
+        "precision": 0.849,
+        "recall": 0.759,
+        "f1": 0.801,
+        "exact": 0.696
+      },
+      "ADDRESS": {
+        "precision": 0.958,
+        "recall": 0.961,
+        "f1": 0.959,
+        "exact": 0.795
+      },
+      "false_alarms": 0.142
+    },
+    "0.7": {
+      "NAME": {
+        "precision": 0.868,
+        "recall": 0.73,
+        "f1": 0.793,
+        "exact": 0.671
+      },
+      "ADDRESS": {
+        "precision": 0.961,
+        "recall": 0.951,
+        "f1": 0.956,
+        "exact": 0.792
+      },
+      "false_alarms": 0.101
+    },
+    "0.9": {
+      "NAME": {
+        "precision": 0.892,
+        "recall": 0.684,
+        "f1": 0.774,
+        "exact": 0.639
+      },
+      "ADDRESS": {
+        "precision": 0.963,
+        "recall": 0.939,
+        "f1": 0.951,
+        "exact": 0.788
+      },
+      "false_alarms": 0.049
+    }
+  }
+}
