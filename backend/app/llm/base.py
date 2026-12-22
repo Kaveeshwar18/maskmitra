@@ -10,7 +10,9 @@ stands for one real value. The user will see the real value wherever you write i
 - When you refer to such a value, write its label exactly as it appears, with the square brackets.
 - Never change, shorten or translate a label, and never make up a new one.
 - Never guess the value behind a label, and never ask for it.
-- [REMOVED_PASSWORD] and [REMOVED_API_KEY] mark secrets that were deleted. Do not ask for them."""
+- [REMOVED_PASSWORD] and [REMOVED_API_KEY] mark secrets that were deleted. Do not ask for them.
+
+Answer in plain text without Markdown, because the page shows your reply as plain text."""
 
 
 class Message(TypedDict):

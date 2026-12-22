@@ -5,8 +5,8 @@
 | 1 | Detector and masking | Done, 22 December 2026 |
 | 2 | Web API | Done, 22 December 2026 |
 | 3 | LLM connection | Done, 22 December 2026 |
-| 4 | Chat page | Next |
-| 5 | Database and login | |
+| 4 | Chat page | Done, 22 December 2026 |
+| 5 | Database and login | Next |
 | 6 | Admin dashboard | |
 | 7 | Name and address model | |
 | 8 | Evaluation | |
@@ -14,16 +14,21 @@
 
 ## How to run it
 
-Run these from the `backend` folder:
+The chat page needs both parts, each in its own terminal. Then open http://localhost:5173
 
-- Tests: `.venv/bin/pytest` (225 pass)
-- Web API: `.venv/bin/uvicorn app.main:app --reload --reload-dir app`, then open
-  http://127.0.0.1:8000/docs
-- Terminal demo: `.venv/bin/python demo.py`
+- Backend, from the `backend` folder:
+  `.venv/bin/uvicorn app.main:app --port 8010 --reload --reload-dir app`
+- Page, from the `frontend` folder: `npm run dev`
+
+More:
+
+- Tests: `.venv/bin/pytest` in `backend` (225 pass) and `npm test` in `frontend` (20 pass)
+- The web API by itself: http://127.0.0.1:8010/docs
+- Terminal demo: `.venv/bin/python demo.py` in `backend`
 - Real AI: in the project folder run `cp .env.example .env`, set `LLM_PROVIDER=groq`, add your key,
   and restart the web API
-- On a new computer, first: `python3.12 -m venv .venv` and then
-  `.venv/bin/pip install -r requirements.txt`
+- On a new computer, first: `python3.12 -m venv .venv` and
+  `.venv/bin/pip install -r requirements.txt` in `backend`, and `npm install` in `frontend`
 
 ## Phase 1: detector and masking
 
@@ -95,6 +100,26 @@ Run these from the `backend` folder:
 - Names, addresses and everything else on the Phase 1 list of limits reach the AI as typed.
 - Conversations are kept in memory. Restarting the app forgets them, and only the latest 200 stay.
 - The AI sees the latest 20 messages of a conversation, not older ones.
+
+## Phase 4: chat page
+
+### Choices worth remembering
+
+- **The labels are the only strong colour.** Each type of data has its own, and removed passwords
+  and keys are black strips. The label's text names the type too, so nobody depends on colour.
+- **Replies are plain text.** React never treats them as HTML, and the AI is asked not to use
+  Markdown.
+- **The logic is separate from the page.** `labels.ts`, `api.ts` and `chat.ts` are tested without a
+  browser.
+- **Nothing is stored in the browser.** Reloading the page forgets the chat.
+- **Port 8010 for the backend**, because port 8000 is used by many other projects.
+
+### Known limits
+
+- "New chat" and reloading the page cannot be undone. Saved chats come in Phase 5.
+- After a restart of the backend, the next message starts a new conversation, so the label numbers
+  begin at 1 again.
+- The page has a light look only.
 
 ## To do later
 

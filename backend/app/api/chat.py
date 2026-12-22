@@ -39,7 +39,9 @@ def chat(request: ChatRequest, llm: Annotated[LLM, Depends(get_llm)]) -> ChatRes
     conversation_id = request.conversation_id or start_conversation()
     conversation = find_conversation(conversation_id)
     if conversation is None:
-        raise HTTPException(404, "This conversation was not found. Please start a new one.")
+        raise HTTPException(
+            404, "The app no longer has this chat. Send the message again to start a new one."
+        )
 
     # One message at a time. Two at once could give the same label to two different values.
     with conversation.lock:

@@ -1,6 +1,6 @@
 """The web app. Start it from the backend folder with:
 
-.venv/bin/uvicorn app.main:app --reload --reload-dir app
+.venv/bin/uvicorn app.main:app --port 8010 --reload --reload-dir app
 """
 
 from collections.abc import Awaitable, Callable

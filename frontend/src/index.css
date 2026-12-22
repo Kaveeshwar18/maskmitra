@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Every colour of the page. The page itself stays neutral, so the labels are what you notice. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: oklch(98.5% 0.004 250);
+  --color-panel: oklch(100% 0 0);
+  --color-line: oklch(88% 0.012 250);
+  --color-ink: oklch(25% 0.02 260);
+  --color-quiet: oklch(48% 0.02 260);
+  --color-alarm: oklch(47% 0.17 27);
+
+  /* One colour of masking tape for each type of private data. */
+  --color-tape-aadhaar: oklch(82% 0.12 55);
+  --color-tape-pan: oklch(87% 0.15 92);
+  --color-tape-phone: oklch(84% 0.13 150);
+  --color-tape-email: oklch(82% 0.09 240);
+  --color-tape-upi: oklch(81% 0.1 300);
+  --color-tape-ifsc: oklch(84% 0.09 195);
+  --color-tape-name: oklch(82% 0.1 5);
+  --color-tape-address: oklch(86% 0.13 122);
+  --color-tape-other: oklch(89% 0.01 250);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
