@@ -24,11 +24,11 @@ Hinglish.
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[You type a message] --> B[Detectors find<br/>private data]
-    B --> C[Masking swaps it<br/>for labels]
-    C --> D[The AI sees<br/>only labels]
-    D --> E[Restoring puts the<br/>real values back]
+flowchart TD
+    A[You type a message] --> B[Detectors find private data]
+    B --> C[Masking swaps it for labels]
+    C --> D[The AI sees only labels]
+    D --> E[Restoring puts the real values back]
     E --> F[You read the reply]
     C -. real values .-> V[(Vault)]
     V -. real values .-> E
