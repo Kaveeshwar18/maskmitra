@@ -23,14 +23,20 @@ class Vault:
     def __init__(self) -> None:
         self._labels: dict[tuple[str, str], str] = {}  # (type, cleaned value) -> label
         self._values: dict[str, str] = {}  # label -> value as first typed
+        self.new: list[tuple[str, str, str]] = []  # label, type and value, still to be saved
+
+    def add(self, label: str, data_type: str, value: str) -> None:
+        self._labels[(data_type, clean(data_type, value))] = label
+        self._values[label] = value
 
     def label_for(self, data_type: str, value: str) -> str:
         """Return the value's label, making a new one the first time it is seen."""
         key = (data_type, clean(data_type, value))
         if key not in self._labels:
             number = sum(known_type == data_type for known_type, _ in self._labels) + 1
-            self._labels[key] = f"[{data_type}_{number}]"
-            self._values[self._labels[key]] = value
+            label = f"[{data_type}_{number}]"
+            self.add(label, data_type, value)
+            self.new.append((label, data_type, value))
         return self._labels[key]
 
     def value_for(self, label: str) -> str | None:

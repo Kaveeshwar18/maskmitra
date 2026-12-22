@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { ChatError, type ChatReply } from "./api";
+import { ApiError, type ChatReply } from "./api";
 import { EMPTY_CHAT, updateChat, type ChatEvent } from "./chat";
 
 const reply: ChatReply = {
@@ -34,7 +34,7 @@ test("an answer fills the turn and remembers the conversation", () => {
 });
 
 test("a failed message keeps its text, and trying again replaces it", () => {
-  const failed: ChatEvent = { type: "failed", id: 1, error: new ChatError("No answer", 502) };
+  const failed: ChatEvent = { type: "failed", id: 1, error: new ApiError("No answer", 502) };
   expect(after(sent, failed).turns).toEqual([
     { id: 1, typed: "My PAN is ABCDE1234F", state: "failed", problem: "No answer" },
   ]);
@@ -47,7 +47,7 @@ test("a forgotten conversation is started again, other errors keep it", () => {
   const fail = (status: number): ChatEvent => ({
     type: "failed",
     id: 2,
-    error: new ChatError("Problem", status),
+    error: new ApiError("Problem", status),
   });
   const answered: ChatEvent = { type: "answered", id: 1, reply };
   expect(after(sent, answered, second, fail(404)).conversationId).toBeNull();
@@ -56,4 +56,21 @@ test("a forgotten conversation is started again, other errors keep it", () => {
 
 test("an answer that arrives after New chat is ignored", () => {
   expect(after(sent, { type: "cleared" }, { type: "answered", id: 1, reply })).toEqual(EMPTY_CHAT);
+});
+
+test("a saved chat opens as pairs, and new messages are added after it", () => {
+  const messages = [
+    { role: "user", masked_text: "I am [PHONE_1]", text: "I am 98765 43210" },
+    { role: "assistant", masked_text: "Hi [PHONE_1]", text: "Hi 98765 43210" },
+    { role: "user", masked_text: "Bye", text: "Bye" },
+    { role: "assistant", masked_text: "Bye!", text: "Bye!" },
+  ];
+  const chat = after(sent, { type: "opened", conversationId: "old", messages }, sent);
+  expect(chat.conversationId).toBe("old");
+  expect(chat.turns).toMatchObject([
+    { typed: "I am 98765 43210", maskedText: "I am [PHONE_1]", reply: "Hi 98765 43210" },
+    { typed: "Bye", maskedText: "Bye", reply: "Bye!" },
+    { typed: "My PAN is ABCDE1234F", state: "waiting" },
+  ]);
+  expect(new Set(chat.turns.map((turn) => turn.id)).size).toBe(3);
 });

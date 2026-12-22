@@ -1,0 +1,18 @@
+# The database. Start it from this folder with: docker compose up -d --wait
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: maskmitra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Fill it in in the .env file first}
+    ports:
+      - "127.0.0.1:5433:5432" # only this computer can connect, and 5432 is often taken
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready --host 127.0.0.1 --username maskmitra
+      interval: 2s
+      retries: 30
+
+volumes:
+  database:

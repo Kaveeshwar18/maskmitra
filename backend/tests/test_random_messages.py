@@ -8,7 +8,8 @@ fixed, and this test fails if either one comes back.
 import random
 import re
 
-from app.api.chat import ChatRequest, chat
+from app.api.chat import ChatRequest, chat, limit
+from app.db.models import User
 from app.detection.aadhaar import passes_verhoeff
 from app.llm.base import Message
 from app.masking.mask import mask, restore
@@ -75,7 +76,7 @@ def test_random_messages_never_leak_and_always_come_back() -> None:
         assert restore(masked, vault) == text
 
 
-def test_random_chats_never_send_a_private_value_to_the_ai() -> None:
+def test_random_chats_never_send_a_private_value_to_the_ai(user: User) -> None:
     class EchoAI:
         """Repeats the last message, and keeps everything it ever received."""
 
@@ -88,11 +89,12 @@ def test_random_chats_never_send_a_private_value_to_the_ai() -> None:
 
     rng = random.Random(3)
     for _ in range(20):
+        limit.counts.clear()
         ai, conversation_id, all_values = EchoAI(), None, []
         for _ in range(5):
             text, values = make_message(rng)
             all_values += values
-            response = chat(ChatRequest(text=text, conversation_id=conversation_id), ai)
+            response = chat(ChatRequest(text=text, conversation_id=conversation_id), user, ai)
             conversation_id = response.conversation_id
             assert response.reply == text
         for received in ai.received:

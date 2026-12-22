@@ -3,30 +3,45 @@
 .venv/bin/uvicorn app.main:app --port 8010 --reload --reload-dir app
 """
 
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.api import chat, mask
+from app.api import auth, chat, conversations, mask
+from app.core.crypto import make_key
 from app.core.safe_log import log_error, logger
 from app.core.settings import load_env_file
+from app.db.engine import check_database
 from app.llm.base import LLMError
 from app.llm.choose import get_llm
 from app.masking.mask import MaskingError
 
 load_env_file()
-get_llm()  # stops the app right at the start, with a clear message, if the AI settings are wrong
+
+
+@asynccontextmanager
+async def check_settings(app: FastAPI) -> AsyncIterator[None]:
+    """Stop the app right at the start, with a clear message, if something is not set up."""
+    get_llm()
+    make_key("check")
+    check_database()
+    yield
+
 
 app = FastAPI(
     title="AI Privacy Gateway",
+    lifespan=check_settings,
     # FastAPI can send errors, including their text, to monitoring services. The text could
     # contain a private message, so every part of that is off.
     telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False},
 )
+app.include_router(auth.router)
 app.include_router(mask.router)
 app.include_router(chat.router)
+app.include_router(conversations.router)
 
 
 @app.get("/health")

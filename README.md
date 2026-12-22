@@ -11,8 +11,8 @@ again.
 | The AI replies | `Dear [EMAIL_1], we received your PAN [PAN_1].` |
 | You see | `Dear priya@example.com, we received your PAN ABCDE1234F.` |
 
-**Status:** phases 1 to 4 of 9 are done. You can chat in the browser and see, side by side, what you
-typed and what the AI saw. A fake AI is built in, so you can try it without a key. The connection
+**Status:** phases 1 to 5 of 9 are done. You can log in, chat in the browser, and see side by side
+what you typed and what the AI saw. Chats are saved, with the real values encrypted. A fake AI is built in, so you can try it without a key. The connection
 to a real AI, Groq, follows its documentation but has not been tried with a real key yet.
 
 ## Why
@@ -31,7 +31,7 @@ flowchart TD
     C --> D[The AI sees only labels]
     D --> E[Restoring puts the real values back]
     E --> F[You read the reply]
-    C -. real values .-> V[(Vault)]
+    C -. real values, encrypted .-> V[(Vault in PostgreSQL)]
     V -. real values .-> E
     B -- a detector breaks --> X[Message blocked]
 ```
@@ -60,8 +60,8 @@ Passwords and API keys are removed for good. They are never stored and never put
 | 2. Web API | `/health` and `/api/mask`, with errors that never repeat a message | Done |
 | 3. LLM connection | `/api/chat`, with a fake AI for testing and Groq as the real one | Done |
 | 4. Chat page | "What you typed" beside "What the AI saw" | Done |
-| 5. Database and login | User accounts, and real values stored encrypted | Next |
-| 6. Admin dashboard | Counts by type and by day, never messages | Planned |
+| 5. Database and login | User accounts, and real values stored encrypted | Done |
+| 6. Admin dashboard | Counts by type and by day, never messages | Next |
 | 7. Name and address model | A spaCy model trained on made-up sentences | Planned |
 | 8. Evaluation | 500 labelled test messages, compared with Microsoft Presidio | Planned |
 | 9. Finish and publish | Docker, a deployment guide and a demo | Planned |
@@ -75,32 +75,44 @@ backend/
     masking/     labels, masking, restoring, and the vault
     llm/         one socket for any AI, the fake AI, and Groq
     api/         web addresses such as /api/chat
-    core/        settings, limits and safe logging
-    db/          conversations, in memory until phase 5
+    core/        settings, limits, safe logging, encryption and logins
+    db/          the tables, accounts and saved conversations
+  migrations/    the steps that create the tables
   tests/
   demo.py        try the masking in the terminal
+  create_admin.py
 frontend/
   src/           the chat page, in React
 ml/              phases 7 and 8
+docker-compose.yml   the PostgreSQL database
 PROGRESS.md      status, choices made, and all known limits
 ```
 
 ## Try it
 
-Tested with Python 3.12 and Node.js 24 on macOS. First the backend:
+Tested with Python 3.12, Node.js 24 and Docker on macOS. First the settings and the database:
 
 ```bash
 git clone https://github.com/Kaveeshwar18/maskmitra.git
-cd maskmitra/backend
+cd maskmitra
+cp .env.example .env                 # then fill in the two secrets, as the file explains
+docker compose up -d --wait          # start the database
+```
+
+Then the backend:
+
+```bash
+cd backend
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+.venv/bin/alembic upgrade head       # create the tables
 
 .venv/bin/pytest                     # run the tests
 .venv/bin/python demo.py             # try it in the terminal
 .venv/bin/uvicorn app.main:app --port 8010    # start the web API
 ```
 
-Then the chat page, in a second terminal:
+And the chat page, in a second terminal:
 
 ```bash
 cd maskmitra/frontend
@@ -109,10 +121,11 @@ npm test                             # run the tests
 npm run dev                          # start the page
 ```
 
-Open http://localhost:5173 to chat, or http://127.0.0.1:8010/docs to try the web API directly.
+Open http://localhost:5173 and create an account. A made-up email works. The web API by itself is at
+http://127.0.0.1:8010/docs. An admin account can only be made with
+`.venv/bin/python create_admin.py` in the `backend` folder.
 
-To use a real AI, run `cp .env.example .env` in the project folder, set `LLM_PROVIDER=groq`, add a
-key from https://console.groq.com/keys, and restart the web API. If Groq answers with error 403,
+To use a real AI, set `LLM_PROVIDER=groq` in `.env`, add a key from https://console.groq.com/keys, and restart the web API. If Groq answers with error 403,
 switch off your VPN.
 
 ## Safety rules in the code
@@ -120,6 +133,11 @@ switch off your VPN.
 - The AI only receives masked text, earlier messages included. A test checks the exact text that
   would be sent.
 - If a detector breaks, the message is blocked. The original text is never sent on.
+- The database holds masked messages only. Real values are in a separate table, encrypted. A test
+  reads every column of every table and looks for private values.
+- You can reach only your own chats. The server checks it on every request, and somebody else's chat
+  looks like one that does not exist.
+- Passwords are stored as Argon2 hashes, and the login cookie cannot be read by scripts.
 - Error replies and logs never contain the message.
 - The page shows AI replies as plain text, so a reply can never run code in it.
 - If you type a label such as `[PAN_1]` yourself, it is treated as plain text and never reveals a
@@ -130,7 +148,7 @@ switch off your VPN.
 
 - No detector finds everything. For example, a password in loose wording can get through, as in
   "she told me her password, butterfly".
-- Names and addresses reach the AI as typed until phase 7, so use fake data only.
+- Names and addresses reach the AI and the database as typed until phase 7, so use fake data only.
 - Accuracy on realistic messages has not been measured yet. That is phase 8.
 - Masking lowers the risk, but it does not by itself make a company legally compliant.
 

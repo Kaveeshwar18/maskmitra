@@ -6,29 +6,34 @@
 | 2 | Web API | Done, 22 December 2026 |
 | 3 | LLM connection | Done, 22 December 2026 |
 | 4 | Chat page | Done, 22 December 2026 |
-| 5 | Database and login | Next |
-| 6 | Admin dashboard | |
+| 5 | Database and login | Done, 22 December 2026 |
+| 6 | Admin dashboard | Next |
 | 7 | Name and address model | |
 | 8 | Evaluation | |
 | 9 | Finish and publish | |
 
 ## How to run it
 
-The chat page needs both parts, each in its own terminal. Then open http://localhost:5173
+Start Docker Desktop first. Then run these, the last two each in its own terminal, and open
+http://localhost:5173
 
+- Database, from the project folder: `docker compose up -d --wait`
 - Backend, from the `backend` folder:
   `.venv/bin/uvicorn app.main:app --port 8010 --reload --reload-dir app`
 - Page, from the `frontend` folder: `npm run dev`
 
 More:
 
-- Tests: `.venv/bin/pytest` in `backend` (225 pass) and `npm test` in `frontend` (20 pass)
+- Tests: `.venv/bin/pytest` in `backend` (265 pass, needs the database) and `npm test` in
+  `frontend` (26 pass)
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo: `.venv/bin/python demo.py` in `backend`
-- Real AI: in the project folder run `cp .env.example .env`, set `LLM_PROVIDER=groq`, add your key,
-  and restart the web API
-- On a new computer, first: `python3.12 -m venv .venv` and
-  `.venv/bin/pip install -r requirements.txt` in `backend`, and `npm install` in `frontend`
+- Create an admin: `.venv/bin/python create_admin.py` in `backend`
+- Look into the database: `docker compose exec db psql -U maskmitra`
+- Stop the database: `docker compose stop`. The saved chats stay. `docker compose down -v` deletes
+  them for good.
+- Real AI: in `.env` set `LLM_PROVIDER=groq`, add your key, and restart the web API
+- On a new computer, first follow "Try it" in the README
 
 ## Phase 1: detector and masking
 
@@ -60,6 +65,7 @@ More:
   password please`.
 - Any 10-digit number starting 6 to 9 is hidden as a phone number, even an order number or a PNR.
 - One value typed in two styles comes back in the first style, because both share a label.
+- A number with an invisible space inside is not hidden. Some websites add these to copied text.
 - Not found: `98765.43210`, `priya (at) example (dot) com`, numbers in Hindi digits, and an
   Aadhaar number with a digit missing or extra.
 - Up to 6% of random 16-character API keys look too ordinary to be caught, and under 1% of
@@ -75,7 +81,7 @@ More:
 - **A broken detector blocks the message.** The reply says so, and the log says only what broke
   and where, such as `ValueError in pan.py, line 18`.
 - **`/api/mask` remembers nothing.** Every request starts with an empty vault.
-- **Limits:** 5,000 characters per message, and 60 requests per minute from one network address.
+- **Limits:** 5,000 characters per message, and since Phase 5 120 requests per minute for each user.
 
 ## Phase 3: LLM connection
 
@@ -87,8 +93,7 @@ More:
 - **The proof looks at the real request.** The test builds the exact text that would be sent to
   Groq over a whole conversation, and checks that no private value is in it.
 - **A failed call saves nothing**, so no question is left without an answer in the conversation.
-- **One message at a time per conversation.** Two at once could give one label to two values.
-- **Conversation IDs are random**, because until Phase 5 anyone who has the ID can use the chat.
+- **One label never stands for two values**, even if two messages come at once. See Phase 5.
 - **Errors from Groq are replaced by our own words**, because its text could repeat the prompt.
 
 ### Known limits
@@ -98,7 +103,6 @@ More:
 - Groq blocks some networks. With a VPN on, it refused the connection at first (error 403) and
   accepted it later.
 - Names, addresses and everything else on the Phase 1 list of limits reach the AI as typed.
-- Conversations are kept in memory. Restarting the app forgets them, and only the latest 200 stay.
 - The AI sees the latest 20 messages of a conversation, not older ones.
 
 ## Phase 4: chat page
@@ -111,19 +115,51 @@ More:
   Markdown.
 - **The logic is separate from the page.** `labels.ts`, `api.ts` and `chat.ts` are tested without a
   browser.
-- **Nothing is stored in the browser.** Reloading the page forgets the chat.
+- **Nothing is stored in the browser** except the login cookie, which scripts cannot read.
 - **Port 8010 for the backend**, because port 8000 is used by many other projects.
 
 ### Known limits
 
-- "New chat" and reloading the page cannot be undone. Saved chats come in Phase 5.
-- After a restart of the backend, the next message starts a new conversation, so the label numbers
-  begin at 1 again.
 - The page has a light look only.
+
+## Phase 5: database and login
+
+### Choices worth remembering
+
+- **A chat is always looked up by its ID and its owner together.** Every request goes through one
+  function, and somebody else's chat gives the same answer as one that does not exist.
+- **Encryption and hash have different jobs.** `encrypted_value` can be turned back into the real
+  value. `value_hash` cannot, but it lets the database refuse a second label for the same value.
+- **The hash needs a key (HMAC).** A plain hash of a phone number can be undone by trying every
+  number. The chat's ID is part of it, so the same number in two chats cannot be linked.
+- **One secret, separate keys.** `ENCRYPTION_KEY` gives different keys for values, hashes and logins.
+- **The original message is never stored.** An old chat is rebuilt from the masked text and the vault.
+- **Everything is saved together, after the AI answered.** A failed call saves nothing, and no
+  database connection is in use while waiting.
+- **The login token is an encrypted user ID with a time.** It ends after 12 hours. The account is
+  looked up on every request, so a deleted account is out at once.
+- **Password guessing is limited** to 10 tries per account and 60 per network address in 15 minutes.
+- **Tests use the real PostgreSQL**, in a separate database that is removed afterwards.
+
+### Known limits
+
+- Whatever the detectors miss, such as names, is stored readable in the masked message. The account's
+  email is readable too, because the login needs it.
+- Anyone who has both the database and `ENCRYPTION_KEY` can read the values. If the key is lost,
+  nobody can.
+- Logging out removes the cookie from the browser. A copy stolen earlier would work until its 12
+  hours are over. Stopping that needs a table of logins.
+- Creating an account shows whether an email already has one. Hiding that needs confirmation mails.
+- Somebody can block the login of an account for 15 minutes by guessing wrong 10 times.
+- There is no way yet to change or reset a password, or to delete an account.
+- In an old chat, a value typed in two styles shows in its first style, and removed passwords stay
+  removed.
 
 ## To do later
 
-- Phase 5: count requests per user instead of per network address, and limit login attempts.
+- Hide numbers that have an invisible space inside.
+- Phase 9: behind a hosting service, make sure the login limit sees the visitor's real address.
+- Phase 9: leave `LOCAL_DEVELOPMENT` out on the server, so the login cookie needs HTTPS.
 - Phase 9: switch `/docs` off on the public site, because it loads scripts from another website.
 - Phase 9: set a maximum request size on the web server. Today a huge request is read in full
   before its length is checked.
