@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 
 # Spaces and dashes people type inside a number, including look-alikes from copied text.
-SEPARATORS = r"[ \u00a0\u2010-\u2015-]{0,3}"
+SEPARATORS = r"[ \u00a0\u2000-\u200a\u202f\u2010-\u2015-]{0,3}"
 
 NEARBY = 50  # characters on each side
 

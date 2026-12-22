@@ -32,6 +32,26 @@ def test_masking_then_restoring_gives_the_original(text: str, masked: str) -> No
     assert restore(masked, vault) == text
 
 
+@pytest.mark.parametrize("invisible", "\0\u00ad\u200b\u200c\u200d\u200e\u202a\u2060\ufeff")
+def test_invisible_characters_cannot_hide_anything(invisible: str) -> None:
+    values = ["98765 43210", "9999 4105 7058", "ABCPE1234F", "a.b@example.com", "asha@okaxis"]
+    text = " , ".join(values + ["ABCD0123456", "ghp_" + "a1B2" * 9])
+    expected = mask(text, Vault())[0]
+    assert expected.count("[") == 7
+    # An invisible character after every single character, not just at one lucky place.
+    assert mask("".join(c + invisible for c in text), Vault())[0] == expected
+
+
+@pytest.mark.parametrize("space", "\u00a0\u2007\u2009\u202f")
+def test_rare_spaces_inside_a_number_are_normal_gaps(space: str) -> None:
+    assert mask(f"call 98765{space}43210", Vault())[0] == "call [PHONE_1]"
+
+
+def test_hindi_words_and_emojis_keep_their_shape() -> None:
+    text = "\u0915\u094d\u200d\u0937 \u0930\u094d\u200c\u0915 \U0001f468\u200d\U0001f469\u200d\U0001f467"
+    assert mask(text, Vault())[0] == text
+
+
 def test_one_value_in_two_styles_comes_back_in_the_first_style() -> None:
     vault = Vault()
     masked, _ = mask("98765 43210 is the same as 9876543210", vault)

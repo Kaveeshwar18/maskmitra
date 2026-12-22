@@ -24,7 +24,7 @@ http://localhost:5173
 
 More:
 
-- Tests: `.venv/bin/pytest` in `backend` (265 pass, needs the database) and `npm test` in
+- Tests: `.venv/bin/pytest` in `backend` (279 pass, needs the database) and `npm test` in
   `frontend` (26 pass)
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo: `.venv/bin/python demo.py` in `backend`
@@ -43,6 +43,8 @@ More:
   `[TEXT_1]`, and you get `[PAN_1]` back. Left alone, it would turn into the stored PAN.
 - **Unusual spacing needs the right word nearby.** `ABCDE 1234 F` counts only near "PAN", and
   `98 76 54 32 10` only near a word such as "call". Otherwise lists of marks would be hidden.
+- **Invisible characters are removed first.** Copied text can have them inside a number, where they
+  fooled the detectors. Hindi words and emojis keep the two that they need.
 - **Leftovers stay hidden.** In `98765 43210@ybl` the UPI ID `43210@ybl` wins the overlap, but
   `98765` is hidden too, because it is half of a phone number.
 - **Loose wording never beats a clear match.** In `wifi password 9876543210` the number is
@@ -65,7 +67,6 @@ More:
   password please`.
 - Any 10-digit number starting 6 to 9 is hidden as a phone number, even an order number or a PNR.
 - One value typed in two styles comes back in the first style, because both share a label.
-- A number with an invisible space inside is not hidden. Some websites add these to copied text.
 - Not found: `98765.43210`, `priya (at) example (dot) com`, numbers in Hindi digits, and an
   Aadhaar number with a digit missing or extra.
 - Up to 6% of random 16-character API keys look too ordinary to be caught, and under 1% of
@@ -157,7 +158,6 @@ More:
 
 ## To do later
 
-- Hide numbers that have an invisible space inside.
 - Phase 9: behind a hosting service, make sure the login limit sees the visitor's real address.
 - Phase 9: leave `LOCAL_DEVELOPMENT` out on the server, so the login cookie needs HTTPS.
 - Phase 9: switch `/docs` off on the public site, because it loads scripts from another website.

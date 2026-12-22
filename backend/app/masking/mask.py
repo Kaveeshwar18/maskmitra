@@ -1,5 +1,7 @@
 """Swaps private data for labels, and labels back for the real values."""
 
+import re
+
 from app.core.safe_log import log_error
 from app.detection.base import Match
 from app.detection.detect import detect
@@ -9,6 +11,14 @@ from app.masking.vault import Vault
 # Secrets are never stored, so nothing can bring them back.
 REMOVED_TYPES = {"API_KEY", "PASSWORD"}
 
+# Characters nobody can see. Copied text often has them, and one inside a number hides the number
+# from the detectors. The last two (\u200c, \u200d) shape Hindi words and emojis, so they are only
+# removed next to plain English letters, digits and signs.
+INVISIBLE = re.compile(
+    "[\0\u00ad\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\ufeff]"
+    "|(?<=[ -~])[\u200c\u200d]+|[\u200c\u200d]+(?=[ -~])"
+)
+
 
 class MaskingError(Exception):
     """The message could not be checked, so it must not be sent anywhere."""
@@ -17,6 +27,7 @@ class MaskingError(Exception):
 def mask(text: str, vault: Vault) -> tuple[str, list[Match]]:
     """Return the text with labels in place of private data, and what was found."""
     try:
+        text = INVISIBLE.sub("", text)  # first, so that no detector can be fooled
         matches = detect(text)
         # Labels are given from first to last, so the first phone number is [PHONE_1].
         labels = [_label(match, text, vault) for match in matches]
