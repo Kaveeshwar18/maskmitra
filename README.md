@@ -102,7 +102,8 @@ python3.12 -m venv .venv
 With the web API running, open http://127.0.0.1:8000/docs to try it in the browser.
 
 To use a real AI, run `cp .env.example .env` in the project folder, set `LLM_PROVIDER=groq`, add a
-key from https://console.groq.com/keys, and restart the web API. Groq blocks VPNs.
+key from https://console.groq.com/keys, and restart the web API. If Groq answers with error 403,
+switch off your VPN.
 
 ## Safety rules in the code
 

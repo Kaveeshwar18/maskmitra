@@ -21,7 +21,7 @@ Run these from the `backend` folder:
   http://127.0.0.1:8000/docs
 - Terminal demo: `.venv/bin/python demo.py`
 - Real AI: in the project folder run `cp .env.example .env`, set `LLM_PROVIDER=groq`, add your key,
-  switch off any VPN, and restart the web API
+  and restart the web API
 - On a new computer, first: `python3.12 -m venv .venv` and then
   `.venv/bin/pip install -r requirements.txt`
 
@@ -88,8 +88,10 @@ Run these from the `backend` folder:
 
 ### Known limits
 
-- **Not tried with a real key yet.** Groq refused the connection during testing, because a VPN was
-  on. The request follows the documentation, and the error was handled as planned.
+- **Not tried with a real key yet.** The app reaches Groq, which correctly refuses a made-up key
+  (error 401). The request follows the documentation, but no real answer has been seen.
+- Groq blocks some networks. With a VPN on, it refused the connection at first (error 403) and
+  accepted it later.
 - Names, addresses and everything else on the Phase 1 list of limits reach the AI as typed.
 - Conversations are kept in memory. Restarting the app forgets them, and only the latest 200 stay.
 - The AI sees the latest 20 messages of a conversation, not older ones.
