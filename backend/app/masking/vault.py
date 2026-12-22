@@ -1,0 +1,49 @@
+"""Remembers which label stands for which real value."""
+
+import re
+
+from app.detection.base import SEPARATORS
+
+
+def clean(data_type: str, value: str) -> str:
+    """Turn different ways of writing one value into the same text, so they share a label."""
+    if data_type in ("EMAIL", "UPI", "TEXT"):
+        return value.lower()  # dots and dashes matter here: a.b@example.com is not ab@example.com
+    cleaned = re.sub(r"[^a-z0-9]", "", value.lower())
+    return cleaned[-10:] if data_type == "PHONE" else cleaned  # drops +91 or 0
+
+
+class Vault:
+    """The labels and values of one conversation. Make a new Vault for each conversation.
+
+    Not a dataclass on purpose: printing a dataclass shows its contents, which would put
+    private values into logs.
+    """
+
+    def __init__(self) -> None:
+        self._labels: dict[tuple[str, str], str] = {}  # (type, cleaned value) -> label
+        self._values: dict[str, str] = {}  # label -> value as first typed
+
+    def label_for(self, data_type: str, value: str) -> str:
+        """Return the value's label, making a new one the first time it is seen."""
+        key = (data_type, clean(data_type, value))
+        if key not in self._labels:
+            number = sum(known_type == data_type for known_type, _ in self._labels) + 1
+            self._labels[key] = f"[{data_type}_{number}]"
+            self._values[self._labels[key]] = value
+        return self._labels[key]
+
+    def value_for(self, label: str) -> str | None:
+        return self._values.get(label)
+
+    def hide_known(self, masked_text: str) -> str:
+        """Last check: hide any value from this conversation that is still visible.
+
+        Example: a mistyped Aadhaar number, repeated later without the word "Aadhaar".
+        """
+        for (data_type, cleaned), label in self._labels.items():
+            if data_type != "TEXT":  # a typed "[PAN_1]" looks the same as our real label
+                value = SEPARATORS.join(re.escape(character) for character in cleaned)
+                whole_word = rf"(?<![A-Za-z0-9]){value}(?![A-Za-z0-9])"
+                masked_text = re.sub(whole_word, label, masked_text, flags=re.IGNORECASE)
+        return masked_text
