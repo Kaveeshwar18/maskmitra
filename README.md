@@ -11,8 +11,9 @@ again.
 | The AI replies | `Dear [EMAIL_1], we received your PAN [PAN_1].` |
 | You see | `Dear priya@example.com, we received your PAN ABCDE1234F.` |
 
-**Status:** phases 1 and 2 of 9 are done. Finding, masking and restoring private data works, and
-so does the web API. No AI is connected yet. That is phase 3.
+**Status:** phases 1 to 3 of 9 are done. The full round trip in the table works. A fake AI is built
+in, so you can try it without a key. The connection to a real AI, Groq, follows its documentation
+but has not been tried with a real key yet.
 
 ## Why
 
@@ -57,8 +58,8 @@ Passwords and API keys are removed for good. They are never stored and never put
 |---|---|---|
 | 1. Detector and masking | Finds private data, swaps it for labels, and swaps it back | Done |
 | 2. Web API | `/health` and `/api/mask`, with errors that never repeat a message | Done |
-| 3. LLM connection | A fake AI for testing, then a real one | Next |
-| 4. Chat page | "What you typed" beside "What the AI saw" | Planned |
+| 3. LLM connection | `/api/chat`, with a fake AI for testing and Groq as the real one | Done |
+| 4. Chat page | "What you typed" beside "What the AI saw" | Next |
 | 5. Database and login | User accounts, and real values stored encrypted | Planned |
 | 6. Admin dashboard | Counts by type and by day, never messages | Planned |
 | 7. Name and address model | A spaCy model trained on made-up sentences | Planned |
@@ -72,9 +73,10 @@ backend/
   app/
     detection/   one small file per data type
     masking/     labels, masking, restoring, and the vault
-    api/         web addresses such as /api/mask
-    core/        limits and safe logging
-    llm/, db/    empty until phases 3 and 5
+    llm/         one socket for any AI, the fake AI, and Groq
+    api/         web addresses such as /api/chat
+    core/        settings, limits and safe logging
+    db/          conversations, in memory until phase 5
   tests/
   demo.py        try the masking in the terminal
 frontend/        phase 4
@@ -99,8 +101,13 @@ python3.12 -m venv .venv
 
 With the web API running, open http://127.0.0.1:8000/docs to try it in the browser.
 
+To use a real AI, run `cp .env.example .env` in the project folder, set `LLM_PROVIDER=groq`, add a
+key from https://console.groq.com/keys, and restart the web API. Groq blocks VPNs.
+
 ## Safety rules in the code
 
+- The AI only receives masked text, earlier messages included. A test checks the exact text that
+  would be sent.
 - If a detector breaks, the message is blocked. The original text is never sent on.
 - Error replies and logs never contain the message.
 - If you type a label such as `[PAN_1]` yourself, it is treated as plain text and never reveals a
@@ -111,7 +118,7 @@ With the web API running, open http://127.0.0.1:8000/docs to try it in the brows
 
 - No detector finds everything. For example, a password in loose wording can get through, as in
   "she told me her password, butterfly".
-- Names and addresses are visible until phase 7.
+- Names and addresses reach the AI as typed until phase 7, so use fake data only.
 - Accuracy on realistic messages has not been measured yet. That is phase 8.
 - Masking lowers the risk, but it does not by itself make a company legally compliant.
 

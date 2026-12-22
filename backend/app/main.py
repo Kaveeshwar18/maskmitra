@@ -9,9 +9,15 @@ from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.api import mask
-from app.core.safe_log import log_error
+from app.api import chat, mask
+from app.core.safe_log import log_error, logger
+from app.core.settings import load_env_file
+from app.llm.base import LLMError
+from app.llm.choose import get_llm
 from app.masking.mask import MaskingError
+
+load_env_file()
+get_llm()  # stops the app right at the start, with a clear message, if the AI settings are wrong
 
 app = FastAPI(
     title="AI Privacy Gateway",
@@ -20,6 +26,7 @@ app = FastAPI(
     telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False},
 )
 app.include_router(mask.router)
+app.include_router(chat.router)
 
 
 @app.get("/health")
@@ -30,6 +37,12 @@ def health() -> dict[str, str]:
 @app.exception_handler(MaskingError)
 def block_message(request: Request, error: MaskingError) -> JSONResponse:
     return JSONResponse({"detail": str(error)}, status_code=500)
+
+
+@app.exception_handler(LLMError)
+def ai_did_not_answer(request: Request, error: LLMError) -> JSONResponse:
+    logger.error("%s", error)  # these are our own words, so they are safe to log
+    return JSONResponse({"detail": "The AI did not answer. Please try again."}, status_code=502)
 
 
 @app.exception_handler(RequestValidationError)

@@ -4,8 +4,8 @@
 |---|---|---|
 | 1 | Detector and masking | Done, 22 December 2026 |
 | 2 | Web API | Done, 22 December 2026 |
-| 3 | LLM connection | Next |
-| 4 | Chat page | |
+| 3 | LLM connection | Done, 22 December 2026 |
+| 4 | Chat page | Next |
 | 5 | Database and login | |
 | 6 | Admin dashboard | |
 | 7 | Name and address model | |
@@ -16,10 +16,12 @@
 
 Run these from the `backend` folder:
 
-- Tests: `.venv/bin/pytest` (197 pass)
+- Tests: `.venv/bin/pytest` (225 pass)
 - Web API: `.venv/bin/uvicorn app.main:app --reload --reload-dir app`, then open
   http://127.0.0.1:8000/docs
 - Terminal demo: `.venv/bin/python demo.py`
+- Real AI: in the project folder run `cp .env.example .env`, set `LLM_PROVIDER=groq`, add your key,
+  switch off any VPN, and restart the web API
 - On a new computer, first: `python3.12 -m venv .venv` and then
   `.venv/bin/pip install -r requirements.txt`
 
@@ -70,10 +72,33 @@ Run these from the `backend` folder:
 - **`/api/mask` remembers nothing.** Every request starts with an empty vault.
 - **Limits:** 5,000 characters per message, and 60 requests per minute from one network address.
 
-### To do later
+## Phase 3: LLM connection
+
+### Choices worth remembering
+
+- **Groq, with the model `openai/gpt-oss-120b`.** It has a free plan, and its agreement says it may
+  not train on your text. Groq's own examples still show `llama-3.3-70b-versatile`, which was shut
+  down on 16 August 2026.
+- **The proof looks at the real request.** The test builds the exact text that would be sent to
+  Groq over a whole conversation, and checks that no private value is in it.
+- **A failed call saves nothing**, so no question is left without an answer in the conversation.
+- **One message at a time per conversation.** Two at once could give one label to two values.
+- **Conversation IDs are random**, because until Phase 5 anyone who has the ID can use the chat.
+- **Errors from Groq are replaced by our own words**, because its text could repeat the prompt.
+
+### Known limits
+
+- **Not tried with a real key yet.** Groq refused the connection during testing, because a VPN was
+  on. The request follows the documentation, and the error was handled as planned.
+- Names, addresses and everything else on the Phase 1 list of limits reach the AI as typed.
+- Conversations are kept in memory. Restarting the app forgets them, and only the latest 200 stay.
+- The AI sees the latest 20 messages of a conversation, not older ones.
+
+## To do later
 
 - Phase 5: count requests per user instead of per network address, and limit login attempts.
 - Phase 9: switch `/docs` off on the public site, because it loads scripts from another website.
-  Also set a maximum request size on the web server. Today a huge request is read in full before
-  its length is checked.
+- Phase 9: set a maximum request size on the web server. Today a huge request is read in full
+  before its length is checked.
+- Phase 9: check that Groq accepts the hosting service, because it blocks some networks.
 - The tests show one warning: the test helper `httpx` is being replaced by `httpx2`.

@@ -32,6 +32,11 @@ def mask(text: str, vault: Vault) -> tuple[str, list[Match]]:
         ) from None
 
 
+def private_types(matches: list[Match]) -> list[str]:
+    """The types that were found, each one once. TEXT is a label the user typed, not private."""
+    return sorted({match.data_type for match in matches} - {"TEXT"})
+
+
 def restore(text: str, vault: Vault) -> str:
     """Put the real values back. A label this conversation never made is left as it is."""
     return LABEL.sub(lambda found: vault.value_for(found[0]) or found[0], text)

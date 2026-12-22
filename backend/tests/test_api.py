@@ -14,11 +14,6 @@ PRIVATE = "ABCDE1234F"
 client = TestClient(app)
 
 
-@pytest.fixture(autouse=True)
-def fresh_request_count() -> None:
-    mask_api.limit.counts.clear()
-
-
 def send(text: str) -> Response:
     return client.post("/api/mask", json={"text": text})
 
