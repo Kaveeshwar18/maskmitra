@@ -86,13 +86,22 @@ All of this was checked on the public site on 23 December 2026:
 
 After testing the login limit, your own address has to wait 15 minutes. A new start clears it, too.
 
-## 5. Create an admin (optional, not tried yet)
+## 5. Create an admin (optional)
+
+Railway needs an SSH key from your computer, only once:
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519
+railway ssh keys add --key ~/.ssh/id_ed25519.pub --name my-computer
+```
+
+Then create the account. The password stays invisible while you type:
 
 ```bash
 railway ssh --service maskmitra -- python create_admin.py
 ```
 
-The first time, Railway needs an SSH key from you.
+Every email can have only one account, so do not use one that already has a normal account.
 
 ## 6. Use a real AI (optional)
 
