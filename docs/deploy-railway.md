@@ -48,7 +48,10 @@ railway variable set 'ENCRYPTION_KEY=${{secret(43)}}' --skip-deploys --service m
 
 On railway.com, open the `maskmitra` service and its **Settings**. Set the **Healthcheck path** to
 `/health`, and switch on **Serverless**, so that the app may sleep without visitors. (Here, both were set
-through Railway's API. The names of the buttons come from the documentation.) Then:
+through Railway's API. The names of the buttons come from the documentation.)
+
+During the trial, Serverless is switched off here, so that nobody has to wait. That uses roughly $3 to $4 of
+the $5. The Free plan always lets the app sleep. Then:
 
 ```bash
 railway service source connect --repo Kaveeshwar18/maskmitra --branch main --service maskmitra
