@@ -1,6 +1,7 @@
 # MaskMitra: an AI privacy gateway
 
-[![tests](https://github.com/Kaveeshwar18/maskmitra/actions/workflows/tests.yml/badge.svg)](https://github.com/Kaveeshwar18/maskmitra/actions/workflows/tests.yml)
+**Try it: https://maskmitra-production.up.railway.app** (click **Try the demo**, no account needed). It runs with a
+built-in fake AI. Please use made-up data only.
 
 Ask an AI chatbot without giving yourself away. MaskMitra finds private data in your message, swaps
 it for labels, and lets the AI see only the labels. When the reply comes back, it puts your real
@@ -15,7 +16,7 @@ in a tax question, a password in a line of code. Once it is sent, that text is o
 computer. Microsoft Presidio, a well-known tool against this, does not know UPI IDs or IFSC codes, and
 it takes many Hinglish words for names.
 
-## Try it
+## Run it yourself
 
 You need [Docker](https://www.docker.com/products/docker-desktop/) and Python 3.
 
@@ -145,8 +146,7 @@ npm install
 npm run dev                          # http://localhost:5173
 ```
 
-Tests: `.venv/bin/pytest` in `backend` and `npm test` in `frontend`. GitHub runs them after every push,
-and also starts everything with the one command from above. The web API is described at
+Tests: `.venv/bin/pytest` in `backend` and `npm test` in `frontend`. The web API is described at
 http://127.0.0.1:8010/docs while you develop.
 
 ```text

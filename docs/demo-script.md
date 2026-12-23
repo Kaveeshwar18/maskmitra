@@ -2,7 +2,8 @@
 
 For an interview or a short video. The left side is what you do, the right side is what you say.
 
-**Before you start:** run `docker compose up`, open http://localhost:8088, make the window wide, and log
+**Before you start:** open https://maskmitra-production.up.railway.app
+(or run `docker compose up` and open http://localhost:8088, which also works without internet), make the window wide, and log
 out if you are logged in. For the dashboard, log in as an admin in a **private window**. In a normal one,
 the two logins would replace each other. Send a few messages first, so that it has numbers to show.
 

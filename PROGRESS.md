@@ -10,7 +10,7 @@
 | 6 | Admin dashboard | Done, 22 December 2026 |
 | 7 | Name and address model | Done, 22 December 2026 |
 | 8 | Evaluation | Done, 23 December 2026, except for scoring the AI's answers |
-| 9 | Finish and publish | Done, 23 December 2026. Not yet on the internet, see docs/deploy-railway.md |
+| 9 | Finish and publish | Done, 23 December 2026. Online at https://maskmitra-production.up.railway.app |
 
 ## How to run it
 
@@ -30,7 +30,7 @@
 More:
 
 - Tests: `.venv/bin/pytest` in `backend` (341 pass, needs the database) and `npm test` in
-  `frontend` (31 pass). GitHub runs them after every push.
+  `frontend` (31 pass).
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo of the masking: `.venv/bin/python demo.py` in `backend`
 - After getting a new version of the code: `.venv/bin/alembic upgrade head` in `backend`
@@ -280,7 +280,8 @@ All commands run from the `ml` folder.
 
 ### Known limits
 
-- The guide for Railway follows its documentation, but nobody has tried it with this project yet.
+- **Railway's trial ends about 22 January 2027, and then the site stops.** Before that, choose the Free plan
+  and deploy again, see docs/deploy-railway.md.
 - All limits, such as 20 messages a minute, are counted in the memory of one running app. A restart
   resets them, and a second copy of the app would count for itself.
 - One name model for everybody means that long messages wait for each other. 40 at once took 4 seconds
