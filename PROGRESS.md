@@ -9,7 +9,7 @@
 | 5 | Database and login | Done, 22 December 2026 |
 | 6 | Admin dashboard | Done, 22 December 2026 |
 | 7 | Name and address model | Done, 22 December 2026 |
-| 8 | Evaluation | Results are there. Open: hand check of 100 messages, and scoring the AI's answers |
+| 8 | Evaluation | Done, 23 December 2026, except for scoring the AI's answers |
 | 9 | Finish and publish | |
 
 ## How to run it
@@ -239,10 +239,13 @@ The results and the 10 worst mistakes are in [ml/EVALUATION.md](ml/EVALUATION.md
 
 All commands run from the `ml` folder.
 
-1. Check 100 messages by hand: `../backend/.venv/bin/python evaluate/check_messages.py`. Then compare
-   again: `.venv/bin/python evaluate/compare.py`
-2. Put a Groq key into `.env`, let the AI answer 15 questions, and score its answers:
-   `../backend/.venv/bin/python evaluate/answers.py ask`, then the same with `score`
+1. **Do the AI's answers stay useful after masking?** Put a Groq key into `.env`, let the AI answer 15
+   questions, and score its answers: `../backend/.venv/bin/python evaluate/answers.py ask`, then the
+   same with `score`.
+2. **A careful check of the marks.** So far, a person only looked quickly through 100 of the 500
+   messages. To do it properly, run `../backend/.venv/bin/python evaluate/check_messages.py`, open
+   http://localhost:8020 and use the button Change. Then compare again:
+   `.venv/bin/python evaluate/compare.py`
 
 ### Choices worth remembering
 

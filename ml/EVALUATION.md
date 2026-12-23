@@ -3,7 +3,8 @@
 500 new messages, run on 22 December 2026. The rules are in [evaluate/RULES.md](evaluate/RULES.md), and
 they were written before the first run. All numbers are in [evaluation.json](evaluation.json).
 
-**Not final yet:** 0 of the 500 messages are checked by a person so far.
+**Seen by a person:** 100 of the 500 messages, chosen at random. No mistake in the marks was reported.
+This was a quick look and not a careful check, so some marks can still be wrong.
 
 ## In short
 
@@ -44,10 +45,10 @@ private data was found. F1: both in one number.
 | Wrong detections | 81 | 310 | 326 |
 | Harmless messages with one | 17% | 33% | 35% |
 | Ordinary text hidden | 2.5% | 15.0% | 15.6% |
-| Time per message | 2.5 ms | 2.9 ms | 3.0 ms |
+| Time per message, in four runs | 2.3 to 2.5 ms | 2.9 to 3.4 ms | 3.0 to 4.0 ms |
 
 The numbers in brackets show how much could be luck: 95 of 100 other samples of this size would land in that
-range. "Harmless messages" are the 118 messages without any private data.
+range. The speed changes a little with every run, so the table shows the range. "Harmless messages" are the 118 messages without any private data.
 
 ## The 10 worst mistakes of MaskMitra
 

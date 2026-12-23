@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check the messages</title>
+    <style>
+      :root {
+        --paper: oklch(98.5% 0.004 250);
+        --panel: oklch(100% 0 0);
+        --line: oklch(88% 0.012 250);
+        --ink: oklch(25% 0.02 260);
+        --quiet: oklch(48% 0.02 260);
+        --alarm: oklch(47% 0.17 27);
+        --done: oklch(45% 0.11 150);
+        --private: oklch(87% 0.15 92);
+        --neutral: oklch(87% 0.012 250);
+        --font: ui-sans-serif, system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        overflow-x: clip;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 1rem/1.7 var(--font);
+      }
+      header,
+      main {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+      progress {
+        width: 100%;
+        height: 0.5rem;
+        accent-color: var(--done);
+      }
+      dl {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 0.5rem 1rem;
+        margin: 1rem 0;
+      }
+      dd {
+        margin: 0;
+      }
+      ol {
+        margin: 1rem 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--line);
+      }
+      li {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr) max-content;
+        gap: 0.75rem;
+        align-items: start;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      li form,
+      li .problem {
+        grid-column: 2 / -1;
+      }
+      .text {
+        margin: 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      mark {
+        padding: 0.125rem 0.25rem;
+        border-radius: 0.125rem;
+        background: var(--private);
+        color: var(--ink);
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+      mark.neutral {
+        background: var(--neutral);
+      }
+      mark b {
+        margin-left: 0.375rem;
+        font-size: 0.75rem;
+      }
+      button,
+      textarea {
+        border: 1px solid var(--ink);
+        border-radius: 0.375rem;
+        background: var(--panel);
+        color: var(--ink);
+        font: inherit;
+      }
+      button {
+        min-height: 2.5rem;
+        padding: 0 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--line);
+      }
+      button:disabled {
+        cursor: wait;
+        opacity: 0.6;
+      }
+      button.main {
+        min-height: 3rem;
+        background: var(--ink);
+        color: var(--paper);
+      }
+      textarea {
+        width: 100%;
+        min-height: 7rem;
+        margin-bottom: 0.5rem;
+        padding: 0.5rem 0.75rem;
+      }
+      :focus-visible {
+        outline: 3px solid var(--done);
+        outline-offset: 2px;
+      }
+      .state {
+        color: var(--done);
+        font-weight: 500;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-bottom: 2rem;
+      }
+      summary {
+        width: fit-content;
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .problem {
+        color: var(--alarm);
+      }
+      small,
+      .hint {
+        color: var(--quiet);
+        font-size: 0.875rem;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 id="progress-text" aria-live="polite">Loading</h1>
+      <progress id="progress" max="100" value="0" aria-labelledby="progress-text"></progress>
+    </header>
+    <main>
+      <p>
+        Read these messages. Is every private part marked with the right type, and nothing else? If
+        something is wrong, click <b>Wrong</b> beside that message. Then click the button at the end.
+      </p>
+      <details id="help" open>
+        <summary>What counts as what?</summary>
+        <dl>
+          <dt><mark>Mehta<b>NAME</b></mark></dt>
+          <dd>A person, without titles such as Dr, Mrs or ji.</dd>
+          <dt><mark>9 Hill Lane, Pune<b>ADDRESS</b></mark></dt>
+          <dd>It has a house, a street or a village.</dd>
+          <dt><mark class="neutral">Pune<b>PLACE</b></mark></dt>
+          <dd>A city or an area alone.</dd>
+          <dt><mark class="neutral">4471<b>OTHER</b></mark></dt>
+          <dd>Private, but none of our types: a bank account, a PIN, a date of birth.</dd>
+        </dl>
+        <p class="hint">
+          The other types are AADHAAR, PAN, PHONE, EMAIL, UPI, IFSC, API_KEY and PASSWORD.
+        </p>
+      </details>
+      <ol id="list"></ol>
+      <p id="problem" class="problem" role="alert" hidden></p>
+      <nav>
+        <button id="next" class="main"></button>
+        <button id="back">Back</button>
+      </nav>
+    </main>
+
+    <script>
+      const SIZE = 10; // messages on one screen
+      const byId = (id) => document.getElementById(id);
+      let messages = [];
+      let first = 0; // where the current screen starts
+
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text; // always as text, never as HTML
+        node.className = className;
+        return node;
+      }
+
+      function explain(node, error) {
+        node.textContent =
+          error instanceof TypeError
+            ? "This could not be saved. Is the program still running?"
+            : error.message;
+        node.hidden = false;
+      }
+
+      const group = () => messages.slice(first, first + SIZE);
+
+      function showScreen(start) {
+        first = start;
+        byId("list").replaceChildren(...group().map(row));
+        byId("back").hidden = first === 0;
+        byId("problem").hidden = true;
+        byId("help").open = first === 0;
+        showProgress();
+        scrollTo(0, 0);
+      }
+
+      function showProgress() {
+        const done = messages.filter((message) => message.checked).length;
+        const range = `Messages ${first + 1} to ${first + group().length}`;
+        byId("progress").max = messages.length;
+        byId("progress").value = done;
+        byId("progress-text").textContent =
+          done === messages.length
+            ? `All ${done} are checked. Thank you! You can go back to the chat.`
+            : `${range} (${done} of ${messages.length} checked)`;
+        const open = group().filter((message) => !message.checked).length;
+        byId("next").hidden = done === messages.length;
+        byId("next").textContent =
+          open === 0 ? "Next" : open === SIZE ? `All ${SIZE} are right` : `The other ${open} are right`;
+      }
+
+      async function save(id, corrected) {
+        const response = await fetch(`/messages/${id}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ corrected }),
+        });
+        const answer = await response.json();
+        if (!response.ok) throw new Error(`Please change this: ${answer.detail}`);
+        messages = messages.map((message) => (message.id === id ? answer : message));
+      }
+
+      byId("next").onclick = async () => {
+        if (byId("list").querySelector("form")) {
+          return explain(byId("problem"), new Error("Please save or cancel your correction first."));
+        }
+        byId("next").disabled = true;
+        try {
+          for (const message of group()) if (!message.checked) await save(message.id, null);
+          const open = messages.findIndex((message) => !message.checked);
+          showScreen(open === -1 ? first : Math.floor(open / SIZE) * SIZE);
+        } catch (error) {
+          explain(byId("problem"), error);
+        } finally {
+          byId("next").disabled = false;
+        }
+      };
+      byId("back").onclick = () => showScreen(first - SIZE);
+
+      function row(message) {
+        const item = element("li");
+        const text = element("p", "", "text");
+        for (const { text: part, type } of message.pieces) {
+          if (!type) {
+            text.append(part);
+            continue;
+          }
+          const mark = element("mark", part, ["PLACE", "OTHER"].includes(type) ? "neutral" : "");
+          mark.append(element("b", type));
+          text.append(mark);
+        }
+        const wrong = element("button", message.checked ? "Change" : "Wrong");
+        wrong.setAttribute("aria-label", `${wrong.textContent}: message ${message.id}`);
+        wrong.onclick = () => {
+          wrong.hidden = true;
+          item.append(correction(message, item));
+          item.querySelector("textarea").focus();
+        };
+        item.append(element("small", message.id), text, wrong);
+        if (message.changed) item.append(element("span"), element("span", "Corrected", "state"));
+        return item;
+      }
+
+      function correction(message, item) {
+        const form = element("form");
+        const box = element("textarea", message.message);
+        box.setAttribute("aria-label", "The message with its marks");
+        const hint =
+          "Private parts look like this: [NAME Mehta]. You can also write a message of your own." +
+          (message.message.includes("~~") ? " Leave the ~~ inside a key as it is." : "");
+        const store = element("button", "Save", "main");
+        const cancel = element("button", "Cancel");
+        cancel.type = "button";
+        cancel.onclick = () => item.replaceWith(row(message));
+        const problem = element("p", "", "problem");
+        problem.setAttribute("role", "alert");
+        form.onsubmit = async (event) => {
+          event.preventDefault();
+          try {
+            await save(message.id, box.value);
+            item.replaceWith(row(messages.find(({ id }) => id === message.id)));
+            byId("problem").hidden = true;
+            showProgress();
+          } catch (error) {
+            explain(problem, error);
+          }
+        };
+        form.append(box, element("p", hint, "hint"), store, " ", cancel, problem);
+        return form;
+      }
+
+      fetch("/messages")
+        .then((response) => response.json())
+        .then((loaded) => {
+          messages = loaded;
+          const open = messages.findIndex((message) => !message.checked);
+          showScreen(open === -1 ? 0 : Math.floor(open / SIZE) * SIZE);
+        })
+        .catch(() => {
+          byId("progress-text").textContent = "The messages could not be loaded";
+        });
+    </script>
+  </body>
+</html>

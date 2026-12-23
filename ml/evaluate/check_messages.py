@@ -1,97 +1,76 @@
-"""Check the marks of the test messages by hand, one message after the other.
+"""Check the marks of the test messages by hand, on a page in the browser.
 
 From the ml folder:   ../backend/.venv/bin/python evaluate/check_messages.py
+Then open http://localhost:8020
 
-It never shows what any system found, so your check stays fair. You can stop and go on later.
+The page never shows what any system found, so your check stays fair. Every click is saved at once,
+so you can close the page and go on later.
 """
 
-import subprocess
-import tempfile
-from collections.abc import Callable
 from pathlib import Path
+from threading import Lock
+
+import uvicorn
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
 
 from messages import MARK, load, problems, save
 
 GOAL = 100  # the messages are in random order, so the first 100 stand for all of them
+PAGE = Path(__file__).with_name("check_page.html")
 
-HELP = """
-Is every private part marked with the right type, and nothing else?
-
-  NAME      a person, without titles such as Dr, Mrs or ji
-  ADDRESS   has a house, street or village. A city or an area alone is a PLACE
-  OTHER     private, but no type of ours: a bank account, a PIN, a date of birth
-  and AADHAAR, PAN, PHONE, EMAIL, UPI, IFSC, API_KEY, PASSWORD
-
-  Enter   everything is right
-  e       correct the marks, or write a message of your own instead. It opens a small editor:
-          make your change, then press Ctrl+X, y and Enter
-  b       go back one message
-  q       stop, and go on later
-"""
+app = FastAPI()
+lock = Lock()  # two quick clicks must not overwrite each other
 
 
-def show(message: dict) -> str:
-    """The message with its private parts on yellow, each followed by its type."""
-    marked = message["message"].replace("~~", "")
-    return MARK.sub(lambda mark: f"\033[30;43m{mark[2]}\033[0m\033[2m {mark[1]}\033[0m", marked)
+class Answer(BaseModel):
+    corrected: str | None = None  # left out if everything is marked right
 
 
-def edit(old: str) -> str:
-    """Open the message in nano, a small editor that every Mac and Linux computer has."""
-    with tempfile.TemporaryDirectory() as folder:
-        file = Path(folder) / "message.txt"
-        file.write_text(old)
-        subprocess.run(["nano", "-w", str(file)])  # -w keeps long lines in one piece
-        return file.read_text().rstrip("\n") or old
+@app.get("/")
+def page() -> FileResponse:
+    return FileResponse(PAGE)
 
 
-def check(
-    messages: list[dict],
-    ask: Callable[[str], str] = input,
-    change: Callable[[str], str] = edit,
-    store: Callable[[list[dict]], None] = save,
-) -> None:
-    number = next((i for i, m in enumerate(messages[:GOAL]) if not m["checked"]), GOAL)
-    while number < GOAL:
-        message = messages[number]
-        print(f"\n\033[1m{number + 1} of {GOAL}\033[0m  ({message['language']}, {message['style']})\n")
-        print(show(message))
-        answer = ask("\nEnter = right, e = change, b = back, q = stop: ").strip().lower()
-        if answer == "q":
-            break
-        if answer == "b":
-            number = max(number - 1, 0)
-            continue
-        if answer == "e":
-            new = change(message["message"])
-            if wrong := problems(new):
-                print("\nPlease change this again:", "; ".join(wrong))
-                continue
-            if new != message["message"]:
-                message.update(message=new, changed=True)
-                store(messages)
-                continue  # show it again, so the new marks can be checked too
-        elif answer:
-            print("Please press Enter, e, b or q.")
-            continue
+@app.get("/messages")
+def messages() -> list[dict]:
+    return [for_the_page(message) for message in load()[:GOAL]]
+
+
+@app.post("/messages/{number}")
+def save_answer(number: int, answer: Answer) -> dict:
+    with lock:
+        everything = load()
+        message = next((m for m in everything[:GOAL] if m["id"] == number), None)
+        if message is None:
+            raise HTTPException(404, "There is no such message.")
+        if answer.corrected is not None and answer.corrected != message["message"]:
+            wrong = problems(answer.corrected) if answer.corrected.strip() else ["it is empty"]
+            if wrong:
+                raise HTTPException(422, "; ".join(wrong))
+            message.update(message=answer.corrected, changed=True)
         message["checked"] = True
-        store(messages)
-        number += 1
+        save(everything)
+    return for_the_page(message)
 
 
-def main() -> None:
-    messages = load()
-    print(HELP)
-    try:
-        check(messages)
-    except (EOFError, KeyboardInterrupt):
-        print()
-    done = sum(message["checked"] for message in messages)
-    changed = sum(message.get("changed", False) for message in messages)
-    print(f"\nChecked {done} of {GOAL}, changed {changed}. Everything is saved.")
-    if done >= GOAL:
-        print("Now run the comparison again:  .venv/bin/python evaluate/compare.py")
+def for_the_page(message: dict) -> dict:
+    """Cut the text at its marks, so that the page can put the private parts in colour."""
+    text = message["message"].replace("~~", "")
+    pieces, position = [], 0
+    for mark in MARK.finditer(text):
+        pieces += [{"text": text[position : mark.start()]}, {"text": mark[2], "type": mark[1]}]
+        position = mark.end()
+    return {
+        "id": message["id"],
+        "message": message["message"],
+        "checked": message["checked"],
+        "changed": message.get("changed", False),
+        "pieces": [*pieces, {"text": text[position:]}],
+    }
 
 
 if __name__ == "__main__":
-    main()
+    print("Open http://localhost:8020 to check the messages. Ctrl+C stops it.")
+    uvicorn.run(app, host="127.0.0.1", port=8020, log_level="warning")

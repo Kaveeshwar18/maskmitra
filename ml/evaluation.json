@@ -1,8 +1,8 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "messages": 500,
- "checked_by_hand": 0,
- "changed_by_hand": 0,
+ "confirmed_by_a_person": 100,
+ "corrected_by_a_person": 0,
  "systems": {
   "MaskMitra": {
    "types": {
@@ -163,7 +163,7 @@
     "share": 0.169
    },
    "ordinary_text_hidden": 0.025,
-   "milliseconds_per_message": 2.456
+   "milliseconds_per_message": 2.288
   },
   "Presidio, default": {
    "types": {
@@ -324,7 +324,7 @@
     "share": 0.331
    },
    "ordinary_text_hidden": 0.15,
-   "milliseconds_per_message": 2.883
+   "milliseconds_per_message": 2.975
   },
   "Presidio, Indian rules on": {
    "types": {
@@ -485,7 +485,7 @@
     "share": 0.347
    },
    "ordinary_text_hidden": 0.156,
-   "milliseconds_per_message": 3.02
+   "milliseconds_per_message": 4.022
   }
  },
  "mistakes_of_maskmitra": {

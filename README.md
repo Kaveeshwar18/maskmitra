@@ -77,7 +77,7 @@ written before the first run, and the app was not changed afterwards.
 | Messages in which something private stays visible | 29% | 61% | 52% |
 | The same, only for types that both tools know | 33% | 50% | 37% |
 | Ordinary text hidden by mistake | 2.5% | 15.0% | 15.6% |
-| Time per message | 2.5 ms | 2.9 ms | 3.0 ms |
+| Time per message, in four runs | 2.3 to 2.5 ms | 2.9 to 3.4 ms | 3.0 to 4.0 ms |
 
 It is strong on Aadhaar, PAN, UPI and IFSC, and weak on names: it finds 58% of them, Presidio 74%. The
 [full report](ml/EVALUATION.md) has every type, the 10 worst mistakes, and what the numbers cannot tell.

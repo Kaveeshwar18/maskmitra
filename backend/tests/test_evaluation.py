@@ -5,13 +5,15 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
 sys.path += [str(Path(__file__).parents[2] / "ml" / "evaluate")]
 
 import answers
 import check_messages
+import messages
 from measure import Result, false_alarms, leaks, merge, ordinary_text_hidden, score_type
-from messages import MARK, load, problems, read_marks
+from messages import MARK, load, problems, read_marks, save
 
 from app.llm.base import LLMError
 
@@ -19,14 +21,14 @@ from app.llm.base import LLMError
 
 
 def test_the_exam_has_the_promised_messages() -> None:
-    messages = load()
-    assert [message["id"] for message in messages] == list(range(1, 501))
-    assert len({message["message"] for message in messages}) == 500
-    styles = Counter(message["style"] for message in messages)
-    languages = Counter(message["language"] for message in messages)
+    exam = load()
+    assert [message["id"] for message in exam] == list(range(1, 501))
+    assert len({message["message"] for message in exam}) == 500
+    styles = Counter(message["style"] for message in exam)
+    languages = Counter(message["language"] for message in exam)
     assert min(styles["misspelled"], styles["odd spacing"]) >= 30
     assert min(languages["english"], languages["hinglish"]) >= 150
-    kinds = [{kind for kind, _ in MARK.findall(message["message"])} for message in messages]
+    kinds = [{kind for kind, _ in MARK.findall(message["message"])} for message in exam]
     assert sum(found <= {"PLACE"} for found in kinds) >= 100  # nothing private in them
 
 
@@ -142,25 +144,35 @@ def test_leaks_can_be_counted_for_some_types_only() -> None:
 # --- The two parts for a person ----------------------------------------------------------------
 
 
-def test_checking_by_hand_saves_every_step(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(check_messages, "GOAL", 3)
-    messages = [
-        {"id": i, "language": "english", "style": "normal", "checked": False, "message": text}
-        for i, text in enumerate(["one", "hi Zed", "three"], 1)
+def test_checking_by_hand_saves_every_click(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setattr(messages, "FILE", tmp_path / "messages.jsonl")
+    monkeypatch.setattr(check_messages, "GOAL", 2)
+    texts = ["hello", "hi Zed, key [API_KEY ab~~cd]", "not part of the check"]
+    save([{"id": i, "checked": False, "message": text} for i, text in enumerate(texts, 1)])
+    page = TestClient(check_messages.app)
+    assert "Check the messages" in page.get("/").text
+    assert [message["id"] for message in page.get("/messages").json()] == [1, 2]
+    assert page.get("/messages").json()[1]["pieces"] == [
+        {"text": "hi Zed, key "},
+        {"text": "abcd", "type": "API_KEY"},
+        {"text": ""},
     ]
-    stored: list[int] = []
-    edits = iter(["hi [NAM Zed]", "hi [NAME Zed]"])  # the first one has a typing mistake
-    keys = iter(["", "e", "e", "", "b", "", "q"])
-    check_messages.check(
-        messages,
-        ask=lambda question: next(keys),
-        change=lambda old: next(edits),
-        store=lambda current: stored.append(sum(m["checked"] for m in current)),
-    )
-    assert [m["checked"] for m in messages] == [True, True, False]  # stopped before the last one
-    assert messages[1]["message"] == "hi [NAME Zed]" and messages[1]["changed"]
-    assert "changed" not in messages[0]
-    assert stored == [1, 1, 2, 2]
+
+    assert page.post("/messages/1", json={}).json()["checked"]
+    assert [message["checked"] for message in load()] == [True, False, False]
+
+    for bad, reason in [("hi [NAM Zed]", "unknown mark"), (" ", "empty")]:
+        refused = page.post("/messages/2", json={"corrected": bad})
+        assert refused.status_code == 422 and reason in refused.json()["detail"]
+    assert load()[1] == {"id": 2, "checked": False, "message": texts[1]}  # nothing was saved
+
+    corrected = "hi [NAME Zed], key [API_KEY ab~~cd]"
+    assert page.post("/messages/2", json={"corrected": corrected}).json()["changed"]
+    assert load()[1] == {"id": 2, "checked": True, "message": corrected, "changed": True}
+    assert "changed" not in load()[0]
+    assert page.post("/messages/3", json={}).status_code == 404
 
 
 class NotingAI:

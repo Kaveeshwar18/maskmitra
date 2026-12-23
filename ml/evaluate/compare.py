@@ -123,8 +123,8 @@ def main() -> None:
     report = {
         "date": str(date.today()),
         "messages": len(raw),
-        "checked_by_hand": sum(message["checked"] for message in raw),
-        "changed_by_hand": sum(message.get("changed", False) for message in raw),
+        "confirmed_by_a_person": sum(message["checked"] for message in raw),
+        "corrected_by_a_person": sum(message.get("changed", False) for message in raw),
         "systems": {},
     }
     systems = {
@@ -156,7 +156,7 @@ def main() -> None:
 
 def print_tables(report: dict) -> None:
     systems = report["systems"]
-    print(f"{report['messages']} messages, {report['checked_by_hand']} checked by hand\n")
+    print(f"{report['messages']} messages, {report['confirmed_by_a_person']} confirmed by a person\n")
     print("| Type | Items | " + " | ".join(f"{name}: P / R / F1" for name in systems) + " |")
     print("|---|---|" + "---|" * len(systems))
     for kind in PRIVATE:
