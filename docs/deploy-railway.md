@@ -56,6 +56,8 @@ In **Settings** of the same service:
 
 - **Serverless**, under Deploy: switch it on. The app then sleeps after some minutes without visitors,
   and uses no memory you pay for. The first visitor afterwards waits a little, or has to load again.
+  Railway lets an app sleep when it sends nothing for 5 minutes. Measured on a laptop, this app sent
+  nothing in 6 quiet minutes.
 - **Healthcheck path**: `/health`
 - **Wait for CI**: switch it on. A new version then goes online only if all tests on GitHub pass.
 

@@ -37,19 +37,16 @@ downloads everything. Ctrl+C stops it, and your chats stay.
 ## How it works
 
 ```mermaid
-flowchart LR
-    You(["You, in the browser"]) -->|message| App
-    subgraph MaskMitra
-        App["Web app<br/>login, limits"] --> Detect["Detectors<br/>8 rules and a spaCy model"]
-        Detect --> Mask["Masking<br/>values become labels"]
-        Restore["Restoring<br/>labels become values"]
-    end
-    Mask -->|labels only| AI(["AI<br/>Groq, or a fake one"])
-    AI -->|reply with labels| Restore
+flowchart TD
+    You(["You, in the browser"]) -->|message| App["Web app: login and limits"]
+    App --> Detect["Detectors: 8 rules and a spaCy model"]
+    Detect --> Mask["Masking: values become labels"]
+    Mask -->|labels only| AI(["AI: Groq, or a fake one"])
+    AI -->|reply with labels| Restore["Restoring: labels become values"]
     Restore -->|reply with your values| You
-    Mask <-->|masked messages,<br/>encrypted values| DB[("PostgreSQL")]
-    DB -.-> Restore
-    Detect -.->|a detector breaks| Stop["Message blocked"]
+    Mask -->|masked messages, encrypted values| DB[("PostgreSQL")]
+    DB --> Restore
+    Detect -.->|if a detector breaks| Stop["Message blocked"]
 ```
 
 | Step | Text |
