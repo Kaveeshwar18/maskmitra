@@ -57,7 +57,7 @@ export function App() {
       <button
         type="button"
         onClick={start}
-        className="mt-3 h-10 rounded-md border border-ink px-4 font-medium hover:bg-line active:bg-line/60 pointer-coarse:h-12"
+        className="mt-3 h-11 rounded-lg border border-ink bg-panel px-4 font-medium pointer-coarse:h-12"
       >
         Try again
       </button>

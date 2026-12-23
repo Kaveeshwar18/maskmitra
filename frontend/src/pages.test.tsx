@@ -1,10 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
+import startPage from "../index.html?raw";
+import { Board } from "./Board";
 import { ChatPage } from "./ChatPage";
-import { Landing } from "./Landing";
 import { Login } from "./Login";
-import { Mascot } from "./Mascot";
-import { plainText, TapedText, type Part } from "./TapedText";
 
 const nothing = () => {};
 
@@ -32,28 +31,25 @@ test("without saved chats the list says so", () => {
   expect(html).toContain("Nothing saved yet.");
 });
 
-test("an example sends its real text, and a screen reader does not hear the label twice", () => {
-  const parts: Part[] = ["Call ", { value: "98765 43210", type: "PHONE", label: "[PHONE_1]" }, "."];
-  expect(plainText(parts)).toBe("Call 98765 43210.");
-  const html = renderToStaticMarkup(<TapedText parts={parts} />);
-  expect(html).toMatch(/aria-hidden="true"[^>]*bg-tape-phone[^>]*>\[PHONE_1\]/);
+test("the empty chat shows what the AI would get of an example", () => {
+  const html = renderToStaticMarkup(<ChatPage firstChats={[]} onLoggedOut={nothing} />);
+  expect(html).toMatch(/bg-type-pan[^>]*>ABCPE1234F</);
+  expect(html).toMatch(/bg-type-pan[^>]*>\[PAN_1\]</);
 });
 
-test("moving tape can be paused", () => {
-  expect(renderToStaticMarkup(<Login onDone={nothing} />)).toContain("Pause animation");
-});
-
-test("two mascots never share their colours, so hiding one cannot break the other", () => {
-  const html = renderToStaticMarkup(<><Mascot /><Mascot /></>);
-  const names = [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]);
-  expect(names.length).toBeGreaterThan(0);
-  expect(new Set(names).size).toBe(names.length);
+test("the login page shows all ten types with their labels", () => {
+  const html = renderToStaticMarkup(<Board />);
+  expect(html.match(/<li/g)).toHaveLength(10);
+  expect(html).toMatch(/98765 43210<.*bg-type-phone[^>]*>\[PHONE_1\]</);
+  expect(html).toMatch(/bg-ink[^>]*>\[REMOVED_PASSWORD\]</);
 });
 
 test("the start page names the limits, leads to the demo and fits the safety headers", () => {
-  const html = renderToStaticMarkup(<Landing />);
+  const html = startPage;
   expect(html).toContain('href="/app/#demo"');
-  expect(html).toContain("Please use made-up ones.");
-  expect(html).toContain("MaskMitra finds 58% of them, Presidio 74%.");
-  expect(html).not.toMatch(/ style=| on\w+=|<script/); // our Content-Security-Policy blocks all of these
+  expect(html).toContain("please use made-up ones.");
+  expect(html).toContain("Presidio finds more names.");
+  expect(html).toMatch(/Names found[^]*?>58%<[^]*?>74%</);
+  // Our Content-Security-Policy blocks styles and scripts that stand in the page itself.
+  expect(html).not.toMatch(/ style=| on\w+=|<style|<script(?![^>]* src=)/);
 });

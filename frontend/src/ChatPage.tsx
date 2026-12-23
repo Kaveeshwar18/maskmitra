@@ -11,9 +11,10 @@ import {
 import { EMPTY_CHAT, updateChat } from "./chat";
 import { Composer } from "./Composer";
 import { EmptyChat } from "./EmptyChat";
+import { countLabels, pairUp } from "./labels";
+import { Logo } from "./Logo";
 import { SavedChats } from "./SavedChats";
 import { TurnView } from "./TurnView";
-import { Wordmark } from "./Wordmark";
 
 type Props = {
   firstChats: SavedChat[];
@@ -21,18 +22,22 @@ type Props = {
   onDashboard?: () => void; // only for admins
 };
 
-const HEADER_BUTTON =
-  "h-10 rounded-md px-2 font-medium whitespace-nowrap hover:bg-line active:bg-line/60 pointer-coarse:h-12 md:px-3";
+const QUIET_BUTTON =
+  "h-11 rounded-lg px-3 text-left font-medium whitespace-nowrap hover:bg-panel active:bg-panel/60 pointer-coarse:h-12";
 
 export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
   const [chat, tell] = useReducer(updateChat, EMPTY_CHAT);
   const [chats, setChats] = useState(firstChats);
   const [problem, setProblem] = useState("");
-  const [listIsOpen, setListIsOpen] = useState(false); // only matters on small screens
+  const [menuIsOpen, setMenuIsOpen] = useState(false); // only matters on small screens
+  const [hot, setHot] = useState<string | null>(null); // the label that somebody points at
   const lastId = useRef(0);
   const lastClick = useRef(0);
   const end = useRef<HTMLDivElement>(null);
   const busy = chat.turns.some((turn) => turn.state === "waiting");
+  const answered = chat.turns.filter((turn) => turn.state === "answered");
+  const known = answered.flatMap((turn) => pairUp(turn.typed, turn.maskedText));
+  const hidden = countLabels(answered.map((turn) => turn.maskedText));
 
   // Keep the newest message in view.
   useEffect(() => {
@@ -67,7 +72,7 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
   function startNew() {
     lastClick.current++; // a chat that is still loading must not replace the new one
     setProblem("");
-    setListIsOpen(false);
+    setMenuIsOpen(false);
     tell({ type: "cleared" });
   }
 
@@ -77,7 +82,7 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
       const messages = await openChat(id);
       if (click !== lastClick.current) return; // something else was clicked in the meantime
       tell({ type: "opened", conversationId: id, messages });
-      setListIsOpen(false);
+      setMenuIsOpen(false);
     });
   }
 
@@ -91,91 +96,95 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-7xl flex-col px-4 md:px-6">
-      <header className="flex min-h-16 flex-wrap items-center">
-        <Wordmark />
-        <div className="ml-auto flex items-center">
+    <div className="flex h-dvh flex-col lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <h1 className="sr-only">Chat with MaskMitra</h1>
+
+      <aside className="relative z-10 flex min-h-0 flex-col lg:px-4 lg:pb-4">
+        <div className="flex h-16 shrink-0 items-center justify-between px-4 text-cobalt lg:h-20 lg:px-2">
+          <Logo />
           <button
             type="button"
-            aria-expanded={listIsOpen}
-            aria-controls="saved-chats"
-            onClick={() => setListIsOpen(!listIsOpen)}
-            className={`${HEADER_BUTTON} lg:hidden`}
+            aria-expanded={menuIsOpen}
+            aria-controls="menu"
+            onClick={() => setMenuIsOpen(!menuIsOpen)}
+            className={`${QUIET_BUTTON} text-ink lg:hidden`}
           >
-            Chats
-          </button>
-          {chat.turns.length > 0 && (
-            <button type="button" onClick={startNew} className={HEADER_BUTTON}>
-              New chat
-            </button>
-          )}
-          {onDashboard && (
-            <button type="button" onClick={onDashboard} className={HEADER_BUTTON}>
-              Dashboard
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => attempt(async () => logOut().then(onLoggedOut))}
-            className={HEADER_BUTTON}
-          >
-            Log out
+            Menu
           </button>
         </div>
-      </header>
-
-      {problem && (
-        <p role="alert" className="py-3 text-alarm">
-          {problem}
-        </p>
-      )}
-
-      <div className="flex-1 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
-        <nav
-          id="saved-chats"
-          aria-label="Saved chats"
-          className={`pb-6 lg:sticky lg:top-0 lg:block lg:max-h-dvh lg:self-start lg:overflow-y-auto ${listIsOpen ? "" : "hidden"}`}
+        <div
+          id="menu"
+          className={`${menuIsOpen ? "flex" : "hidden"} max-h-[80dvh] min-h-0 flex-col gap-5 bg-paper p-4 max-lg:absolute max-lg:inset-x-0 max-lg:top-16 max-lg:shadow-xl lg:flex lg:max-h-none lg:flex-1 lg:p-0`}
         >
-          <SavedChats chats={chats} current={chat.conversationId} onOpen={open} onDelete={remove} />
-        </nav>
-
-        <div className="flex min-h-[calc(100dvh-4rem)] min-w-0 flex-col">
-          <main className="flex-1">
-            {chat.turns.length === 0 ? (
-              <EmptyChat onPick={(text) => send(text)} />
-            ) : (
-              <>
-                <div
-                  aria-hidden // each message repeats these headings for screen readers
-                  className="sticky top-0 z-10 hidden grid-cols-2 gap-3 bg-paper py-3 font-semibold md:grid"
-                >
-                  <span className="pl-5">What you typed</span>
-                  <span className="pl-5">What the AI saw</span>
-                </div>
-                <ol aria-live="polite">
-                  {chat.turns.map((turn, index) => (
-                    <TurnView
-                      key={turn.id}
-                      turn={turn}
-                      // Only the last message can be sent again, so the order stays right.
-                      onRetry={
-                        index === chat.turns.length - 1 ? () => send(turn.typed, turn.id) : undefined
-                      }
-                    />
-                  ))}
-                </ol>
-              </>
+          <button
+            type="button"
+            onClick={startNew}
+            className="h-12 shrink-0 rounded-lg bg-ink px-4 font-medium text-panel transition-transform hover:-translate-y-px active:translate-y-0 motion-reduce:transition-none"
+          >
+            New chat
+          </button>
+          <nav aria-label="Saved chats" className="min-h-0 flex-1 overflow-y-auto">
+            <SavedChats chats={chats} current={chat.conversationId} onOpen={open} onDelete={remove} />
+          </nav>
+          <div className="grid shrink-0 border-t border-line pt-3">
+            {onDashboard && (
+              <button type="button" onClick={onDashboard} className={QUIET_BUTTON}>
+                Dashboard
+              </button>
             )}
-            {/* The margin leaves room for the message box, which stays at the bottom. */}
-            <div ref={end} className="scroll-mb-40" />
-          </main>
-
-          {/* A little wider than the messages, so nothing shows at its edges while they scroll. */}
-          <footer className="sticky bottom-0 -mx-1 bg-paper px-1 py-4">
-            <Composer busy={busy} onSend={(text) => send(text)} />
-          </footer>
+            <button
+              type="button"
+              onClick={() => attempt(async () => logOut().then(onLoggedOut))}
+              className={QUIET_BUTTON}
+            >
+              Log out
+            </button>
+          </div>
         </div>
-      </div>
+      </aside>
+
+      <main className="two-sides flex min-h-0 flex-1 flex-col overflow-clip bg-panel md:mx-3 md:mb-3 md:rounded-2xl lg:my-3 lg:ml-0">
+        {/* Each message repeats these headings for screen readers. */}
+        <div aria-hidden className="hidden shrink-0 grid-cols-2 font-display text-2xl md:grid">
+          <span className="px-6 pt-5 pb-2 lg:px-8">Your side</span>
+          <span className="px-6 pt-5 pb-2 text-panel lg:px-8">The AI's side</span>
+        </div>
+        {problem && (
+          <p role="alert" className="mx-4 mt-3 rounded-lg border border-alarm bg-panel p-3 font-medium text-alarm md:mx-6">
+            {problem}
+          </p>
+        )}
+
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          {chat.turns.length === 0 ? (
+            <EmptyChat onPick={(text) => send(text)} />
+          ) : (
+            <ol aria-live="polite">
+              {chat.turns.map((turn, index) => (
+                <TurnView
+                  key={turn.id}
+                  turn={turn}
+                  known={known}
+                  hot={hot}
+                  onHot={setHot}
+                  // Only the last message can be sent again, so the order stays right.
+                  onRetry={index === chat.turns.length - 1 ? () => send(turn.typed, turn.id) : undefined}
+                />
+              ))}
+            </ol>
+          )}
+          <div ref={end} />
+        </div>
+
+        <footer className="grid shrink-0 border-t border-line md:grid-cols-2 md:border-0">
+          <div className="p-4 md:px-6 md:pb-5 lg:px-8">
+            <Composer busy={busy} onSend={(text) => send(text)} />
+          </div>
+          <p className="hidden items-center px-6 text-panel/80 md:flex lg:px-8">
+            {hidden > 0 && `Kept back in this chat: ${hidden} ${hidden === 1 ? "value" : "values"}`}
+          </p>
+        </footer>
+      </main>
     </div>
   );
 }

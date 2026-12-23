@@ -1,36 +1,519 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="tonal" data-motion>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="solid" data-motion>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>MaskMitra: a privacy gateway for AI chat in India</title>
-    <meta name="description" content="Type a message, and MaskMitra swaps phone numbers, PANs, names and seven more types of private data for labels before an AI reads it." />
+    <title>MaskMitra: AI privacy gateway for India</title>
+    <meta
+      name="description"
+      content="Paste a message with a PAN, an Aadhaar number or a password. The AI gets labels in their place, and the reply comes back with your real values."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="MaskMitra: a privacy gateway for AI chat in India" />
-    <meta property="og:description" content="Phone numbers, PANs and names become labels before an AI reads your message." />
+    <meta property="og:title" content="MaskMitra: AI privacy gateway for India" />
+    <meta property="og:description" content="The AI gets labels in place of your private data, and the reply comes back with your real values." />
     <meta property="og:image" content="https://maskmitra-production.up.railway.app/share.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://maskmitra-production.up.railway.app/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#ffe6d3" />
+    <meta name="theme-color" content="#eef0f3" />
     <meta name="site-kind" content="software" />
     <meta name="page-type" content="software" />
-    <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The building blocks in /assets are the open "tasteskill" kit (MIT, see /assets/LICENSE). -->
     <link rel="stylesheet" href="/assets/system.css" />
     <link rel="stylesheet" href="/assets/ui/cards.css" />
     <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
     <link rel="stylesheet" href="/assets/layout/layout.css" />
-    <link rel="stylesheet" href="/landing.css" />
-    <script src="/enter.js"></script>
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <link rel="stylesheet" href="/assets/ui/base.css" />
+    <link rel="stylesheet" href="/assets/ui/chat/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/notify/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/stat/fragment.css" />
+    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
+    <link rel="stylesheet" href="/assets/scenes/scenes.css" />
+    <link rel="stylesheet" href="/assets/scenes/powers-of-ten-pullback/scene.css" />
+    <!-- Our own colours, fonts and pictures. No style stands in this file, because our safety headers block that. -->
+    <link rel="stylesheet" href="/start.css" />
+    <script src="/start.js"></script>
+    <script src="/assets/backgrounds/backgrounds.js"></script>
   </head>
   <body>
-    <!-- type: software; deal: hero product, nav nav-centre (nav-cards needs photographs), close close-type,
-         footer footer-statement, rhythm space, buttons tonal, mark arc (replaced by our own wordmark);
-         moment: iris-opens in #results -->
-    <!--landing-->
+    <!-- type: software. palette cool-grey-cobalt (chosen by the owner), type funnel, ground sky
+         deal: hero triptych, nav nav-mega, close close-word, footer footer-statement, rhythm space, buttons solid,
+         mark dots, grounds bg-band (features) and bg-dots (results)
+         scene: powers-of-ten-pullback in #window. moment: marquee-row in #results -->
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">Skip to content</a>
+        <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>MaskMitra</a>
+        <nav class="nav__links" aria-label="Main">
+          <div class="nav__item">
+            <a class="nav__link" href="#features">
+              Product
+              <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <div class="nav__menu">
+              <div class="wrap grid">
+                <div class="menu-col span-3">
+                  <p class="t-label">In the app</p>
+                  <a href="#window">Chat window<span>Your text and the AI's copy</span></a>
+                  <a href="#hinglish">Detectors<span>Eight rules and a name model</span></a>
+                  <a href="#lanes">Encrypted store<span>Real values, kept apart</span></a>
+                </div>
+                <div class="menu-col span-3">
+                  <p class="t-label">For developers</p>
+                  <a href="https://github.com/Kaveeshwar18/maskmitra">Code on GitHub<span>Python, React and the tests</span></a>
+                  <a href="https://github.com/Kaveeshwar18/maskmitra/blob/main/docs/deploy-railway.md">Deploy guide<span>From Docker to a public link</span></a>
+                  <a href="https://github.com/Kaveeshwar18/maskmitra/blob/main/PROGRESS.md">Known limits<span>What it misses, and why</span></a>
+                </div>
+                <a class="menu-card span-3 start-10" href="https://github.com/Kaveeshwar18/maskmitra/blob/main/ml/EVALUATION.md">
+                  <div class="panel">
+                    <div class="stage stage--fade-br">
+                      <div class="at-corner">
+                        <div class="ui ui-panel ui-stat" data-ui="stat" data-ui-still data-from="584" data-to="584" data-values="31,31,62,42,22,27,29,37,238,65">
+                          <div class="ui-stat__head">
+                            <div class="ui-stat__top"><span class="ui-stat__label">Private items in the test</span></div>
+                            <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>584</span></div>
+                          </div>
+                          <div class="ui-stat__chart">
+                            <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                              <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400" />
+                              <path class="ui-stat__cover" fill-rule="evenodd" d="" />
+                              <g class="ui-stat__bars">
+                                <rect rx="3" x="0" y="105" width="30" height="15" /><rect rx="3" x="41" y="105" width="30" height="15" />
+                                <rect rx="3" x="82" y="90" width="30" height="30" /><rect rx="3" x="123" y="100" width="30" height="20" />
+                                <rect rx="3" x="164" y="109" width="30" height="11" /><rect rx="3" x="205" y="107" width="30" height="13" />
+                                <rect rx="3" x="246" y="106" width="30" height="14" /><rect rx="3" x="287" y="102" width="30" height="18" />
+                                <rect rx="3" x="328" y="6" width="30" height="114" /><rect rx="3" x="369" y="89" width="30" height="31" />
+                              </g>
+                            </svg>
+                            <div class="ui-stat__axis" aria-hidden="true"><span>Aadhaar</span><span>Address</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="t-card">Test report</span>
+                  <span class="t-small muted">500 messages, type by type</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="nav__item"><a class="nav__link" href="#results">Results</a></div>
+          <div class="nav__item"><a class="nav__link" href="#stack">Stack</a></div>
+          <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+        </nav>
+        <div class="nav__actions">
+          <a class="nav__link" href="/app/">Log in</a>
+          <a class="btn btn--primary" href="/app/#demo">Try the demo</a>
+        </div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- The three messages change by themselves. Every text on the blue sheets is what the app really made of it. -->
+      <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+        <div class="wrap">
+          <div class="hero-text grid hero__grid">
+            <div class="span-3">
+              <h1 id="hero-h">AI privacy gateway for India</h1>
+              <p class="hero__lead">
+                MaskMitra finds 10 types of private data in English and Hinglish, and sends the AI labels in their place.
+              </p>
+            </div>
+            <div
+              class="ly-collage span-6 start-4"
+              role="img"
+              aria-label="Three messages, each as it was typed and as the AI receives it: labels stand in place of a name, a PAN, an Aadhaar number and a password"
+            >
+              <div class="ly-collage__set is-on">
+                <div class="ly-piece sheet sheet--you at-1a">
+                  <span class="sheet__side">You type</span>
+                  <p>Write to my bank. My name is <b class="k-name">Amit Verma</b> and my PAN is <b class="k-pan">ABCPE1234F</b>.</p>
+                </div>
+                <div class="ly-piece sheet sheet--ai at-1b">
+                  <span class="sheet__side">The AI gets</span>
+                  <p>Write to my bank. My name is <i class="k-name">NAME_1</i> and my PAN is <i class="k-pan">PAN_1</i>.</p>
+                </div>
+                <div class="ly-piece slip at-1c">
+                  <span class="sheet__side">Locked away</span>
+                  <span class="slip__row k-name"><svg viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg>NAME_1</span>
+                  <span class="slip__row k-pan"><svg viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg>PAN_1</span>
+                </div>
+              </div>
+              <div class="ly-collage__set" aria-hidden="true">
+                <div class="ly-piece sheet sheet--ai at-2a">
+                  <span class="sheet__side">The AI gets</span>
+                  <p>mera Aadhaar <i class="k-aadhaar">AADHAAR_1</i> PAN se link nahi ho raha, kya karu?</p>
+                </div>
+                <div class="ly-piece slip at-2c">
+                  <span class="sheet__side">Found by a rule</span>
+                  <span class="slip__row k-aadhaar">12 digits</span>
+                  <span class="slip__row k-aadhaar">valid checksum</span>
+                </div>
+                <div class="ly-piece sheet sheet--you at-2b">
+                  <span class="sheet__side">You type</span>
+                  <p>mera Aadhaar <b class="k-aadhaar">9999 4105 7058</b> PAN se link nahi ho raha, kya karu?</p>
+                </div>
+              </div>
+              <div class="ly-collage__set" aria-hidden="true">
+                <div class="ly-piece sheet sheet--code at-3a">
+                  <span class="sheet__side">You type</span>
+                  <p>Fix this login:<br />password = "<b class="k-password">Monsoon-42-river</b>"</p>
+                </div>
+                <div class="ly-piece sheet sheet--ai at-3b">
+                  <span class="sheet__side">The AI gets</span>
+                  <p>Fix this login:<br />password = "<i class="k-password">REMOVED_PASSWORD</i>"</p>
+                </div>
+                <div class="ly-piece slip at-3c">
+                  <span class="sheet__side">Not stored</span>
+                  <span class="slip__row k-password">Password</span>
+                </div>
+              </div>
+            </div>
+            <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="/app/#demo">Try the demo</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sc" id="window" data-big-scene="powers-of-ten-pullback" data-big-scene-opts='{"hold": 1}' aria-labelledby="window-h">
+        <div class="sc__stage">
+          <div class="pb__ground" aria-hidden="true"></div>
+          <div class="pb__copy">
+            <p class="t-label">The chat window</p>
+            <h2 id="window-h">MaskMitra shows both sides of a message</h2>
+            <p>Your text stays on the left with the real values. The right side is the copy that went to the AI, so you can check every label yourself.</p>
+            <div class="btn-row"><a class="btn btn--secondary" href="#results">See the test results</a></div>
+          </div>
+          <div class="pb__device">
+            <div class="pb__screen">
+              <div class="ui app" role="img" aria-label="The MaskMitra chat: a complaint to a bank as it was typed, beside the copy with three labels that the AI got">
+                <div class="app__bar">
+                  <span class="app__name"><span class="mark" data-mark="dots"></span>MaskMitra</span>
+                  <span class="app__tab">Complaint to the bank</span>
+                </div>
+                <div class="app__panes">
+                  <div class="app__you">
+                    <span class="sheet__side">You typed</span>
+                    <p>Draft a complaint to my bank. My name is <b class="k-name">Amit Verma</b>, my PAN is <b class="k-pan">ABCPE1234F</b> and my UPI ID is <b class="k-upi">amit@demobank</b>.</p>
+                    <div class="app__reply">
+                      <span class="sheet__side">Reply, with your values back</span>
+                      <p>Dear Sir or Madam, a payment to <b class="k-upi">amit@demobank</b> did not arrive. My PAN is <b class="k-pan">ABCPE1234F</b>. Yours faithfully, <b class="k-name">Amit Verma</b></p>
+                    </div>
+                  </div>
+                  <div class="app__ai">
+                    <span class="sheet__side">The AI got</span>
+                    <p>Draft a complaint to my bank. My name is <i class="k-name">NAME_1</i>, my PAN is <i class="k-pan">PAN_1</i> and my UPI ID is <i class="k-upi">UPI_1</i>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section g2 bg-band" id="features" aria-labelledby="features-h">
+        <div class="wrap">
+          <div class="group">
+            <div class="section-head">
+              <h2 id="features-h">How it works, in four parts. <span class="muted">MaskMitra checks a message before it leaves.</span></h2>
+            </div>
+            <div class="grid">
+              <article class="card card--row card--open span-6" id="hinglish">
+                <h3>Finds private data in Hinglish</h3>
+                <p>Rules find eight types, such as PAN and UPI ID. A small language model finds names and addresses.</p>
+                <div class="panel">
+                  <div class="stage stage--fade-b">
+                    <div class="at-rise fit">
+                      <div class="ui ui-panel ui-chat" data-ui="chat">
+                        <div class="ui-head">
+                          <span class="ui-agent" aria-hidden="true"></span>
+                          <div class="ui-title">MaskMitra</div>
+                          <span class="ui-chat__online">Online</span>
+                          <span class="ui-spacer"></span>
+                        </div>
+                        <div class="ui-chat__body">
+                          <div class="ui-chat__day">Today</div>
+                          <div class="ui-msg ui-msg--me" data-chat-q>
+                            <span class="ui-msg__text">mera PAN ABCPE1234F Aadhaar se link nahi ho raha, kya karu?</span>
+                          </div>
+                          <div class="ui-msg ui-msg--bot" data-chat-a>
+                            <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                            <span class="ui-msg__col">
+                              <span class="ui-chat__answer">Income tax portal par login karke "Link Aadhaar" chuniye. Aapka PAN <b>ABCPE1234F</b> wahan dikhega.</span>
+                              <span class="ui-chat__srcs">
+                                <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg>AI saw PAN_1</span>
+                              </span>
+                            </span>
+                          </div>
+                        </div>
+                        <div class="ui-chat__input">
+                          <span class="ui-chat__ph">Type a message</span>
+                          <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <article class="card card--row card--open span-6" id="lanes">
+                <h3>MaskMitra splits a message three ways</h3>
+                <p>The AI gets labels. Real values are encrypted and stored apart. Passwords and API keys are deleted.</p>
+                <div class="panel">
+                  <div
+                    class="dg"
+                    data-diagram='{"layout": "lanes", "alt": "One message goes into MaskMitra. Labels go to the AI, real values go encrypted into PostgreSQL, and passwords are deleted.", "input": {"label": "Message", "icon": "/glyphs/message.svg", "sub": "as you typed it"}, "core": {"label": "MaskMitra", "icon": "/glyphs/shield.svg"}, "lanes": [{"label": "Labels", "icon": "/glyphs/robot.svg", "done": true, "sub": "sent to the AI"}, {"label": "Values", "icon": "postgres", "done": true, "sub": "stored encrypted"}, {"label": "Passwords", "icon": "/glyphs/delete.svg", "done": true, "sub": "deleted for good"}]}'
+                  ></div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="grid">
+            <article class="card card--row card--open span-6" id="blocks">
+              <h3>MaskMitra blocks what it cannot check</h3>
+              <p>When a detector fails, nothing is sent on. The error and the logs never repeat your text.</p>
+              <div class="panel">
+                <div class="stage">
+                  <div class="at-rise fit" data-ui-loop>
+                    <div class="ui ui-notify" data-ui="notify">
+                      <ul class="ui-notify__list" data-notify-list>
+                        <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Message blocked<time>now</time></span><span class="ui-note__body">It could not be checked, so it was not sent</span></span></li>
+                        <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 4.5v4M8 11.2v.3" /><circle cx="8" cy="8" r="5.5" /></svg></span><span class="ui-note__text"><span class="ui-note__title">Name detector failed<time>now</time></span><span class="ui-note__body">Logged without a word of the message</span></span></li>
+                        <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg></span><span class="ui-note__text"><span class="ui-note__title">Message sent</span><span class="ui-note__body">2 values stayed with you</span></span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="card card--row card--open span-6" id="tests">
+              <h3>Passes 349 backend tests</h3>
+              <p>One of them reads every column of the database and looks for private values. It must find none.</p>
+              <div class="panel">
+                <div class="stage">
+                  <div class="at-rise fit" data-ui-still>
+                    <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                      <div class="ui-term__head">
+                        <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="ui-term__title">maskmitra/backend</span>
+                        <span class="ui-meta">zsh</span>
+                        <span class="ui-spacer"></span>
+                        <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5" /><circle cx="5" cy="12.5" r="1.5" /><circle cx="11" cy="5.5" r="1.5" /><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4" /></svg>main</span>
+                      </div>
+                      <div class="ui-term__screen" data-term-screen>
+                        <div class="ui-term__track" data-term-track>
+                          <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">maskmitra/</span>backend</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>pytest</span></div>
+                          <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar"><i></i></span><span class="ui-term__count" data-term-count>4 of 12 files</span></div>
+                          <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg><span class="ui-term__path">tests/test_detection.py</span><span class="ui-term__n">164 tests</span></div>
+                          <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg><span class="ui-term__path">tests/test_masking.py</span><span class="ui-term__n">31 tests</span></div>
+                          <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg><span class="ui-term__path">tests/test_login.py</span><span class="ui-term__n">26 tests</span></div>
+                          <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg><span class="ui-term__path">tests/test_public_site.py</span><span class="ui-term__n">21 tests</span></div>
+                          <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                          <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Test files</span><span class="ui-term__val">12 passed</span><span class="ui-term__dim">(12)</span></div>
+                          <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Tests</span><span class="ui-term__val">349 passed</span><span class="ui-term__dim">(349)</span></div>
+                          <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5" /></svg></span><b>Done</b><span class="ui-term__dim">in 11.84s</span></div>
+                          <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">maskmitra/</span>backend</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section bg-dots" id="results" aria-labelledby="results-h">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="results-h">Comparison with Microsoft Presidio</h2>
+            <p>500 made-up messages, scored by rules that were written down before the first run. MaskMitra leaks less, and Presidio finds more names.</p>
+          </div>
+          <table class="vs">
+            <thead>
+              <tr>
+                <th scope="col">Share of the test</th>
+                <th scope="col">MaskMitra</th>
+                <th scope="col">Presidio</th>
+                <th scope="col">Presidio, Indian rules</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Messages in which something private stays visible</th>
+                <td class="w-29">29%</td>
+                <td class="w-61">61%</td>
+                <td class="w-52">52%</td>
+              </tr>
+              <tr>
+                <th scope="row">The same, for types that both tools know</th>
+                <td class="w-33">33%</td>
+                <td class="w-50">50%</td>
+                <td class="w-37">37%</td>
+              </tr>
+              <tr>
+                <th scope="row">Ordinary text hidden by mistake</th>
+                <td class="w-3">2.5%</td>
+                <td class="w-15">15.0%</td>
+                <td class="w-16">15.6%</td>
+              </tr>
+              <tr>
+                <th scope="row">Names found (here a higher number is better)</th>
+                <td class="w-58">58%</td>
+                <td class="w-74">74%</td>
+                <td class="w-74">74%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="vs__more"><a class="link" href="https://github.com/Kaveeshwar18/maskmitra/blob/main/ml/EVALUATION.md">Read the test report</a></p>
+          <div class="frame vs__types" data-moment="marquee-row" data-moment-opts='{"speed": 36}'>
+            <ul class="mo-mq__track">
+              <li>Aadhaar</li>
+              <li>PAN</li>
+              <li>Phone number</li>
+              <li>Email</li>
+              <li>UPI ID</li>
+              <li>IFSC code</li>
+              <li>Name</li>
+              <li>Address</li>
+              <li>Password</li>
+              <li>API key</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="stack" aria-labelledby="stack-h">
+        <div class="wrap">
+          <div class="grid fill">
+            <div class="span-5 stack-6">
+              <h2 id="stack-h">What MaskMitra is built with</h2>
+              <p class="t-lead">FastAPI runs the checks in Python. Eight types are found by fixed rules, and a small spaCy model, trained on made-up sentences, finds names and addresses.</p>
+              <ul class="facts">
+                <li>6 MB for the whole name model</li>
+                <li>One Docker command starts everything</li>
+                <li>Real values are stored encrypted</li>
+              </ul>
+              <p><a class="link" href="https://github.com/Kaveeshwar18/maskmitra">Read the code</a></p>
+            </div>
+            <div class="card card--open span-6 start-7">
+              <div class="panel">
+              <div
+                class="dg"
+                data-diagram='{"layout": "hub", "alt": "MaskMitra is built with Python, FastAPI, spaCy, PostgreSQL, React, TypeScript, Tailwind CSS and Docker.", "center": {"label": "MaskMitra", "icon": "/glyphs/shield.svg"}, "spokes": [{"label": "Python", "icon": "python"}, {"label": "FastAPI", "icon": "fastapi"}, {"label": "spaCy", "icon": "spacy"}, {"label": "PostgreSQL", "icon": "postgres"}, {"label": "React", "icon": "react"}, {"label": "TypeScript", "icon": "typescript"}, {"label": "Tailwind CSS", "icon": "tailwindcss"}, {"label": "Docker", "icon": "docker"}]}'
+              ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="questions" aria-labelledby="questions-h">
+        <div class="wrap">
+          <div class="grid">
+            <div class="span-5 stack-6">
+              <h2 id="questions-h">Questions</h2>
+              <p class="t-lead">MaskMitra is a student project, and it does not find everything. Please use made-up data only.</p>
+              <p><a class="link" href="https://github.com/Kaveeshwar18/maskmitra/blob/main/PROGRESS.md">See the known limits</a></p>
+              <div class="frame store" role="img" aria-label="The encrypted store: each label on the left, and its locked value on the right">
+                <span class="store__row k-name"><i>NAME_1</i><svg viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg></span>
+                <span class="store__row k-address"><i>ADDRESS_1</i><svg viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg></span>
+                <span class="store__row k-aadhaar"><i>AADHAAR_1</i><svg viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg></span>
+                <span class="store__row k-pan"><i>PAN_1</i><svg viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg></span>
+                <span class="store__row k-phone"><i>PHONE_1</i><svg viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg></span>
+                <span class="store__row k-email"><i>EMAIL_1</i><svg viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg></span>
+                <span class="store__row k-upi"><i>UPI_1</i><svg viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg></span>
+                <span class="store__row k-ifsc"><i>IFSC_1</i><svg viewBox="0 0 16 16"><path d="M4 7.5h8v6H4zM5.5 7.5V5a2.5 2.5 0 0 1 5 0v2.5" /></svg></span>
+              </div>
+            </div>
+            <div class="faq span-6 start-7">
+              <div class="faq__item">
+                <h3>Can I give MaskMitra my real details?</h3>
+                <p>No, please use made-up ones. It still misses some private data.</p>
+              </div>
+              <div class="faq__item">
+                <h3>Where does MaskMitra keep my values?</h3>
+                <p>In its own database, encrypted. Deleting a chat deletes them.</p>
+              </div>
+              <div class="faq__item">
+                <h3>Which AI answers in MaskMitra?</h3>
+                <p>Here, a built-in fake one that repeats your message. The code can also use Groq.</p>
+              </div>
+              <div class="faq__item">
+                <h3>Who can read my MaskMitra chats?</h3>
+                <p>Only you, after logging in. An admin sees counts and no messages.</p>
+              </div>
+              <div class="faq__item">
+                <h3>Can I see how MaskMitra works?</h3>
+                <p>Yes. The code, the tests and the test messages are all on GitHub.</p>
+              </div>
+              <div class="faq__item">
+                <h3>Is that enough for the privacy law?</h3>
+                <p>No. It lowers the risk, but the law asks a company for more.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+      <div class="wrap">
+        <div class="closing__cta close--word">
+          <div class="section-head--split">
+            <div>
+              <h2 id="close-h">Send MaskMitra a made-up message</h2>
+              <p class="t-lead">No account needed. Your demo is deleted after a day.</p>
+            </div>
+            <a class="btn btn--primary" href="/app/#demo">Try the demo</a>
+          </div>
+          <p class="close__word" aria-hidden="true">MaskMitra</p>
+        </div>
+        <div class="closing__links">
+          <div class="grid">
+            <div class="span-6 stack-4">
+              <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>MaskMitra</a>
+              <p class="footer__lede">An AI privacy gateway, built as a student project.</p>
+            </div>
+            <div class="span-3 footer__col">
+              <h3>Product</h3>
+              <ul>
+                <li><a href="#window">Chat window</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#questions">Questions</a></li>
+              </ul>
+            </div>
+            <div class="span-3 footer__col">
+              <h3>Developers</h3>
+              <ul>
+                <li><a href="https://github.com/Kaveeshwar18/maskmitra">Code on GitHub</a></li>
+                <li><a href="https://github.com/Kaveeshwar18/maskmitra/blob/main/ml/EVALUATION.md">Test report</a></li>
+                <li><a href="/app/">Log in</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer__legal">
+            <span>&copy; 2026 MaskMitra. Product names and logos are trademarks of their owners.</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
     <script type="module" src="/assets/system.js"></script>
     <script type="module" src="/assets/motion/motion.js"></script>
     <script type="module" src="/assets/layout/layout.js"></script>
-    <script type="module" src="/tape.js"></script>
+    <script type="module" src="/assets/diagrams/mount.js"></script>
+    <script type="module" src="/assets/scenes/scenes.js"></script>
   </body>
 </html>

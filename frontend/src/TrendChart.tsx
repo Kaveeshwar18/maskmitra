@@ -26,13 +26,7 @@ export function TrendChart({ days }: { days: DayCount[] }) {
               active && payload?.[0] ? <DayNote day={payload[0].payload} /> : null
             }
           />
-          <Bar
-            dataKey="items"
-            fill="var(--color-ink)"
-            maxBarSize={24}
-            radius={[4, 4, 0, 0]}
-            isAnimationActive={false}
-          />
+          <Bar dataKey="items" fill="var(--color-cobalt)" maxBarSize={28} radius={[4, 4, 0, 0]} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -42,7 +36,7 @@ export function TrendChart({ days }: { days: DayCount[] }) {
 /** What appears when you point at a day. */
 function DayNote({ day }: { day: DayCount }) {
   return (
-    <div className="rounded-md border border-line bg-panel px-3 py-2">
+    <div className="rounded-lg border border-line bg-panel px-3 py-2">
       <p className="font-medium">{showDay(day.day)}</p>
       <p className="text-sm text-quiet">
         Items hidden: {day.items}

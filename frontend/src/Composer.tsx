@@ -28,7 +28,7 @@ export function Composer({ busy, onSend }: { busy: boolean; onSend: (text: strin
         send();
       }}
     >
-      <div className="flex items-end gap-2 rounded-2xl border border-quiet bg-panel p-2 focus-within:border-ink focus-within:outline-2 focus-within:outline-ink">
+      <div className="flex items-end gap-2 rounded-2xl border border-quiet bg-panel p-2 focus-within:border-cobalt focus-within:outline-2 focus-within:outline-cobalt">
         <label htmlFor="message" className="sr-only">
           Your message
         </label>
@@ -43,19 +43,19 @@ export function Composer({ busy, onSend }: { busy: boolean; onSend: (text: strin
           enterKeyHint="send"
           aria-describedby="message-note"
           aria-invalid={tooLong}
-          className="field-sizing-content max-h-48 min-h-11 min-w-0 flex-1 resize-none rounded-md bg-panel px-3 py-2 leading-7 outline-none placeholder:text-quiet"
+          className="field-sizing-content max-h-48 min-h-11 min-w-0 flex-1 resize-none bg-transparent px-3 py-2 text-lg leading-7 outline-none placeholder:text-quiet"
         />
         <button
           type="submit"
           disabled={!canSend}
-          className="lift h-11 shrink-0 rounded-xl bg-ember px-6 font-semibold text-panel hover:bg-ember/90 disabled:cursor-not-allowed disabled:bg-line disabled:text-quiet pointer-coarse:h-12"
+          className="h-11 shrink-0 rounded-xl bg-cobalt px-6 font-medium text-panel transition-transform enabled:hover:-translate-y-px enabled:active:translate-y-0 disabled:cursor-not-allowed disabled:bg-line disabled:text-quiet motion-reduce:transition-none pointer-coarse:h-12"
         >
           Send
         </button>
       </div>
       <p id="message-note" className="mt-2 text-sm text-quiet" aria-live="polite">
         {tooLong ? (
-          <span className="text-alarm">
+          <span className="font-medium text-alarm">
             Too long: {text.length.toLocaleString("en")} of {MAX_LENGTH.toLocaleString("en")} characters.
           </span>
         ) : (

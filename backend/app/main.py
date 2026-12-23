@@ -102,6 +102,10 @@ async def protect(
         response = JSONResponse({"detail": detail}, status_code=500)
     if request.url.path != "/docs":
         response.headers.update(SAFETY_HEADERS)
+    # Answers can hold real values, so no browser may keep them. It may keep a page, but has to ask each
+    # time if it is still the newest: an old page looks for files that a new version no longer has.
+    is_answer = request.url.path.startswith("/api/")
+    response.headers["Cache-Control"] = "no-store" if is_answer else "no-cache"
     return response
 
 

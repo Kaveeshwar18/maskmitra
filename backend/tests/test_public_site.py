@@ -78,6 +78,17 @@ def test_every_answer_has_the_safety_headers(
         assert response.headers["x-content-type-options"] == "nosniff"
 
 
+@pytest.mark.parametrize("path", ["/api/conversations", "/api/auth/me", "/api/nothing-here"])
+def test_no_browser_keeps_an_answer_with_real_values(client: TestClient, path: str) -> None:
+    assert client.get(path).headers["cache-control"] == "no-store"
+
+
+@pytest.mark.parametrize("path", ["/", "/app/", "/start.css", "/assets/system.css", "/health"])
+def test_a_browser_always_asks_for_the_newest_page(client: TestClient, path: str) -> None:
+    """After an update, an old page would look for files that are gone, and stay white."""
+    assert client.get(path).headers["cache-control"] == "no-cache"
+
+
 def test_the_docs_are_only_there_while_developing() -> None:
     visitor = TestClient(app)
     for address in ("/docs", "/redoc", "/openapi.json"):

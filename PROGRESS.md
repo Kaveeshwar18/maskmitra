@@ -29,8 +29,8 @@
 
 More:
 
-- Tests: `.venv/bin/pytest` in `backend` (341 pass, needs the database) and `npm test` in
-  `frontend` (35 pass).
+- Tests: `.venv/bin/pytest` in `backend` (349 pass, needs the database) and `npm test` in
+  `frontend` (41 pass).
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo of the masking: `.venv/bin/python demo.py` in `backend`
 - After getting a new version of the code: `.venv/bin/alembic upgrade head` in `backend`
@@ -170,8 +170,7 @@ More:
 - **Checked messages have their own small table**, with a user and a time but no text. Counting the
   saved messages instead would make the totals shrink when somebody deletes a chat.
 - **A day starts at midnight in India**, not in UTC.
-- **All bars have one colour**, because their length shows the number. Only the names have the tape
-  colours, the same ones as in the chat.
+- **Each bar has the colour of its type**, the same as the labels in the chat. The length shows the number.
 - **The chart library is loaded only for the dashboard**, so the chat stays light.
 
 ### Known limits
@@ -271,14 +270,17 @@ All commands run from the `ml` folder.
 - **Queues for what needs much memory.** Under stress, 40 long messages at once crashed the app with
   512 MB. Now one thread runs the name model for everybody, and at most two passwords are checked at
   once. The same stress plus 50 logins needs 306 MB.
-- **The animations are plain CSS.** No extra library, and the safety headers stay strict. In the
-  chat, tape rolls over private words, because that is what the app does. People who asked their device for
-  less motion see the finished state at once, and the login page has a pause button.
-- **The start page is plain HTML.** `Landing.tsx` is turned into HTML while building, so visitors load no React
-  for it. The app itself moved to `/app/`, and `/app/#demo` opens the demo with one click.
-- **The font lies on our own server**, so visitors never contact Google.
-- **The mascot is our own drawing**, made of simple shapes in `Mascot.tsx`. A red panda is from the Himalayas
-  and has a natural mask.
+- **Two sides on one screen.** White is your side, blue is the AI's. A value and its label have the same colour,
+  and pointing at one lights up the other. The browser finds the pairs by laying the two texts side by side
+  (`labels.ts`). If they could fit in more than one way, it marks nothing, because a wrong mark would mislead.
+- **The start page is plain HTML**, so visitors load no React for it. Its building blocks come from an open
+  design kit in `public/assets`. The app itself lives at `/app/`, and `/app/#demo` opens the demo with one click.
+- **The animations are plain CSS**, or part of that kit. People who asked their device for less motion see the
+  finished state at once, and everything that keeps moving has a pause button.
+- **The fonts lie on our own server**, so visitors never contact Google.
+- **No page is ever out of date.** A browser may keep our pages, but asks each time if they are the newest. An old
+  page looked for files that a new version no longer had, and stayed white. Answers of the API can hold real
+  values, so no browser may keep them at all.
 - **Safety headers.** The browser runs only scripts from our own address, and other websites cannot show
   the page inside theirs. `/docs` exists only while developing, because it loads scripts from elsewhere.
 - **Requests over 100,000 bytes are refused** before they are read. The longest allowed message needs at
