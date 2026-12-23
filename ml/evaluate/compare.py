@@ -29,6 +29,7 @@ SAME_AS = {
     "IN_PAN": "PAN",
     "IN_AADHAAR": "AADHAAR",
 }
+SHARED_TYPES = tuple(SAME_AS.values())
 ROUNDS = 3  # for the speed
 
 
@@ -88,6 +89,8 @@ def list_mistakes(messages: list[dict], results: list[Result]) -> dict[str, list
                 start, end, kind = item
                 hidden = {i for s, e, _ in result.found for i in range(s, e)}
                 visible = "".join(result.text[i] if i not in hidden else "·" for i in range(start, end))
+                if kind == "API_KEY":
+                    visible = visible[:8] + "..."  # so that secret scanners raise no alarm
                 leaked.append(
                     {"id": message["id"], "type": kind, "visible": visible, "share": round(share, 2)}
                 )
@@ -134,6 +137,12 @@ def main() -> None:
         report["systems"][name] = {
             "types": {kind: score_type(results, kind) for kind in PRIVATE},
             "leaks": leaks(results),
+            # Added after the first run, because it is fair to Presidio: only the types it knows.
+            "leaks_in_types_that_both_know": leaks(results, SHARED_TYPES),
+            "leaks_by_kind_of_message": {
+                group: leaks([r for r, m in zip(results, raw) if group in (m["language"], m["style"])])
+                for group in ("english", "hinglish", "normal", "misspelled", "odd spacing")
+            },
             "false_alarms": false_alarms(results),
             "ordinary_text_hidden": ordinary_text_hidden(results),
             "milliseconds_per_message": speed,
@@ -161,6 +170,7 @@ def print_tables(report: dict) -> None:
     rows = {
         "Messages with a leak": lambda s: f"{s['leaks']['share']:.0%} "
         f"({s['leaks']['share_is_between'][0]:.0%} to {s['leaks']['share_is_between'][1]:.0%})",
+        "The same, only types that both know": lambda s: f"{s['leaks_in_types_that_both_know']['share']:.0%}",
         "With a completely visible item": lambda s: f"{s['leaks']['completely_visible_share']:.0%}",
         "Wrong detections": lambda s: s["false_alarms"]["wrong_detections"],
         "Harmless messages with one": lambda s: f"{s['false_alarms']['share']:.0%}",

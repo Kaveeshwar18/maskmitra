@@ -1,0 +1,1730 @@
+{
+ "date": "2026-12-22",
+ "messages": 500,
+ "checked_by_hand": 0,
+ "changed_by_hand": 0,
+ "systems": {
+  "MaskMitra": {
+   "types": {
+    "AADHAAR": {
+     "items": 31,
+     "finds": 31,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "PAN": {
+     "items": 31,
+     "finds": 30,
+     "precision": 1.0,
+     "recall": 0.968,
+     "f1": 0.984
+    },
+    "PHONE": {
+     "items": 62,
+     "finds": 57,
+     "precision": 0.982,
+     "recall": 0.903,
+     "f1": 0.941
+    },
+    "EMAIL": {
+     "items": 42,
+     "finds": 41,
+     "precision": 0.976,
+     "recall": 0.952,
+     "f1": 0.964
+    },
+    "UPI": {
+     "items": 22,
+     "finds": 23,
+     "precision": 0.913,
+     "recall": 0.955,
+     "f1": 0.933
+    },
+    "IFSC": {
+     "items": 27,
+     "finds": 25,
+     "precision": 1.0,
+     "recall": 0.926,
+     "f1": 0.962
+    },
+    "API_KEY": {
+     "items": 29,
+     "finds": 26,
+     "precision": 1.0,
+     "recall": 0.889,
+     "f1": 0.941
+    },
+    "PASSWORD": {
+     "items": 37,
+     "finds": 26,
+     "precision": 0.962,
+     "recall": 0.676,
+     "f1": 0.794
+    },
+    "NAME": {
+     "items": 238,
+     "finds": 220,
+     "precision": 0.625,
+     "recall": 0.582,
+     "f1": 0.603
+    },
+    "ADDRESS": {
+     "items": 65,
+     "finds": 59,
+     "precision": 0.838,
+     "recall": 0.714,
+     "f1": 0.771
+    }
+   },
+   "leaks": {
+    "messages_with_private_data": 378,
+    "messages_with_a_leak": 111,
+    "share": 0.294,
+    "share_is_between": [
+     0.246,
+     0.339
+    ],
+    "messages_with_a_completely_visible_item": 100,
+    "completely_visible_share": 0.265
+   },
+   "leaks_in_types_that_both_know": {
+    "messages_with_private_data": 290,
+    "messages_with_a_leak": 96,
+    "share": 0.331,
+    "share_is_between": [
+     0.276,
+     0.386
+    ],
+    "messages_with_a_completely_visible_item": 85,
+    "completely_visible_share": 0.293
+   },
+   "leaks_by_kind_of_message": {
+    "english": {
+     "messages_with_private_data": 231,
+     "messages_with_a_leak": 70,
+     "share": 0.303,
+     "share_is_between": [
+      0.242,
+      0.364
+     ],
+     "messages_with_a_completely_visible_item": 64,
+     "completely_visible_share": 0.277
+    },
+    "hinglish": {
+     "messages_with_private_data": 147,
+     "messages_with_a_leak": 41,
+     "share": 0.279,
+     "share_is_between": [
+      0.204,
+      0.354
+     ],
+     "messages_with_a_completely_visible_item": 36,
+     "completely_visible_share": 0.245
+    },
+    "normal": {
+     "messages_with_private_data": 308,
+     "messages_with_a_leak": 92,
+     "share": 0.299,
+     "share_is_between": [
+      0.25,
+      0.351
+     ],
+     "messages_with_a_completely_visible_item": 82,
+     "completely_visible_share": 0.266
+    },
+    "misspelled": {
+     "messages_with_private_data": 36,
+     "messages_with_a_leak": 4,
+     "share": 0.111,
+     "share_is_between": [
+      0.028,
+      0.222
+     ],
+     "messages_with_a_completely_visible_item": 3,
+     "completely_visible_share": 0.083
+    },
+    "odd spacing": {
+     "messages_with_private_data": 34,
+     "messages_with_a_leak": 15,
+     "share": 0.441,
+     "share_is_between": [
+      0.294,
+      0.588
+     ],
+     "messages_with_a_completely_visible_item": 15,
+     "completely_visible_share": 0.441
+    }
+   },
+   "false_alarms": {
+    "wrong_detections": 81,
+    "messages_without_private_data": 118,
+    "of_these_with_a_wrong_detection": 20,
+    "share": 0.169
+   },
+   "ordinary_text_hidden": 0.025,
+   "milliseconds_per_message": 2.456
+  },
+  "Presidio, default": {
+   "types": {
+    "AADHAAR": {
+     "items": 31,
+     "finds": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "PAN": {
+     "items": 31,
+     "finds": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "PHONE": {
+     "items": 62,
+     "finds": 66,
+     "precision": 0.909,
+     "recall": 0.968,
+     "f1": 0.937
+    },
+    "EMAIL": {
+     "items": 42,
+     "finds": 41,
+     "precision": 0.976,
+     "recall": 0.952,
+     "f1": 0.964
+    },
+    "UPI": {
+     "items": 22,
+     "finds": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "IFSC": {
+     "items": 27,
+     "finds": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "API_KEY": {
+     "items": 29,
+     "finds": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "PASSWORD": {
+     "items": 37,
+     "finds": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NAME": {
+     "items": 238,
+     "finds": 502,
+     "precision": 0.311,
+     "recall": 0.739,
+     "f1": 0.438
+    },
+    "ADDRESS": {
+     "items": 65,
+     "finds": 101,
+     "precision": 0.644,
+     "recall": 0.26,
+     "f1": 0.37
+    }
+   },
+   "leaks": {
+    "messages_with_private_data": 378,
+    "messages_with_a_leak": 230,
+    "share": 0.608,
+    "share_is_between": [
+     0.561,
+     0.659
+    ],
+    "messages_with_a_completely_visible_item": 150,
+    "completely_visible_share": 0.397
+   },
+   "leaks_in_types_that_both_know": {
+    "messages_with_private_data": 290,
+    "messages_with_a_leak": 145,
+    "share": 0.5,
+    "share_is_between": [
+     0.445,
+     0.559
+    ],
+    "messages_with_a_completely_visible_item": 79,
+    "completely_visible_share": 0.272
+   },
+   "leaks_by_kind_of_message": {
+    "english": {
+     "messages_with_private_data": 231,
+     "messages_with_a_leak": 145,
+     "share": 0.628,
+     "share_is_between": [
+      0.563,
+      0.688
+     ],
+     "messages_with_a_completely_visible_item": 91,
+     "completely_visible_share": 0.394
+    },
+    "hinglish": {
+     "messages_with_private_data": 147,
+     "messages_with_a_leak": 85,
+     "share": 0.578,
+     "share_is_between": [
+      0.503,
+      0.66
+     ],
+     "messages_with_a_completely_visible_item": 59,
+     "completely_visible_share": 0.401
+    },
+    "normal": {
+     "messages_with_private_data": 308,
+     "messages_with_a_leak": 184,
+     "share": 0.597,
+     "share_is_between": [
+      0.539,
+      0.646
+     ],
+     "messages_with_a_completely_visible_item": 119,
+     "completely_visible_share": 0.386
+    },
+    "misspelled": {
+     "messages_with_private_data": 36,
+     "messages_with_a_leak": 22,
+     "share": 0.611,
+     "share_is_between": [
+      0.444,
+      0.778
+     ],
+     "messages_with_a_completely_visible_item": 17,
+     "completely_visible_share": 0.472
+    },
+    "odd spacing": {
+     "messages_with_private_data": 34,
+     "messages_with_a_leak": 24,
+     "share": 0.706,
+     "share_is_between": [
+      0.559,
+      0.853
+     ],
+     "messages_with_a_completely_visible_item": 14,
+     "completely_visible_share": 0.412
+    }
+   },
+   "false_alarms": {
+    "wrong_detections": 310,
+    "messages_without_private_data": 118,
+    "of_these_with_a_wrong_detection": 39,
+    "share": 0.331
+   },
+   "ordinary_text_hidden": 0.15,
+   "milliseconds_per_message": 2.883
+  },
+  "Presidio, Indian rules on": {
+   "types": {
+    "AADHAAR": {
+     "items": 31,
+     "finds": 26,
+     "precision": 1.0,
+     "recall": 0.839,
+     "f1": 0.912
+    },
+    "PAN": {
+     "items": 31,
+     "finds": 85,
+     "precision": 0.329,
+     "recall": 0.903,
+     "f1": 0.483
+    },
+    "PHONE": {
+     "items": 62,
+     "finds": 66,
+     "precision": 0.909,
+     "recall": 0.968,
+     "f1": 0.937
+    },
+    "EMAIL": {
+     "items": 42,
+     "finds": 41,
+     "precision": 0.976,
+     "recall": 0.952,
+     "f1": 0.964
+    },
+    "UPI": {
+     "items": 22,
+     "finds": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "IFSC": {
+     "items": 27,
+     "finds": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "API_KEY": {
+     "items": 29,
+     "finds": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "PASSWORD": {
+     "items": 37,
+     "finds": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NAME": {
+     "items": 238,
+     "finds": 502,
+     "precision": 0.311,
+     "recall": 0.739,
+     "f1": 0.438
+    },
+    "ADDRESS": {
+     "items": 65,
+     "finds": 101,
+     "precision": 0.644,
+     "recall": 0.26,
+     "f1": 0.37
+    }
+   },
+   "leaks": {
+    "messages_with_private_data": 378,
+    "messages_with_a_leak": 195,
+    "share": 0.516,
+    "share_is_between": [
+     0.466,
+     0.569
+    ],
+    "messages_with_a_completely_visible_item": 120,
+    "completely_visible_share": 0.317
+   },
+   "leaks_in_types_that_both_know": {
+    "messages_with_private_data": 290,
+    "messages_with_a_leak": 108,
+    "share": 0.372,
+    "share_is_between": [
+     0.317,
+     0.428
+    ],
+    "messages_with_a_completely_visible_item": 48,
+    "completely_visible_share": 0.166
+   },
+   "leaks_by_kind_of_message": {
+    "english": {
+     "messages_with_private_data": 231,
+     "messages_with_a_leak": 126,
+     "share": 0.545,
+     "share_is_between": [
+      0.481,
+      0.61
+     ],
+     "messages_with_a_completely_visible_item": 76,
+     "completely_visible_share": 0.329
+    },
+    "hinglish": {
+     "messages_with_private_data": 147,
+     "messages_with_a_leak": 69,
+     "share": 0.469,
+     "share_is_between": [
+      0.395,
+      0.551
+     ],
+     "messages_with_a_completely_visible_item": 44,
+     "completely_visible_share": 0.299
+    },
+    "normal": {
+     "messages_with_private_data": 308,
+     "messages_with_a_leak": 155,
+     "share": 0.503,
+     "share_is_between": [
+      0.448,
+      0.558
+     ],
+     "messages_with_a_completely_visible_item": 96,
+     "completely_visible_share": 0.312
+    },
+    "misspelled": {
+     "messages_with_private_data": 36,
+     "messages_with_a_leak": 17,
+     "share": 0.472,
+     "share_is_between": [
+      0.306,
+      0.639
+     ],
+     "messages_with_a_completely_visible_item": 12,
+     "completely_visible_share": 0.333
+    },
+    "odd spacing": {
+     "messages_with_private_data": 34,
+     "messages_with_a_leak": 23,
+     "share": 0.676,
+     "share_is_between": [
+      0.529,
+      0.824
+     ],
+     "messages_with_a_completely_visible_item": 12,
+     "completely_visible_share": 0.353
+    }
+   },
+   "false_alarms": {
+    "wrong_detections": 326,
+    "messages_without_private_data": 118,
+    "of_these_with_a_wrong_detection": 41,
+    "share": 0.347
+   },
+   "ordinary_text_hidden": 0.156,
+   "milliseconds_per_message": 3.02
+  }
+ },
+ "mistakes_of_maskmitra": {
+  "leaks": [
+   {
+    "id": 64,
+    "type": "PASSWORD",
+    "visible": "Falcon!Nest3",
+    "share": 1.0
+   },
+   {
+    "id": 113,
+    "type": "PASSWORD",
+    "visible": "Blue.Kite.7.Fly",
+    "share": 1.0
+   },
+   {
+    "id": 134,
+    "type": "PASSWORD",
+    "visible": "qkzt vbma wyhd rjxu",
+    "share": 1.0
+   },
+   {
+    "id": 149,
+    "type": "PASSWORD",
+    "visible": "dinosaur",
+    "share": 1.0
+   },
+   {
+    "id": 181,
+    "type": "PASSWORD",
+    "visible": "seven wet umbrellas dance",
+    "share": 1.0
+   },
+   {
+    "id": 230,
+    "type": "PASSWORD",
+    "visible": "Mango-Lassi-2-Go",
+    "share": 1.0
+   },
+   {
+    "id": 273,
+    "type": "PASSWORD",
+    "visible": "sunflower",
+    "share": 1.0
+   },
+   {
+    "id": 384,
+    "type": "PASSWORD",
+    "visible": "PayDay_2025!",
+    "share": 1.0
+   },
+   {
+    "id": 453,
+    "type": "PASSWORD",
+    "visible": "Demo#Pass2026",
+    "share": 1.0
+   },
+   {
+    "id": 12,
+    "type": "API_KEY",
+    "visible": "bb3a8d27...",
+    "share": 1.0
+   },
+   {
+    "id": 28,
+    "type": "API_KEY",
+    "visible": "gsk_MEpN...",
+    "share": 1.0
+   },
+   {
+    "id": 444,
+    "type": "API_KEY",
+    "visible": "SG.LEmW8...",
+    "share": 1.0
+   },
+   {
+    "id": 496,
+    "type": "PAN",
+    "visible": "ITHPI4623M",
+    "share": 1.0
+   },
+   {
+    "id": 69,
+    "type": "UPI",
+    "visible": "chandni.fashions @ ybl",
+    "share": 1.0
+   },
+   {
+    "id": 398,
+    "type": "IFSC",
+    "visible": "MAHB 0 001234",
+    "share": 1.0
+   },
+   {
+    "id": 414,
+    "type": "IFSC",
+    "visible": "KARB0000219",
+    "share": 1.0
+   },
+   {
+    "id": 49,
+    "type": "PHONE",
+    "visible": "77859.54714",
+    "share": 1.0
+   },
+   {
+    "id": 100,
+    "type": "PHONE",
+    "visible": "(71374) 70459",
+    "share": 1.0
+   },
+   {
+    "id": 278,
+    "type": "PHONE",
+    "visible": "7 8 3 6 4 4 7 6 8 9",
+    "share": 1.0
+   },
+   {
+    "id": 303,
+    "type": "PHONE",
+    "visible": "82 97 17 39 53",
+    "share": 1.0
+   },
+   {
+    "id": 385,
+    "type": "PHONE",
+    "visible": "+1 415 555 0132",
+    "share": 1.0
+   },
+   {
+    "id": 416,
+    "type": "PHONE",
+    "visible": "74569\n44409",
+    "share": 1.0
+   },
+   {
+    "id": 49,
+    "type": "EMAIL",
+    "visible": "booking @ example.com",
+    "share": 1.0
+   },
+   {
+    "id": 92,
+    "type": "EMAIL",
+    "visible": "kunal (at) example (dot) com",
+    "share": 1.0
+   },
+   {
+    "id": 18,
+    "type": "ADDRESS",
+    "visible": "Chaltlang Dawrkawn, Aizawl 796012",
+    "share": 1.0
+   },
+   {
+    "id": 25,
+    "type": "ADDRESS",
+    "visible": "63-B, Preet Vihar, Delhi 110092",
+    "share": 1.0
+   },
+   {
+    "id": 233,
+    "type": "ADDRESS",
+    "visible": "Unit 9, Patparganj Industrial Area, Delhi 110092",
+    "share": 1.0
+   },
+   {
+    "id": 254,
+    "type": "ADDRESS",
+    "visible": "Gala 12, Kohinoor Industrial Estate, Bhiwandi",
+    "share": 1.0
+   },
+   {
+    "id": 311,
+    "type": "ADDRESS",
+    "visible": "12 / B ,  Ulhas  Vihar  Colony ,\nUlhasnagar  421003",
+    "share": 1.0
+   },
+   {
+    "id": 318,
+    "type": "ADDRESS",
+    "visible": "73 Raghunath Heights\nPiplod, Surat 395007",
+    "share": 1.0
+   },
+   {
+    "id": 343,
+    "type": "ADDRESS",
+    "visible": "Kizhakkethil, Mavelikkara 690101",
+    "share": 1.0
+   },
+   {
+    "id": 351,
+    "type": "ADDRESS",
+    "visible": "Mohalla Kazipura, Gorakhpur 273001",
+    "share": 1.0
+   },
+   {
+    "id": 392,
+    "type": "ADDRESS",
+    "visible": "9-B, Shankar Nagar, Raipur 492007",
+    "share": 1.0
+   },
+   {
+    "id": 399,
+    "type": "ADDRESS",
+    "visible": "Vill. Dhanauri Kalan, P.O. Thanesar, Kurukshetra 136118",
+    "share": 1.0
+   },
+   {
+    "id": 404,
+    "type": "ADDRESS",
+    "visible": "8 Al-Noor Manzil, Juhapura, Ahmedabad 380055",
+    "share": 1.0
+   },
+   {
+    "id": 410,
+    "type": "ADDRESS",
+    "visible": "Talla Danda, Lohaghat, Champawat 262524",
+    "share": 1.0
+   },
+   {
+    "id": 455,
+    "type": "ADDRESS",
+    "visible": "1402 Skyline Oasis, Premier Road, Vidyavihar West, Mumbai",
+    "share": 1.0
+   },
+   {
+    "id": 500,
+    "type": "ADDRESS",
+    "visible": "TC 14/1120, Vazhuthacaud, Thiruvananthapuram 695014",
+    "share": 1.0
+   },
+   {
+    "id": 297,
+    "type": "ADDRESS",
+    "visible": "room 12, ······ boys hostel, Kakadeo, Kanpur",
+    "share": 0.83
+   },
+   {
+    "id": 180,
+    "type": "ADDRESS",
+    "visible": "godown 3, ···········, Ahmedabad",
+    "share": 0.62
+   },
+   {
+    "id": 247,
+    "type": "ADDRESS",
+    "visible": "················, Kolar Bypass, Bhopal 462042",
+    "share": 0.62
+   },
+   {
+    "id": 431,
+    "type": "ADDRESS",
+    "visible": "················ basti raipur",
+    "share": 0.44
+   },
+   {
+    "id": 239,
+    "type": "ADDRESS",
+    "visible": "Terrace, ··································",
+    "share": 0.19
+   },
+   {
+    "id": 350,
+    "type": "ADDRESS",
+    "visible": "Room 214, ············· PG ·······························",
+    "share": 0.19
+   },
+   {
+    "id": 438,
+    "type": "ADDRESS",
+    "visible": "jhuggi ·····································",
+    "share": 0.17
+   },
+   {
+    "id": 361,
+    "type": "ADDRESS",
+    "visible": "4-7-······························",
+    "share": 0.07
+   },
+   {
+    "id": 324,
+    "type": "ADDRESS",
+    "visible": "2/···················, ·············",
+    "share": 0.03
+   },
+   {
+    "id": 1,
+    "type": "NAME",
+    "visible": "Satnam Walia",
+    "share": 1.0
+   },
+   {
+    "id": 2,
+    "type": "NAME",
+    "visible": "Murugan",
+    "share": 1.0
+   },
+   {
+    "id": 4,
+    "type": "NAME",
+    "visible": "ROSHAN LAL",
+    "share": 1.0
+   },
+   {
+    "id": 4,
+    "type": "NAME",
+    "visible": "ROSHAN LAAL",
+    "share": 1.0
+   },
+   {
+    "id": 7,
+    "type": "NAME",
+    "visible": "Emily",
+    "share": 1.0
+   },
+   {
+    "id": 9,
+    "type": "NAME",
+    "visible": "Ramsevak Ahirwar",
+    "share": 1.0
+   },
+   {
+    "id": 11,
+    "type": "NAME",
+    "visible": "Lallan Rajput",
+    "share": 1.0
+   },
+   {
+    "id": 18,
+    "type": "NAME",
+    "visible": "Zothan Ngaihte",
+    "share": 1.0
+   },
+   {
+    "id": 20,
+    "type": "NAME",
+    "visible": "Bhavani  Easwaran",
+    "share": 1.0
+   },
+   {
+    "id": 25,
+    "type": "NAME",
+    "visible": "Kiaan Grover",
+    "share": 1.0
+   },
+   {
+    "id": 31,
+    "type": "NAME",
+    "visible": "Tapan",
+    "share": 1.0
+   },
+   {
+    "id": 40,
+    "type": "NAME",
+    "visible": "Karma Dorjee",
+    "share": 1.0
+   },
+   {
+    "id": 53,
+    "type": "NAME",
+    "visible": "Appu",
+    "share": 1.0
+   },
+   {
+    "id": 53,
+    "type": "NAME",
+    "visible": "Mariyam",
+    "share": 1.0
+   },
+   {
+    "id": 53,
+    "type": "NAME",
+    "visible": "Dattu",
+    "share": 1.0
+   },
+   {
+    "id": 56,
+    "type": "NAME",
+    "visible": "Arundhati Kini",
+    "share": 1.0
+   },
+   {
+    "id": 70,
+    "type": "NAME",
+    "visible": "Hamza",
+    "share": 1.0
+   },
+   {
+    "id": 70,
+    "type": "NAME",
+    "visible": "Hamza",
+    "share": 1.0
+   },
+   {
+    "id": 73,
+    "type": "NAME",
+    "visible": "Budhram Netam",
+    "share": 1.0
+   },
+   {
+    "id": 74,
+    "type": "NAME",
+    "visible": "Hamza",
+    "share": 1.0
+   },
+   {
+    "id": 77,
+    "type": "NAME",
+    "visible": "Vaibhav",
+    "share": 1.0
+   },
+   {
+    "id": 95,
+    "type": "NAME",
+    "visible": "HARLEEN WALIA",
+    "share": 1.0
+   },
+   {
+    "id": 106,
+    "type": "NAME",
+    "visible": "Ila",
+    "share": 1.0
+   },
+   {
+    "id": 106,
+    "type": "NAME",
+    "visible": "Prasenjit",
+    "share": 1.0
+   },
+   {
+    "id": 106,
+    "type": "NAME",
+    "visible": "Firoz",
+    "share": 1.0
+   },
+   {
+    "id": 106,
+    "type": "NAME",
+    "visible": "Sreeja",
+    "share": 1.0
+   },
+   {
+    "id": 106,
+    "type": "NAME",
+    "visible": "Nidhi",
+    "share": 1.0
+   },
+   {
+    "id": 114,
+    "type": "NAME",
+    "visible": "TUSHAR DALVI",
+    "share": 1.0
+   },
+   {
+    "id": 123,
+    "type": "NAME",
+    "visible": "Nitesh",
+    "share": 1.0
+   },
+   {
+    "id": 123,
+    "type": "NAME",
+    "visible": "Rinchen",
+    "share": 1.0
+   },
+   {
+    "id": 126,
+    "type": "NAME",
+    "visible": "Ojaswi",
+    "share": 1.0
+   },
+   {
+    "id": 127,
+    "type": "NAME",
+    "visible": "Harbans Talwar",
+    "share": 1.0
+   },
+   {
+    "id": 131,
+    "type": "NAME",
+    "visible": "Pammi",
+    "share": 1.0
+   },
+   {
+    "id": 142,
+    "type": "NAME",
+    "visible": "Trisha",
+    "share": 1.0
+   },
+   {
+    "id": 143,
+    "type": "NAME",
+    "visible": "Barkha",
+    "share": 1.0
+   },
+   {
+    "id": 143,
+    "type": "NAME",
+    "visible": "Zeeshan",
+    "share": 1.0
+   },
+   {
+    "id": 143,
+    "type": "NAME",
+    "visible": "Barkha",
+    "share": 1.0
+   },
+   {
+    "id": 148,
+    "type": "NAME",
+    "visible": "Nilkanth Barve",
+    "share": 1.0
+   },
+   {
+    "id": 156,
+    "type": "NAME",
+    "visible": "Kartikey S",
+    "share": 1.0
+   },
+   {
+    "id": 166,
+    "type": "NAME",
+    "visible": "Sapna",
+    "share": 1.0
+   },
+   {
+    "id": 172,
+    "type": "NAME",
+    "visible": "Himadri Goswami",
+    "share": 1.0
+   },
+   {
+    "id": 178,
+    "type": "NAME",
+    "visible": "Natasha Elaine Lobo",
+    "share": 1.0
+   },
+   {
+    "id": 183,
+    "type": "NAME",
+    "visible": "Manju Chhabra",
+    "share": 1.0
+   },
+   {
+    "id": 185,
+    "type": "NAME",
+    "visible": "Falguni",
+    "share": 1.0
+   },
+   {
+    "id": 187,
+    "type": "NAME",
+    "visible": "Preetam Bisht",
+    "share": 1.0
+   },
+   {
+    "id": 198,
+    "type": "NAME",
+    "visible": "Sumathi   K",
+    "share": 1.0
+   },
+   {
+    "id": 199,
+    "type": "NAME",
+    "visible": "Munni",
+    "share": 1.0
+   },
+   {
+    "id": 199,
+    "type": "NAME",
+    "visible": "Chintu",
+    "share": 1.0
+   },
+   {
+    "id": 222,
+    "type": "NAME",
+    "visible": "Purvi",
+    "share": 1.0
+   },
+   {
+    "id": 228,
+    "type": "NAME",
+    "visible": "Shrilata Balan",
+    "share": 1.0
+   },
+   {
+    "id": 241,
+    "type": "NAME",
+    "visible": "Sudhir",
+    "share": 1.0
+   },
+   {
+    "id": 241,
+    "type": "NAME",
+    "visible": "Manorama",
+    "share": 1.0
+   },
+   {
+    "id": 251,
+    "type": "NAME",
+    "visible": "Bulbul",
+    "share": 1.0
+   },
+   {
+    "id": 252,
+    "type": "NAME",
+    "visible": "Warrier",
+    "share": 1.0
+   },
+   {
+    "id": 254,
+    "type": "NAME",
+    "visible": "Rustom Irani",
+    "share": 1.0
+   },
+   {
+    "id": 259,
+    "type": "NAME",
+    "visible": "Ojas",
+    "share": 1.0
+   },
+   {
+    "id": 259,
+    "type": "NAME",
+    "visible": "Yuvika",
+    "share": 1.0
+   },
+   {
+    "id": 264,
+    "type": "NAME",
+    "visible": "Sulochana",
+    "share": 1.0
+   },
+   {
+    "id": 291,
+    "type": "NAME",
+    "visible": "Cyrus Daruwala",
+    "share": 1.0
+   },
+   {
+    "id": 320,
+    "type": "NAME",
+    "visible": "Pintu",
+    "share": 1.0
+   },
+   {
+    "id": 330,
+    "type": "NAME",
+    "visible": "Bhola",
+    "share": 1.0
+   },
+   {
+    "id": 330,
+    "type": "NAME",
+    "visible": "Kanhaiya",
+    "share": 1.0
+   },
+   {
+    "id": 331,
+    "type": "NAME",
+    "visible": "Shreyas",
+    "share": 1.0
+   },
+   {
+    "id": 336,
+    "type": "NAME",
+    "visible": "Nadeem",
+    "share": 1.0
+   },
+   {
+    "id": 341,
+    "type": "NAME",
+    "visible": "Nirupama",
+    "share": 1.0
+   },
+   {
+    "id": 351,
+    "type": "NAME",
+    "visible": "Shivnath Ojha",
+    "share": 1.0
+   },
+   {
+    "id": 353,
+    "type": "NAME",
+    "visible": "Phukan",
+    "share": 1.0
+   },
+   {
+    "id": 362,
+    "type": "NAME",
+    "visible": "Sanjana",
+    "share": 1.0
+   },
+   {
+    "id": 370,
+    "type": "NAME",
+    "visible": "Kokila",
+    "share": 1.0
+   },
+   {
+    "id": 373,
+    "type": "NAME",
+    "visible": "Avni",
+    "share": 1.0
+   },
+   {
+    "id": 381,
+    "type": "NAME",
+    "visible": "Arnab",
+    "share": 1.0
+   },
+   {
+    "id": 391,
+    "type": "NAME",
+    "visible": "Ferdinand Lobo",
+    "share": 1.0
+   },
+   {
+    "id": 391,
+    "type": "NAME",
+    "visible": "Savio Pereira",
+    "share": 1.0
+   },
+   {
+    "id": 392,
+    "type": "NAME",
+    "visible": "Motilal Bhoi",
+    "share": 1.0
+   },
+   {
+    "id": 424,
+    "type": "NAME",
+    "visible": "Ferozeh Wadia",
+    "share": 1.0
+   },
+   {
+    "id": 430,
+    "type": "NAME",
+    "visible": "Anik",
+    "share": 1.0
+   },
+   {
+    "id": 436,
+    "type": "NAME",
+    "visible": "Nafisa Begum",
+    "share": 1.0
+   },
+   {
+    "id": 440,
+    "type": "NAME",
+    "visible": "sohail malik",
+    "share": 1.0
+   },
+   {
+    "id": 441,
+    "type": "NAME",
+    "visible": "Temjen",
+    "share": 1.0
+   },
+   {
+    "id": 470,
+    "type": "NAME",
+    "visible": "Dilip Talwar",
+    "share": 1.0
+   },
+   {
+    "id": 473,
+    "type": "NAME",
+    "visible": "Kamala Shastry",
+    "share": 1.0
+   },
+   {
+    "id": 474,
+    "type": "NAME",
+    "visible": "Sharmila",
+    "share": 1.0
+   },
+   {
+    "id": 481,
+    "type": "NAME",
+    "visible": "Bittu",
+    "share": 1.0
+   },
+   {
+    "id": 481,
+    "type": "NAME",
+    "visible": "Sweety",
+    "share": 1.0
+   },
+   {
+    "id": 494,
+    "type": "NAME",
+    "visible": "Biju Thankachan",
+    "share": 1.0
+   },
+   {
+    "id": 500,
+    "type": "NAME",
+    "visible": "Kesavan Unni",
+    "share": 1.0
+   },
+   {
+    "id": 491,
+    "type": "NAME",
+    "visible": "······· Contractor",
+    "share": 0.59
+   },
+   {
+    "id": 494,
+    "type": "NAME",
+    "visible": "Anoop ····",
+    "share": 0.56
+   },
+   {
+    "id": 183,
+    "type": "NAME",
+    "visible": "········ Chhabra",
+    "share": 0.47
+   },
+   {
+    "id": 337,
+    "type": "NAME",
+    "visible": "······ Tambe",
+    "share": 0.45
+   },
+   {
+    "id": 228,
+    "type": "NAME",
+    "visible": "········ Balan",
+    "share": 0.38
+   }
+  ],
+  "wrong_detections": [
+   {
+    "id": 9,
+    "taken_for": "NAME",
+    "text": "jaati praman"
+   },
+   {
+    "id": 14,
+    "taken_for": "ADDRESS",
+    "text": "uska no"
+   },
+   {
+    "id": 31,
+    "taken_for": "ADDRESS",
+    "text": "32k a month"
+   },
+   {
+    "id": 33,
+    "taken_for": "NAME",
+    "text": "Victoria"
+   },
+   {
+    "id": 57,
+    "taken_for": "NAME",
+    "text": "Ganesha"
+   },
+   {
+    "id": 69,
+    "taken_for": "NAME",
+    "text": "scan"
+   },
+   {
+    "id": 73,
+    "taken_for": "NAME",
+    "text": "kisan samman"
+   },
+   {
+    "id": 76,
+    "taken_for": "ADDRESS",
+    "text": "mobil no"
+   },
+   {
+    "id": 83,
+    "taken_for": "NAME",
+    "text": "dali"
+   },
+   {
+    "id": 85,
+    "taken_for": "NAME",
+    "text": "reprint"
+   },
+   {
+    "id": 88,
+    "taken_for": "NAME",
+    "text": "Pixel"
+   },
+   {
+    "id": 101,
+    "taken_for": "NAME",
+    "text": "remov"
+   },
+   {
+    "id": 112,
+    "taken_for": "NAME",
+    "text": "Payslip"
+   },
+   {
+    "id": 115,
+    "taken_for": "NAME",
+    "text": "Gujlish"
+   },
+   {
+    "id": 129,
+    "taken_for": "NAME",
+    "text": "dalna"
+   },
+   {
+    "id": 130,
+    "taken_for": "NAME",
+    "text": "invalid bta"
+   },
+   {
+    "id": 130,
+    "taken_for": "NAME",
+    "text": "jma krni h"
+   },
+   {
+    "id": 131,
+    "taken_for": "NAME",
+    "text": "rajma raat"
+   },
+   {
+    "id": 150,
+    "taken_for": "NAME",
+    "text": "jeeta"
+   },
+   {
+    "id": 160,
+    "taken_for": "NAME",
+    "text": "Spiti"
+   },
+   {
+    "id": 162,
+    "taken_for": "NAME",
+    "text": "Hindu"
+   },
+   {
+    "id": 162,
+    "taken_for": "NAME",
+    "text": "Kubera"
+   },
+   {
+    "id": 166,
+    "taken_for": "NAME",
+    "text": "bolu"
+   },
+   {
+    "id": 199,
+    "taken_for": "NAME",
+    "text": "dono"
+   },
+   {
+    "id": 215,
+    "taken_for": "NAME",
+    "text": "salgirah mubarak"
+   },
+   {
+    "id": 217,
+    "taken_for": "NAME",
+    "text": "ifsc"
+   },
+   {
+    "id": 221,
+    "taken_for": "NAME",
+    "text": "slip"
+   },
+   {
+    "id": 224,
+    "taken_for": "NAME",
+    "text": "seen"
+   },
+   {
+    "id": 226,
+    "taken_for": "NAME",
+    "text": "Jhansi"
+   },
+   {
+    "id": 232,
+    "taken_for": "NAME",
+    "text": "IFSC"
+   },
+   {
+    "id": 242,
+    "taken_for": "NAME",
+    "text": "raat"
+   },
+   {
+    "id": 242,
+    "taken_for": "NAME",
+    "text": "khul jati"
+   },
+   {
+    "id": 243,
+    "taken_for": "NAME",
+    "text": "Satna"
+   },
+   {
+    "id": 248,
+    "taken_for": "NAME",
+    "text": "Auto Parts"
+   },
+   {
+    "id": 259,
+    "taken_for": "NAME",
+    "text": "shayari"
+   },
+   {
+    "id": 263,
+    "taken_for": "NAME",
+    "text": "sbko"
+   },
+   {
+    "id": 269,
+    "taken_for": "NAME",
+    "text": "kamal"
+   },
+   {
+    "id": 270,
+    "taken_for": "NAME",
+    "text": "kaunsi"
+   },
+   {
+    "id": 281,
+    "taken_for": "NAME",
+    "text": "Newton"
+   },
+   {
+    "id": 282,
+    "taken_for": "NAME",
+    "text": "rhe h"
+   },
+   {
+    "id": 296,
+    "taken_for": "NAME",
+    "text": "Score"
+   },
+   {
+    "id": 305,
+    "taken_for": "NAME",
+    "text": "RTGS"
+   },
+   {
+    "id": 306,
+    "taken_for": "NAME",
+    "text": "MongoDB"
+   },
+   {
+    "id": 306,
+    "taken_for": "NAME",
+    "text": "mongodb"
+   },
+   {
+    "id": 306,
+    "taken_for": "NAME",
+    "text": "shopuser"
+   },
+   {
+    "id": 310,
+    "taken_for": "NAME",
+    "text": "match"
+   },
+   {
+    "id": 320,
+    "taken_for": "NAME",
+    "text": "jhagde"
+   },
+   {
+    "id": 322,
+    "taken_for": "NAME",
+    "text": "Khurja"
+   },
+   {
+    "id": 339,
+    "taken_for": "NAME",
+    "text": "sahab"
+   },
+   {
+    "id": 342,
+    "taken_for": "NAME",
+    "text": "rtgs"
+   },
+   {
+    "id": 346,
+    "taken_for": "NAME",
+    "text": "naraz h kese"
+   },
+   {
+    "id": 348,
+    "taken_for": "ADDRESS",
+    "text": "18% GST"
+   },
+   {
+    "id": 352,
+    "taken_for": "NAME",
+    "text": "jaati"
+   },
+   {
+    "id": 366,
+    "taken_for": "NAME",
+    "text": "SSID Sunrise_5G"
+   },
+   {
+    "id": 366,
+    "taken_for": "NAME",
+    "text": "guests"
+   },
+   {
+    "id": 367,
+    "taken_for": "NAME",
+    "text": "needle"
+   },
+   {
+    "id": 384,
+    "taken_for": "PASSWORD",
+    "text": "finance"
+   },
+   {
+    "id": 386,
+    "taken_for": "NAME",
+    "text": "samples"
+   },
+   {
+    "id": 400,
+    "taken_for": "NAME",
+    "text": "saman kam nikla"
+   },
+   {
+    "id": 401,
+    "taken_for": "NAME",
+    "text": "chini"
+   },
+   {
+    "id": 402,
+    "taken_for": "NAME",
+    "text": "Indian PIN codes"
+   },
+   {
+    "id": 404,
+    "taken_for": "NAME",
+    "text": "Bhavnagar"
+   },
+   {
+    "id": 406,
+    "taken_for": "NAME",
+    "text": "recipt"
+   },
+   {
+    "id": 407,
+    "taken_for": "NAME",
+    "text": "akash"
+   },
+   {
+    "id": 415,
+    "taken_for": "NAME",
+    "text": "phonepe"
+   },
+   {
+    "id": 422,
+    "taken_for": "NAME",
+    "text": "S4"
+   },
+   {
+    "id": 422,
+    "taken_for": "NAME",
+    "text": "S4"
+   },
+   {
+    "id": 428,
+    "taken_for": "NAME",
+    "text": "shayari"
+   },
+   {
+    "id": 434,
+    "taken_for": "NAME",
+    "text": "Mercury"
+   },
+   {
+    "id": 434,
+    "taken_for": "NAME",
+    "text": "Venus"
+   },
+   {
+    "id": 440,
+    "taken_for": "NAME",
+    "text": "resum"
+   },
+   {
+    "id": 442,
+    "taken_for": "NAME",
+    "text": "swiggy genie"
+   },
+   {
+    "id": 442,
+    "taken_for": "NAME",
+    "text": "Kasba"
+   },
+   {
+    "id": 444,
+    "taken_for": "NAME",
+    "text": "sendgrid"
+   },
+   {
+    "id": 454,
+    "taken_for": "NAME",
+    "text": "chanakya neeti"
+   },
+   {
+    "id": 458,
+    "taken_for": "ADDRESS",
+    "text": "14 February, Vellore"
+   },
+   {
+    "id": 460,
+    "taken_for": "NAME",
+    "text": "accountant"
+   },
+   {
+    "id": 463,
+    "taken_for": "NAME",
+    "text": "link krna h kese"
+   },
+   {
+    "id": 473,
+    "taken_for": "NAME",
+    "text": "garlic"
+   },
+   {
+    "id": 484,
+    "taken_for": "NAME",
+    "text": "Kadamkuan"
+   },
+   {
+    "id": 497,
+    "taken_for": "NAME",
+    "text": "vidhwa"
+   }
+  ]
+ }
+}

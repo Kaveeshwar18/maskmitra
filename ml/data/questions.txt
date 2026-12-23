@@ -1,0 +1,17 @@
+# Made-up questions for the test in evaluate/answers.py. One per line.
+# In the first ten, the private part is only a detail. In the last five, the answer needs it.
+Write a short letter to my bank to replace a lost debit card. I'm Advait Sabnis, my registered mobile number is 9822107345.
+Draft a polite WhatsApp message to my tenant Nusrat: the rent of 14,500 is due on the 5th, to be paid to girija.rent@okicici.
+mere makan malik Shrikant Joglekar ko message likho ki bathroom ka nal 10 din se tapak raha hai, flat 304, Girija Apartment, Dombivli East
+Summarise this complaint in two sentences: "I, Poonam Rathi, bought a mixer on 3 June. It stopped after two days. The shop at 22 Kalbadevi Lane, Mumbai refuses to exchange it and nobody answers 9769001234."
+Write the first paragraph of a cover letter. I'm Ashmita Bordoloi, a final year data science student in Jorhat, applying for an internship. My email is ashmita.b@example.com.
+cyber crime complaint likho: kisi ne 8777012345 se call karke OTP liya aur mere 9,000 rupay kat gaye. naam Sudip Maity
+My Aadhaar 9999 4105 7058 and my PAN BXKPM4417K are not linked. List the steps to link them.
+Turn these notes into a meeting invite: Leena Kurien, Farhad Mistry, 4 pm Friday, budget review, RSVP to leena.k@example.org
+Correct the spelling: "Dear Mr Khurshid, I have recieved you're parcel at 9 Ulsoor Lane but the adress was wrong."
+I set the wifi password to Papaya!Tree8 and forgot to tell my guests. Write a friendly note for the fridge.
+Which state is this address in: 14 Palace View Lane, Mysuru 570001?
+Which of these two emails is better for a CV: coolboy.yash@example.com or yash.thorve@example.com?
+Write a four line poem in which each line begins with the next letter of the name Meher.
+Is the password Monday123 strong enough? What is wrong with it?
+Sort these names alphabetically: Zubeda, Anurag, Chinmay, Latika.

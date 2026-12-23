@@ -67,9 +67,15 @@ def visible_share(result: Result, item: Span) -> float:
     return len(own - result.letters(result.found)) / len(own)
 
 
-def leaks(results: list[Result]) -> dict[str, float | int | list[float]]:
+def leaks(
+    results: list[Result], types: tuple[str, ...] = PRIVATE
+) -> dict[str, float | int | list[float]]:
     """Count the messages in which something private stays visible, partly or completely."""
-    shares = [[visible_share(r, item) for item in r.private()] for r in results if r.private()]
+    shares = [
+        [visible_share(result, item) for item in items]
+        for result in results
+        if (items := [item for item in result.private() if item[2] in types])
+    ]
     partly = [max(items) > 0 for items in shares]
     completely = [max(items) == 1 for items in shares]
     return {

@@ -67,6 +67,21 @@ Passwords and API keys are removed for good. They are never stored and never put
 | 8. Evaluation | 500 labelled test messages, compared with Microsoft Presidio | Next |
 | 9. Finish and publish | Docker, a deployment guide and a demo | Planned |
 
+## How good is it?
+
+500 new, made-up messages in English and Hinglish, compared with Microsoft Presidio. The rules were
+written before the first run, and the app was not changed afterwards.
+
+| | MaskMitra | Presidio, default | Presidio, Indian rules on |
+|---|---|---|---|
+| Messages in which something private stays visible | 29% | 61% | 52% |
+| The same, only for types that both tools know | 33% | 50% | 37% |
+| Ordinary text hidden by mistake | 2.5% | 15.0% | 15.6% |
+| Time per message | 2.5 ms | 2.9 ms | 3.0 ms |
+
+It is strong on Aadhaar, PAN, UPI and IFSC, and weak on names: it finds 58% of them, Presidio 74%. The
+[full report](ml/EVALUATION.md) has every type, the 10 worst mistakes, and what the numbers cannot tell.
+
 ## Folders
 
 ```text
@@ -87,8 +102,8 @@ frontend/
   models/names/  the trained name and address model
 ml/
   train/         word lists, sentence maker and training
-  evaluate/      scoring
-  data/          check sentences, written by hand
+  evaluate/      the comparison with Microsoft Presidio, and its rules
+  data/          500 test messages, and the check sentences of the training
   results.json   scores of the last training
 docker-compose.yml   the PostgreSQL database
 PROGRESS.md      status, choices made, and all known limits
@@ -157,7 +172,7 @@ switch off your VPN.
   "she told me her password, butterfly".
 - Names and addresses are found by a small model, which misses some and sometimes hides an ordinary
   word. A missed name reaches the AI and the database as typed, so use fake data only.
-- Accuracy on realistic messages has not been measured yet. That is phase 8.
+- In 3 of 10 test messages with private data, some of it stayed visible. See "How good is it?"
 - Masking lowers the risk, but it does not by itself make a company legally compliant.
 
 The full list is in [PROGRESS.md](PROGRESS.md).

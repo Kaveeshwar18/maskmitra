@@ -8,8 +8,12 @@ import pytest
 
 sys.path += [str(Path(__file__).parents[2] / "ml" / "evaluate")]
 
+import answers
+import check_messages
 from measure import Result, false_alarms, leaks, merge, ordinary_text_hidden, score_type
 from messages import MARK, load, problems, read_marks
+
+from app.llm.base import LLMError
 
 # --- The messages ------------------------------------------------------------------------------
 
@@ -127,3 +131,71 @@ def test_overlapping_finds_count_once() -> None:
         (9, 12, "NAME"),
         (5, 9, "PHONE"),
     ]
+
+
+def test_leaks_can_be_counted_for_some_types_only() -> None:
+    message = result("[NAME Zed] pays [UPI zed@ybl]", ("Zed", "NAME"))
+    assert leaks([message])["messages_with_a_leak"] == 1
+    assert leaks([message], ("NAME", "PHONE"))["messages_with_a_leak"] == 0
+
+
+# --- The two parts for a person ----------------------------------------------------------------
+
+
+def test_checking_by_hand_saves_every_step(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(check_messages, "GOAL", 3)
+    messages = [
+        {"id": i, "language": "english", "style": "normal", "checked": False, "message": text}
+        for i, text in enumerate(["one", "hi Zed", "three"], 1)
+    ]
+    stored: list[int] = []
+    edits = iter(["hi [NAM Zed]", "hi [NAME Zed]"])  # the first one has a typing mistake
+    keys = iter(["", "e", "e", "", "b", "", "q"])
+    check_messages.check(
+        messages,
+        ask=lambda question: next(keys),
+        change=lambda old: next(edits),
+        store=lambda current: stored.append(sum(m["checked"] for m in current)),
+    )
+    assert [m["checked"] for m in messages] == [True, True, False]  # stopped before the last one
+    assert messages[1]["message"] == "hi [NAME Zed]" and messages[1]["changed"]
+    assert "changed" not in messages[0]
+    assert stored == [1, 1, 2, 2]
+
+
+class NotingAI:
+    """Repeats the question, and fails the first time, as a busy AI would."""
+
+    def __init__(self) -> None:
+        self.received: list[str] = []
+
+    def reply(self, messages: list[dict]) -> str:
+        self.received.append(messages[-1]["content"])
+        if len(self.received) == 1:
+            raise LLMError("Please wait a little.")
+        return messages[-1]["content"]
+
+
+def test_the_ai_gets_each_question_masked_and_unmasked() -> None:
+    ai, pauses = NotingAI(), []
+    item = answers.ask_twice("call 98765 43210", ai, pauses.append)
+    assert ai.received == ["call [PHONE_1]", "call [PHONE_1]", "call 98765 43210"]
+    assert item["answer_after_masking"] == "call 98765 43210"
+    assert pauses == [20]
+
+
+@pytest.mark.parametrize("masked_first", [True, False])
+def test_points_go_to_the_right_answer(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, masked_first: bool
+) -> None:
+    monkeypatch.setattr(answers, "ANSWERS", tmp_path / "answers.json")
+    item = {
+        "question": "?",
+        "answer_after_masking": "after",
+        "answer_without_masking": "without",
+        "masked_one_is_first": masked_first,
+    }
+    given = iter(["9", "2", "5"])  # 9 is refused, then A gets 2 and B gets 5
+    answers.score([item], lambda question: next(given))
+    expected = (2, 5) if masked_first else (5, 2)
+    assert (item["points_after_masking"], item["points_without_masking"]) == expected

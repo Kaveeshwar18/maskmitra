@@ -9,7 +9,7 @@
 | 5 | Database and login | Done, 22 December 2026 |
 | 6 | Admin dashboard | Done, 22 December 2026 |
 | 7 | Name and address model | Done, 22 December 2026 |
-| 8 | Evaluation | Next |
+| 8 | Evaluation | Results are there. Open: hand check of 100 messages, and scoring the AI's answers |
 | 9 | Finish and publish | |
 
 ## How to run it
@@ -24,7 +24,7 @@ http://localhost:5173
 
 More:
 
-- Tests: `.venv/bin/pytest` in `backend` (309 pass, needs the database) and `npm test` in
+- Tests: `.venv/bin/pytest` in `backend` (329 pass, needs the database) and `npm test` in
   `frontend` (31 pass)
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo: `.venv/bin/python demo.py` in `backend`
@@ -33,6 +33,7 @@ More:
 - Train the name model again, about 3 minutes, from the `ml` folder. The first line only once:
   `../backend/.venv/bin/pip install -r requirements.txt`
   `../backend/.venv/bin/python train/train.py`
+- Compare with Presidio, check messages by hand, score AI answers: see Phase 8 below
 - Look into the database: `docker compose exec db psql -U maskmitra`
 - Stop the database: `docker compose stop`. The saved chats stay. `docker compose down -v` deletes
   them for good.
@@ -230,7 +231,34 @@ improvements, so they are not a fair exam any more. Phase 8 is the real test.
 - Luck plays a role. Two trainings that differ only in their starting point scored 0.80 and 0.83 for
   names on the handwritten sentences. The one that passed all tests was kept.
 
+## Phase 8: evaluation
+
+The results and the 10 worst mistakes are in [ml/EVALUATION.md](ml/EVALUATION.md).
+
+### What is still open
+
+All commands run from the `ml` folder.
+
+1. Check 100 messages by hand: `../backend/.venv/bin/python evaluate/check_messages.py`. Then compare
+   again: `.venv/bin/python evaluate/compare.py`
+2. Put a Groq key into `.env`, let the AI answer 15 questions, and score its answers:
+   `../backend/.venv/bin/python evaluate/answers.py ask`, then the same with `score`
+
+### Choices worth remembering
+
+- **Rules first, results later.** The messages and the rules are one commit, the results another.
+- **The app was not changed because of the results.** Otherwise these messages would become training
+  material, and the numbers would mean nothing.
+- **Every item counts the same**, and half a phone number counts as half.
+- **What is unfair to Presidio is left out or named.** Places alone are neutral, and dates and web addresses
+  are not called mistakes.
+- **Fake API keys are cut in two in the file** (`~~`), so secret scanners do not raise an alarm.
+
 ## To do later
+
+- Names: more and more varied names in the training, because the model leans on names it has seen. This
+  needs a new exam afterwards. The 500 messages are known now and would not be fair any more.
+- Rules for the causes in the list of the 10 worst mistakes.
 
 - Phase 9: behind a hosting service, make sure the login limit sees the visitor's real address.
 - Phase 9: leave `LOCAL_DEVELOPMENT` out on the server, so the login cookie needs HTTPS.
