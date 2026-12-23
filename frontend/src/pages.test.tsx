@@ -11,6 +11,7 @@ test("the login asks for an email and a hidden password", () => {
   expect(html).toContain('type="password"');
   expect(html).toContain("Create an account");
   expect(html).toContain("Try the demo");
+  expect(html).toContain("Please use made-up data only.");
 });
 
 test("saved chats are listed, can be deleted, and their titles never run as HTML", () => {

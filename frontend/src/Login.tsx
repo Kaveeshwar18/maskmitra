@@ -47,6 +47,10 @@ export function Login({ onDone }: { onDone: () => void }) {
           <p className="mt-6 text-xl leading-relaxed">
             <MaskedText text="My PAN is [PAN_1]. Call me on [PHONE_1]." />
           </p>
+          <p className="mt-8 border-l-4 border-tape-pan pl-4 leading-7">
+            This is a student project, and it does not find everything.{" "}
+            <strong className="font-semibold">Please use made-up data only.</strong>
+          </p>
         </div>
 
         <form onSubmit={submit} className="max-w-sm md:w-full md:justify-self-end">
