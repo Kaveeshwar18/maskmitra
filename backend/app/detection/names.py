@@ -5,6 +5,7 @@ look at the word and at the words around it.
 """
 
 import os
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -16,6 +17,10 @@ from app.detection.base import Match
 MODEL_FOLDER = Path(__file__).resolve().parents[2] / "models" / "names"
 DETECTOR = "name_model"
 KNOWN = "known_name"  # a name from earlier in the chat, see Vault.find_known_names
+
+# All messages wait in line for this one thread. Every thread that runs the model keeps some memory
+# afterwards, and 40 of them crashed a server with 512 MB.
+_model_thread = ThreadPoolExecutor(max_workers=1)
 
 
 @lru_cache  # loading takes a moment, so it happens once
@@ -33,7 +38,8 @@ def minimum_confidence() -> float:
 
 def find(text: str) -> list[Match]:
     lowest = minimum_confidence()
-    return [match for match in find_all(load_model(), text) if match.confidence >= lowest]
+    matches = _model_thread.submit(find_all, load_model(), text).result()
+    return [match for match in matches if match.confidence >= lowest]
 
 
 def find_all(model: Language, text: str) -> list[Match]:

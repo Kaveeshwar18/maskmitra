@@ -58,9 +58,12 @@ def save_exchange(
     conversation_id: UUID | None,
     exchange: list[llm.Message],
     vault: Vault,
-    matches: list[Match],
+    matches: list[Match] | None,
 ) -> UUID:
-    """Save a question with its answer, and return the ID of the conversation."""
+    """Save a question with its answer, and return the ID of the conversation.
+
+    matches is None for the made-up chats of a demo account. They do not count in the dashboard.
+    """
     try:
         with open_session() as db:
             if conversation_id is None:
@@ -73,17 +76,9 @@ def save_exchange(
                 for m in exchange
             )
             db.add_all(_encrypted_entry(conversation.id, *new) for new in vault.new)
-            db.add(CheckedMessage(user_id=user_id))
-            db.add_all(
-                DetectionEvent(
-                    user_id=user_id,
-                    data_type=match.data_type,
-                    detector=match.detector,
-                    confidence=match.confidence,
-                )
-                for match in matches
-                if match.data_type != "TEXT"  # a label the user typed is not private data
-            )
+            if matches is not None:
+                db.add(CheckedMessage(user_id=user_id))
+                db.add_all(_event(user_id, match) for match in matches if match.data_type != "TEXT")
             return conversation.id
     except IntegrityError:
         # Two messages at once, in two windows, gave one label to two values. See VaultEntry.
@@ -104,6 +99,15 @@ def _start_conversation(db: Session, user_id: UUID, title: str) -> Conversation:
     db.add(conversation)
     db.flush()  # it has to be in the database before anything can point to it
     return conversation
+
+
+def _event(user_id: UUID, match: Match) -> DetectionEvent:
+    return DetectionEvent(
+        user_id=user_id,
+        data_type=match.data_type,
+        detector=match.detector,
+        confidence=match.confidence,
+    )
 
 
 def _encrypted_entry(conversation_id: UUID, label: str, data_type: str, value: str) -> VaultEntry:

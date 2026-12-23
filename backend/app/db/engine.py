@@ -7,7 +7,7 @@ from pathlib import Path
 
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
-from sqlalchemy import URL, Engine, create_engine
+from sqlalchemy import URL, Engine, create_engine, make_url
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -17,12 +17,15 @@ MIGRATIONS = Path(__file__).resolve().parents[2] / "migrations"
 
 
 def database_url() -> URL:
+    """A host gives the whole address in DATABASE_URL. At home, it is put together here."""
+    if address := os.environ.get("DATABASE_URL"):
+        return make_url(address).set(drivername="postgresql+psycopg")
     return URL.create(
         "postgresql+psycopg",
         username="maskmitra",
         password=required("POSTGRES_PASSWORD"),
-        host="127.0.0.1",
-        port=5433,  # the same as in docker-compose.yml
+        host=os.environ.get("POSTGRES_HOST", "127.0.0.1"),
+        port=int(os.environ.get("POSTGRES_PORT", "5433")),  # both the same as in docker-compose.yml
         database=os.environ.get("POSTGRES_DB", "maskmitra"),
     )
 
@@ -33,7 +36,7 @@ def get_engine() -> Engine:
         database_url(),
         hide_parameters=True,  # keeps the values of a failed command out of the error text
         pool_pre_ping=True,  # replaces connections that died, for example after a restart
-        connect_args={"connect_timeout": 5},
+        connect_args={"connect_timeout": 20},  # seconds. A sleeping database has to wake up first
     )
 
 

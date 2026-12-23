@@ -63,6 +63,11 @@ export function register(email: string, password: string): Promise<void> {
   return request("POST", "/api/auth/register", { email, password });
 }
 
+/** Opens a new account with made-up chats, for looking around. */
+export function startDemo(): Promise<void> {
+  return request("POST", "/api/auth/demo");
+}
+
 export function logOut(): Promise<void> {
   return request("POST", "/api/auth/logout");
 }

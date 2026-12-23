@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from app.core.limits import RateLimit
 from app.core.login import LOGIN_SECONDS, make_token, password_is_right, read_token
+from app.core.settings import is_local
+from app.db.demo import create_demo_user
 from app.db.models import User
 from app.db.users import create_user, find_user, get_user
 
@@ -86,6 +88,15 @@ def login(credentials: Credentials, request: Request, response: Response) -> Non
     response.set_cookie(value=make_token(user.id), max_age=LOGIN_SECONDS, **_cookie_rules())
 
 
+@router.post("/demo", status_code=204)
+def demo(request: Request, response: Response) -> None:
+    """Open a new account with made-up chats, for visitors who only want to look around."""
+    address_limit.check(_address(request))
+    response.set_cookie(
+        value=make_token(create_demo_user()), max_age=LOGIN_SECONDS, **_cookie_rules()
+    )
+
+
 @router.post("/logout", status_code=204)
 def logout(response: Response) -> None:
     response.delete_cookie(**_cookie_rules())
@@ -96,9 +107,17 @@ def _cookie_rules() -> dict[str, Any]:
         "key": COOKIE,
         "httponly": True,  # scripts in the page cannot read it
         "samesite": "strict",  # other websites cannot make the browser send it
-        "secure": os.environ.get("LOCAL_DEVELOPMENT") != "yes",  # sent over HTTPS only
+        "secure": not is_local(),  # sent over HTTPS only
     }
 
 
 def _address(request: Request) -> str:
+    """The visitor's network address.
+
+    On a host, every request comes from the host's own proxy. CLIENT_ADDRESS_HEADER names the header
+    in which the host writes the real address. It must be one that visitors cannot set themselves.
+    """
+    header = os.environ.get("CLIENT_ADDRESS_HEADER")
+    if header and (address := request.headers.get(header)):
+        return address
     return request.client.host if request.client else "unknown"

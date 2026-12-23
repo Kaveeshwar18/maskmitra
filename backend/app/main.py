@@ -5,15 +5,17 @@
 
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api import admin, auth, chat, conversations, mask
 from app.core.crypto import make_key
 from app.core.safe_log import log_error, logger
-from app.core.settings import load_env_file
+from app.core.settings import is_local, load_env_file
 from app.db.engine import check_database
 from app.detection.names import load_model, minimum_confidence
 from app.llm.base import LLMError
@@ -21,6 +23,18 @@ from app.llm.choose import get_llm
 from app.masking.mask import MaskingError
 
 load_env_file()
+
+# The page after "npm run build". The Dockerfile does that. While developing, Vite shows the page.
+PAGE = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+
+# What the browser may do with our page. Even if an attacker got code into it, the browser would not
+# run it, and other websites cannot show our page inside theirs.
+SAFETY_HEADERS = {
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; "
+    "base-uri 'none'; form-action 'self'",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+}
 
 
 @asynccontextmanager
@@ -37,6 +51,10 @@ async def check_settings(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title="AI Privacy Gateway",
     lifespan=check_settings,
+    max_body_size=100_000,  # bytes. The longest message that we allow needs at most 60,000
+    # The pages with the docs need this file. They load scripts from another website, so the file is
+    # only there while developing, and the pages are, too.
+    openapi_url="/openapi.json" if is_local() else None,
     # FastAPI can send errors, including their text, to monitoring services. The text could
     # contain a private message, so every part of that is off.
     telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False},
@@ -72,13 +90,21 @@ def explain_bad_input(request: Request, error: RequestValidationError) -> JSONRe
 
 
 @app.middleware("http")
-async def hide_unexpected_errors(
+async def protect(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
 ) -> Response:
-    """Without this, the server writes the text of an unexpected error to the log."""
+    """Keep the text of unexpected errors out of the log, and add the safety headers."""
     try:
-        return await call_next(request)
+        response = await call_next(request)
     except Exception as error:
         log_error(error)
         detail = "Something went wrong on our side. Your message was not processed."
-        return JSONResponse({"detail": detail}, status_code=500)
+        response = JSONResponse({"detail": detail}, status_code=500)
+    if request.url.path != "/docs":
+        response.headers.update(SAFETY_HEADERS)
+    return response
+
+
+# This comes last, because it answers every address that nothing above has answered.
+if PAGE.exists():
+    app.mount("/", StaticFiles(directory=PAGE, html=True))

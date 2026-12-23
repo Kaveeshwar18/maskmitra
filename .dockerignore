@@ -1,0 +1,13 @@
+# What does not belong into the image, above all the secrets in .env.
+.env
+.git
+.github
+.claude
+docs
+ml
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+**/dist
+backend/tests

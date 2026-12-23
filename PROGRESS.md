@@ -10,35 +10,36 @@
 | 6 | Admin dashboard | Done, 22 December 2026 |
 | 7 | Name and address model | Done, 22 December 2026 |
 | 8 | Evaluation | Done, 23 December 2026, except for scoring the AI's answers |
-| 9 | Finish and publish | |
+| 9 | Finish and publish | Done, 23 December 2026. Not yet on the internet, see docs/deploy-railway.md |
 
 ## How to run it
 
-Start Docker Desktop first. Then run these, the last two each in its own terminal, and open
-http://localhost:5173
+**Everything with one command**, from the project folder. Start Docker Desktop first:
 
-- Database, from the project folder: `docker compose up -d --wait`
+- `docker compose up --build`, then open http://localhost:8088. Ctrl+C stops it, and the chats stay.
+- Create an admin: `docker compose exec app python create_admin.py`
+- `docker compose down -v` deletes the database with all chats for good.
+
+**While changing the code**, each in its own terminal, and open http://localhost:5173:
+
+- Database, from the project folder: `docker compose up -d --wait db`
 - Backend, from the `backend` folder:
   `.venv/bin/uvicorn app.main:app --port 8010 --reload --reload-dir app`
 - Page, from the `frontend` folder: `npm run dev`
 
 More:
 
-- Tests: `.venv/bin/pytest` in `backend` (329 pass, needs the database) and `npm test` in
-  `frontend` (31 pass)
+- Tests: `.venv/bin/pytest` in `backend` (341 pass, needs the database) and `npm test` in
+  `frontend` (31 pass). GitHub runs them after every push.
 - The web API by itself: http://127.0.0.1:8010/docs
-- Terminal demo: `.venv/bin/python demo.py` in `backend`
-- Create an admin: `.venv/bin/python create_admin.py` in `backend`
+- Terminal demo of the masking: `.venv/bin/python demo.py` in `backend`
 - After getting a new version of the code: `.venv/bin/alembic upgrade head` in `backend`
+- Look into the database: `docker compose exec db psql -U maskmitra`
 - Train the name model again, about 3 minutes, from the `ml` folder. The first line only once:
   `../backend/.venv/bin/pip install -r requirements.txt`
   `../backend/.venv/bin/python train/train.py`
-- Compare with Presidio, check messages by hand, score AI answers: see Phase 8 below
-- Look into the database: `docker compose exec db psql -U maskmitra`
-- Stop the database: `docker compose stop`. The saved chats stay. `docker compose down -v` deletes
-  them for good.
-- Real AI: in `.env` set `LLM_PROVIDER=groq`, add your key, and restart the web API
-- On a new computer, first follow "Try it" in the README
+- Compare with Presidio, or score AI answers: see Phase 8 below
+- Real AI: in `.env` set `LLM_PROVIDER=groq`, add your key, and start again
 
 ## Phase 1: detector and masking
 
@@ -257,16 +258,44 @@ All commands run from the `ml` folder.
   are not called mistakes.
 - **Fake API keys are cut in two in the file** (`~~`), so secret scanners do not raise an alarm.
 
+## Phase 9: finish and publish
+
+### Choices worth remembering
+
+- **One image for the page and the app.** The app hands out the page, too. So there is one address, no
+  permissions between websites, and only one thing to put on a host.
+- **Every visitor of the demo gets an own account.** With one shared account and a public password,
+  visitors would see what others typed.
+- **The demo's answers are written by hand**, with labels, and go through the same masking and restoring
+  as real ones. They do not count in the dashboard.
+- **Queues for what needs much memory.** Under stress, 40 long messages at once crashed the app with
+  512 MB. Now one thread runs the name model for everybody, and at most two passwords are checked at
+  once. The same stress plus 50 logins needs 306 MB.
+- **Safety headers.** The browser runs only scripts from our own address, and other websites cannot show
+  the page inside theirs. `/docs` exists only while developing, because it loads scripts from elsewhere.
+- **Requests over 100,000 bytes are refused** before they are read. The longest allowed message needs at
+  most 60,000.
+- **Railway as the host**, chosen on 23 December 2026: free without a credit card, with the database in
+  the same place. Render deletes its free database after 30 days, and Hugging Face needs a paid plan.
+
+### Known limits
+
+- The guide for Railway follows its documentation, but nobody has tried it with this project yet.
+- All limits, such as 20 messages a minute, are counted in the memory of one running app. A restart
+  resets them, and a second copy of the app would count for itself.
+- One name model for everybody means that long messages wait for each other. 40 at once took 4 seconds
+  on one processor.
+- When a demo account is deleted after a day, its messages also leave the totals in the dashboard.
+- Messages to a real AI from all visitors share the limits of one Groq key.
+
 ## To do later
 
+- Score the AI's answers after masking (Phase 8), and check whether a real AI keeps the labels.
 - Names: more and more varied names in the training, because the model leans on names it has seen. This
   needs a new exam afterwards. The 500 messages are known now and would not be fair any more.
 - Rules for the causes in the list of the 10 worst mistakes.
-
-- Phase 9: behind a hosting service, make sure the login limit sees the visitor's real address.
-- Phase 9: leave `LOCAL_DEVELOPMENT` out on the server, so the login cookie needs HTTPS.
-- Phase 9: switch `/docs` off on the public site, because it loads scripts from another website.
-- Phase 9: set a maximum request size on the web server. Today a huge request is read in full
-  before its length is checked.
-- Phase 9: check that Groq accepts the hosting service, because it blocks some networks.
-- The tests show one warning: the test helper `httpx` is being replaced by `httpx2`.
+- Changing and resetting a password, and deleting an account.
+- After publishing: check that Groq accepts the network of the host, because it blocks some.
+- The test helper `httpx` is being replaced by `httpx2`.
+- Ideas for more: PDFs and pictures, a browser extension, and indirect clues such as "the only dentist in
+  my village".

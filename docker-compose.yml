@@ -1,10 +1,28 @@
-# The database. Start it from this folder with: docker compose up -d --wait
+# Starts everything:            docker compose up --build    then open http://localhost:8088
+# Only the database, for work:  docker compose up -d --wait db
 services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+    ports:
+      - "127.0.0.1:8088:8000" # only this computer can connect
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: python -c "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
   db:
     image: postgres:18-alpine
     environment:
       POSTGRES_USER: maskmitra
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Fill it in in the .env file first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python3 make_env.py first}
     ports:
       - "127.0.0.1:5433:5432" # only this computer can connect, and 5432 is often taken
     volumes:

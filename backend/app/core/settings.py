@@ -20,6 +20,11 @@ def load_env_file(path: Path = ENV_FILE) -> None:
             os.environ.setdefault(name.strip(), value.strip().strip("\"'"))
 
 
+def is_local() -> bool:
+    """True only on your own computer. If the setting is forgotten, the safe choice counts."""
+    return os.environ.get("LOCAL_DEVELOPMENT") == "yes"
+
+
 def required(name: str) -> str:
     """Return a setting that the app cannot work without."""
     value = os.environ.get(name)

@@ -1,24 +1,28 @@
 import { useState, type FormEvent } from "react";
-import { ApiError, logIn, register } from "./api";
+import { ApiError, logIn, register, startDemo } from "./api";
 import { MaskedText } from "./MaskedText";
 import { Wordmark } from "./Wordmark";
 
 const FIELD = "mt-1 h-11 w-full rounded-md border border-quiet bg-panel px-3 pointer-coarse:h-12";
 
-/** Log in, or create an account. */
+/** Log in, create an account, or look around with a demo account. */
 export function Login({ onDone }: { onDone: () => void }) {
   const [isNew, setIsNew] = useState(false);
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    const enter = isNew ? register : logIn;
+    open(() => enter(String(form.get("email")), String(form.get("password"))));
+  }
+
+  async function open(enter: () => Promise<void>) {
     setBusy(true);
     setProblem("");
     try {
-      const enter = isNew ? register : logIn;
-      await enter(String(form.get("email")), String(form.get("password")));
+      await enter();
       onDone();
     } catch (error) {
       if (!(error instanceof ApiError)) throw error;
@@ -99,6 +103,19 @@ export function Login({ onDone }: { onDone: () => void }) {
           >
             {isNew ? "I already have an account" : "Create an account"}
           </button>
+          <div className="mt-6 border-t border-line pt-6">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => open(startDemo)}
+              className="h-11 w-full rounded-md border border-ink px-5 font-medium hover:bg-line active:bg-line/60 disabled:cursor-not-allowed disabled:opacity-55 pointer-coarse:h-12"
+            >
+              Try the demo
+            </button>
+            <p className="mt-2 text-sm text-quiet">
+              No account needed. It has made-up chats, only you see it, and it is deleted after a day.
+            </p>
+          </div>
         </form>
       </main>
     </div>

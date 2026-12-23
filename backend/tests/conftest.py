@@ -8,6 +8,7 @@ from pathlib import Path
 # never touch your saved chats and never use your real key. Every run has its own database, so two
 # runs at the same time do not disturb each other.
 os.environ["LLM_PROVIDER"] = "mock"
+os.environ["DATABASE_URL"] = ""  # never the database of a real server
 os.environ["POSTGRES_DB"] = f"maskmitra_test_{os.getpid()}"
 os.environ["ENCRYPTION_KEY"] = "a-key-that-only-the-tests-use-0123456789"
 os.environ["LOCAL_DEVELOPMENT"] = "no"  # as on a real server

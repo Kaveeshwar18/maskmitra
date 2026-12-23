@@ -132,9 +132,3 @@ def test_errors_are_never_sent_to_a_monitoring_service(monkeypatch: pytest.Monke
     # Pretend that a hosting service has set up monitoring for the whole program.
     monkeypatch.setattr("opentelemetry.trace.get_tracer_provider", lambda: object())
     assert not app._native_telemetry.enabled()
-
-
-def test_the_docs_page_lists_the_api() -> None:
-    client = TestClient(app)
-    assert client.get("/docs").status_code == 200
-    assert "/api/mask" in client.get("/openapi.json").json()["paths"]
