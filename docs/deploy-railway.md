@@ -55,8 +55,15 @@ railway service source connect --repo Kaveeshwar18/maskmitra --branch main --ser
 railway domain --service maskmitra
 ```
 
-The first command builds and starts the app, in about a minute. The second one prints its address. From now
-on, every push to `main` goes online by itself.
+The first command builds and starts the app, in about a minute. The second one prints its address.
+
+**A push to GitHub does not change the site by itself.** This command puts the newest version online:
+
+```bash
+railway redeploy --from-source --service maskmitra
+```
+
+To make it automatic, Railway needs permission for the repository on GitHub. That was not tried here.
 
 ## 4. Check that it is safe
 
@@ -97,7 +104,7 @@ network of the host. Everybody who uses your page shares the limits of your key.
 | What you see | Why, and what to do |
 |---|---|
 | The service stops right after the start | The last line of its log says what is missing, such as "ENCRYPTION_KEY is empty" |
-| "502 Bad Gateway" once, then it works | The app was asleep and is waking up |
+| The first page takes about 20 seconds | The app was asleep and is waking up. Railway says that it can also answer "502" once |
 | Everybody is logged out | `ENCRYPTION_KEY` was changed. Old chats cannot be read with a new key |
 | It never sleeps | Check that Serverless is on. An open page does not keep it awake, a monitoring service does |
 
