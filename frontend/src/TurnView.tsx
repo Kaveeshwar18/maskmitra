@@ -7,7 +7,7 @@ type Props = { turn: Turn; onRetry?: () => void };
 /** One message: what you typed beside what the AI saw, and the reply below. */
 export function TurnView({ turn, onRetry }: Props) {
   return (
-    <li className="border-b border-line py-6">
+    <li className="rise border-b border-line py-6">
       <div className="grid gap-5 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
         <section className="min-w-0 md:pr-6">
           {/* On a wide screen the two headings stand once, above the columns. */}
@@ -41,12 +41,14 @@ export function TurnView({ turn, onRetry }: Props) {
       </div>
 
       {turn.state !== "failed" && (
-        <section className="mt-5 rounded-md border border-line bg-panel p-4">
+        <section className="mt-5 rounded-lg border border-line bg-panel p-5">
           <Heading>Reply, with your real values put back</Heading>
           {turn.state === "waiting" ? (
             <Loading lines={2} text="Waiting for the AI" />
           ) : (
-            <PlainText>{turn.reply}</PlainText>
+            <div className="rise">
+              <PlainText>{turn.reply}</PlainText>
+            </div>
           )}
         </section>
       )}
@@ -70,7 +72,7 @@ function Loading({ lines, text }: { lines: number; text: string }) {
       {Array.from({ length: lines }, (_, index) => (
         <span
           key={index}
-          className="mt-3 block h-3 animate-pulse rounded-xs bg-line last:w-2/3 motion-reduce:animate-none"
+          className="sweep mt-3 block h-3 rounded-xs bg-line last:w-2/3"
         />
       ))}
     </div>

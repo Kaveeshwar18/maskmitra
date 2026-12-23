@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { ApiError, logIn, register, startDemo } from "./api";
-import { MaskedText } from "./MaskedText";
-import { Wordmark } from "./Wordmark";
+import { Stage } from "./Stage";
 
 const FIELD = "mt-1 h-11 w-full rounded-md border border-quiet bg-panel px-3 pointer-coarse:h-12";
 
@@ -9,6 +8,7 @@ const FIELD = "mt-1 h-11 w-full rounded-md border border-quiet bg-panel px-3 poi
 export function Login({ onDone }: { onDone: () => void }) {
   const [isNew, setIsNew] = useState(false);
   const [problem, setProblem] = useState("");
+  const [demoProblem, setDemoProblem] = useState("");
   const [busy, setBusy] = useState(false);
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -18,42 +18,46 @@ export function Login({ onDone }: { onDone: () => void }) {
     open(() => enter(String(form.get("email")), String(form.get("password"))));
   }
 
-  async function open(enter: () => Promise<void>) {
+  /** Each problem is shown beside the button that caused it. */
+  async function open(enter: () => Promise<void>, show = setProblem) {
     setBusy(true);
     setProblem("");
+    setDemoProblem("");
     try {
       await enter();
       onDone();
     } catch (error) {
       if (!(error instanceof ApiError)) throw error;
-      setProblem(error.status === 422 ? "Please check the email and the password." : error.message);
+      show(error.status === 422 ? "Please check the email and the password." : error.message);
       setBusy(false);
     }
   }
 
   const action = isNew ? "Create account" : "Log in";
   return (
-    <div className="mx-auto min-h-dvh max-w-5xl px-4 md:px-6">
-      <header className="flex h-16 items-center">
-        <Wordmark />
-      </header>
-      <main className="grid gap-10 py-8 md:grid-cols-2 md:gap-16 md:py-20">
-        <div>
-          <h2 className="text-3xl font-semibold text-balance">Ask an AI without giving yourself away</h2>
-          <p className="mt-3 leading-7 text-quiet">
-            Private details are swapped for labels before your message leaves. This is what the AI
-            gets:
+    <main className="grid min-h-dvh lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <Stage>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => open(startDemo, setDemoProblem)}
+          className="lift mt-6 h-12 rounded-md bg-tape-pan px-7 text-lg font-semibold text-ink outline-paper hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-55"
+        >
+          Try the demo
+        </button>
+        {demoProblem && (
+          <p role="alert" className="mt-3 font-medium text-tape-name">
+            {demoProblem}
           </p>
-          <p className="mt-6 text-xl leading-relaxed">
-            <MaskedText text="My PAN is [PAN_1]. Call me on [PHONE_1]." />
-          </p>
-          <p className="mt-8 border-l-4 border-tape-pan pl-4 leading-7">
-            This is a student project, and it does not find everything.{" "}
-            <strong className="font-semibold">Please use made-up data only.</strong>
-          </p>
-        </div>
+        )}
+        <p className="mt-3 text-sm text-paper/75">
+          No account needed. Only you see your demo, and it is deleted after a day.
+        </p>
+      </Stage>
 
-        <form onSubmit={submit} className="max-w-sm md:w-full md:justify-self-end">
+      <div className="flex items-center px-5 py-10 md:px-10">
+        <form onSubmit={submit} className="rise mx-auto w-full max-w-sm">
+          <h2 className="mb-6 text-2xl font-semibold">{isNew ? "Create an account" : "Log in"}</h2>
           <label className="block font-medium">
             Email
             <input
@@ -107,21 +111,12 @@ export function Login({ onDone }: { onDone: () => void }) {
           >
             {isNew ? "I already have an account" : "Create an account"}
           </button>
-          <div className="mt-6 border-t border-line pt-6">
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => open(startDemo)}
-              className="h-11 w-full rounded-md border border-ink px-5 font-medium hover:bg-line active:bg-line/60 disabled:cursor-not-allowed disabled:opacity-55 pointer-coarse:h-12"
-            >
-              Try the demo
-            </button>
-            <p className="mt-2 text-sm text-quiet">
-              No account needed. It has made-up chats, only you see it, and it is deleted after a day.
-            </p>
-          </div>
+          <p className="mt-6 border-t border-line pt-6 leading-7">
+            This is a student project, and it does not find everything.{" "}
+            <strong className="font-semibold">Please use made-up data only.</strong>
+          </p>
         </form>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }

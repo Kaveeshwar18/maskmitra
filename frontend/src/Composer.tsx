@@ -28,7 +28,7 @@ export function Composer({ busy, onSend }: { busy: boolean; onSend: (text: strin
         send();
       }}
     >
-      <div className="flex items-end gap-3">
+      <div className="flex items-end gap-2 rounded-lg border border-quiet bg-panel p-2 focus-within:border-ink focus-within:outline-2 focus-within:outline-ink">
         <label htmlFor="message" className="sr-only">
           Your message
         </label>
@@ -43,12 +43,12 @@ export function Composer({ busy, onSend }: { busy: boolean; onSend: (text: strin
           enterKeyHint="send"
           aria-describedby="message-note"
           aria-invalid={tooLong}
-          className="field-sizing-content max-h-48 min-h-11 min-w-0 flex-1 resize-none rounded-md border border-quiet bg-panel px-3 py-2 leading-7 placeholder:text-quiet"
+          className="field-sizing-content max-h-48 min-h-11 min-w-0 flex-1 resize-none rounded-md bg-panel px-3 py-2 leading-7 outline-none placeholder:text-quiet"
         />
         <button
           type="submit"
           disabled={!canSend}
-          className="h-11 shrink-0 rounded-md bg-ink px-5 font-medium text-paper hover:bg-ink/85 active:bg-ink/70 disabled:cursor-not-allowed disabled:opacity-55 pointer-coarse:h-12"
+          className="lift h-11 shrink-0 rounded-md bg-ink px-5 font-medium text-paper hover:bg-ink/85 active:bg-ink/70 disabled:cursor-not-allowed disabled:opacity-55 pointer-coarse:h-12"
         >
           Send
         </button>

@@ -30,7 +30,7 @@
 More:
 
 - Tests: `.venv/bin/pytest` in `backend` (341 pass, needs the database) and `npm test` in
-  `frontend` (31 pass).
+  `frontend` (33 pass).
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo of the masking: `.venv/bin/python demo.py` in `backend`
 - After getting a new version of the code: `.venv/bin/alembic upgrade head` in `backend`
@@ -271,6 +271,9 @@ All commands run from the `ml` folder.
 - **Queues for what needs much memory.** Under stress, 40 long messages at once crashed the app with
   512 MB. Now one thread runs the name model for everybody, and at most two passwords are checked at
   once. The same stress plus 50 logins needs 306 MB.
+- **The animations are plain CSS.** No extra library, and the safety headers stay strict. Tape rolls over
+  private words, because that is what the app does. People who asked their device for less motion see the
+  finished state at once, and the rolling strips can be paused.
 - **Safety headers.** The browser runs only scripts from our own address, and other websites cannot show
   the page inside theirs. `/docs` exists only while developing, because it loads scripts from elsewhere.
 - **Requests over 100,000 bytes are refused** before they are read. The longest allowed message needs at

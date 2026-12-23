@@ -51,7 +51,7 @@ export default function Dashboard({ onBack, onLoggedOut }: Props) {
       </header>
 
       <main>
-        <h2 className="mt-4 text-3xl font-semibold">What was protected</h2>
+        <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">What was protected</h2>
         <p className="mt-2 text-quiet">Counts only. Nobody can read a message here.</p>
 
         <form className="mt-8 flex flex-wrap gap-4 font-medium" aria-label="Filters">
@@ -167,7 +167,7 @@ function TypeBars({ byType }: { byType: Record<string, number> }) {
           </span>
           <span className="flex items-center gap-2 pr-16">
             <span
-              className="h-5 min-w-1 rounded-r-sm bg-ink"
+              className="grow-bar h-5 min-w-1 rounded-r-sm bg-ink"
               style={{ width: `${(count / most) * 100}%` }}
             />
             <span className="-mr-16 tabular-nums">{count.toLocaleString("en-IN")}</span>
@@ -180,9 +180,9 @@ function TypeBars({ byType }: { byType: Record<string, number> }) {
 
 function Figure({ name, value }: { name: string; value: number }) {
   return (
-    <div className="flex flex-col-reverse">
+    <div className="rise flex flex-col-reverse">
       <dt className="text-quiet">{name}</dt>
-      <dd className="text-5xl font-semibold">{value.toLocaleString("en-IN")}</dd>
+      <dd className="text-6xl font-bold tracking-tight">{value.toLocaleString("en-IN")}</dd>
     </div>
   );
 }

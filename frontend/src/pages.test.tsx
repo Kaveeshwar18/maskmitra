@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { ChatPage } from "./ChatPage";
 import { Login } from "./Login";
+import { plainText, TapedText, type Part } from "./TapedText";
 
 const nothing = () => {};
 
@@ -27,4 +28,15 @@ test("saved chats are listed, can be deleted, and their titles never run as HTML
 test("without saved chats the list says so", () => {
   const html = renderToStaticMarkup(<ChatPage firstChats={[]} onLoggedOut={nothing} />);
   expect(html).toContain("Nothing saved yet.");
+});
+
+test("an example sends its real text, and a screen reader does not hear the label twice", () => {
+  const parts: Part[] = ["Call ", { value: "98765 43210", type: "PHONE", label: "[PHONE_1]" }, "."];
+  expect(plainText(parts)).toBe("Call 98765 43210.");
+  const html = renderToStaticMarkup(<TapedText parts={parts} when="hover" />);
+  expect(html).toMatch(/aria-hidden="true"[^>]*bg-tape-phone[^>]*>\[PHONE_1\]/);
+});
+
+test("moving tape can be paused", () => {
+  expect(renderToStaticMarkup(<Login onDone={nothing} />)).toContain("Pause animation");
 });
