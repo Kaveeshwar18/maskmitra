@@ -18,17 +18,17 @@ export function TurnView({ turn, known = [], hot, onHot, onRetry }: Props) {
   const marks = { hot, onHot };
   return (
     <li className="rise grid md:grid-cols-2 md:grid-rows-[auto_1fr]">
-      <section className="min-w-0 px-4 pt-6 md:px-6 lg:px-8">
+      <section className="min-w-0 px-5 pt-6 md:px-6 lg:px-8">
         <Heading>What you typed</Heading>
         <PlainText>
           <Marked pieces={splitValues(turn.typed, pairs)} {...marks} />
         </PlainText>
       </section>
 
-      <section className="min-w-0 bg-cobalt p-5 text-panel max-md:mx-4 max-md:mt-4 max-md:rounded-2xl md:row-span-2 md:bg-transparent md:px-6 md:pt-6 lg:px-8">
+      <section className="min-w-0 bg-cobalt p-5 text-panel max-md:mx-5 max-md:mt-4 max-md:rounded-2xl md:row-span-2 md:bg-transparent md:px-6 md:pt-6 lg:px-8">
         <Heading>What the AI saw</Heading>
         {turn.state === "waiting" && <Working text="Hiding your private data" />}
-        {turn.state === "failed" && <p className="text-panel/80">There is no copy, because this message failed.</p>}
+        {turn.state === "failed" && <PlainText>There is no copy, because this message failed.</PlainText>}
         {turn.state === "answered" && (
           <>
             <PlainText>
@@ -39,7 +39,7 @@ export function TurnView({ turn, known = [], hot, onHot, onRetry }: Props) {
         )}
       </section>
 
-      <section className="min-w-0 px-4 pt-4 pb-6 md:px-6 lg:px-8">
+      <section className="min-w-0 px-5 pt-4 pb-6 md:px-6 lg:px-8">
         {turn.state === "failed" ? (
           <div role="alert" className="rounded-2xl border border-alarm p-5">
             <p className="font-medium text-alarm">{turn.problem}</p>
@@ -87,9 +87,9 @@ function PlainText({ children }: { children: ReactNode }) {
 
 function Working({ text }: { text: string }) {
   return (
-    <div role="status">
+    <div role="status" className="text-lg leading-8">
       {text}
-      <span className="mt-3 block h-1.5 overflow-clip rounded-full bg-current/15">
+      <span className="mt-2 block h-1.5 overflow-clip rounded-full bg-current/15">
         <span className="scan block h-full w-1/2 rounded-full bg-current" />
       </span>
     </div>

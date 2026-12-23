@@ -7,7 +7,7 @@ Ask an AI chatbot without giving yourself away. MaskMitra finds private data in 
 it for labels, and lets the AI see only the labels. When the reply comes back, it puts your real
 values in again. It is made for Indian data, in English and Hinglish.
 
-![The start page: a message as it was typed on a white sheet, and what the AI gets on a blue one](docs/start.jpg)
+![The start page: one message with a line in the middle. Left of it stand the real values, right of it the labels that the AI gets](docs/start.jpg)
 
 ![The chat: what you typed on the left, what the AI saw on the right, and the reply with your real values](docs/chat.jpg)
 
@@ -164,10 +164,9 @@ backend/
   models/names/    the trained name and address model
   tests/
 frontend/
-  index.html       the start page, in plain HTML
+  index.html       the start page, in plain HTML (its styles are in public/start.css)
   app/index.html   the app with login, chat and dashboard, in React (src/)
-  public/          pictures, fonts and the styles of the start page (start.css)
-  public/assets/   design kit "tasteskill" (MIT license, see the LICENSE there)
+  public/          styles, fonts, pictures of the app, and logos of the tools
 ml/
   train/           word lists, sentence maker and training
   evaluate/        the comparison with Presidio, and its rules
@@ -179,4 +178,4 @@ Dockerfile         builds the page and the app into one image
 The name model starts from [spaCy's](https://spacy.io) `en_core_web_sm`, which is
 [MIT licensed](backend/models/names/LICENSE). The fonts Funnel Display, Funnel Sans
 and DM Mono are under the [Open Font License](frontend/public/fonts). The logos of the tools come from
-[SVG Logos and Simple Icons](frontend/public/assets/icons/icons-credits.json) (CC0) and belong to their owners.
+[SVG Logos and Simple Icons](frontend/public/icons/icons-credits.json) (CC0) and belong to their owners.

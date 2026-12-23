@@ -25,13 +25,16 @@ const EXAMPLES = [
 export function EmptyChat({ onPick }: { onPick: (text: string) => void }) {
   const [shown, setShown] = useState(EXAMPLES[0]);
   return (
-    <div className="grid min-h-full md:grid-cols-2">
-      <div className="rise px-4 py-6 md:px-6 lg:px-8 lg:py-10">
+    // The AI's text starts beside the first example, because it shows what the AI would get of it.
+    <div className="grid min-h-full md:grid-cols-2 md:grid-rows-[auto_1fr]">
+      <div className="rise px-5 pt-6 md:px-6 lg:px-8 lg:pt-8">
         <h2 className="max-w-[16ch] font-display text-4xl leading-[1.05] tracking-tight text-balance xl:text-5xl">
           Write something the AI should not know
         </h2>
         <p className="mt-4 text-lg text-quiet">Use made-up names and numbers, or send one of these.</p>
-        <ul className="mt-8 divide-y divide-line border-y border-line">
+      </div>
+      <div className="rise px-5 py-8 md:col-start-1 md:px-6 lg:px-8">
+        <ul className="divide-y divide-line border-y border-line">
           {EXAMPLES.map((example) => (
             <li key={example.title}>
               <button
@@ -63,10 +66,10 @@ export function EmptyChat({ onPick }: { onPick: (text: string) => void }) {
           ))}
         </ul>
       </div>
-      <div className="flex flex-col justify-center bg-cobalt p-5 text-panel max-md:mx-4 max-md:mb-6 max-md:rounded-2xl md:bg-transparent md:px-6 lg:px-8">
-        <p className="text-sm font-medium opacity-70">The AI would get</p>
+      <div className="bg-cobalt p-5 text-panel max-md:mx-5 max-md:mb-6 max-md:rounded-2xl md:bg-transparent md:px-6 md:py-8 lg:px-8">
+        <p className="font-medium md:border-t md:border-panel/25 md:pt-5">The AI would get</p>
         {/* The new key lets the labels arrive again for every example. */}
-        <p key={shown.title} className="mt-3 text-2xl leading-relaxed xl:text-3xl xl:leading-relaxed">
+        <p key={shown.title} className="mt-1.5 text-2xl leading-relaxed xl:text-3xl xl:leading-relaxed">
           <Marked pieces={splitLabels(shown.masked)} arriving />
         </p>
       </div>

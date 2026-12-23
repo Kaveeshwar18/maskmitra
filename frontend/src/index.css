@@ -1,3 +1,4 @@
+/* Hallmark · checked: 2026-12-23 · genre: modern-minimal · shape: app screen · theme: brand · built: the project · redesign: polish (edges, field borders) · v2.0.0 */
 @import "tailwindcss";
 
 @font-face {
@@ -61,6 +62,13 @@
     outline-offset: 2px;
   }
 
+  /* Browsers glue their own arrow to the edge of the box. This one keeps the distance the text has. */
+  select {
+    appearance: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%230b0c0e' stroke-width='1.5'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E")
+      no-repeat right 0.75rem center / 0.75rem;
+  }
+
   .on-cobalt :focus-visible {
     outline-color: var(--color-panel);
   }
@@ -74,7 +82,7 @@
     }
   }
 
-  /* A value or a label. A long address may break, and keeps its colour on both lines. */
+  /* A value or a label. If a long address breaks, it keeps its colour on both lines. */
   .mark {
     padding: 0.05em 0.3em;
     border-radius: 0.3em;

@@ -30,6 +30,7 @@ export function Marked({ pieces, hot, onHot, arriving }: Props) {
     const label = piece.label ?? piece.text;
     const font = piece.label ? "" : "font-mono text-[0.9em]"; // labels look like code, values like normal text
     const colour = COLOURS[piece.type] ?? "bg-type-other text-ink";
+    const wrap = piece.text.length > 24 ? "" : "whitespace-nowrap"; // only a long address may break
     return (
       <span
         key={index}
@@ -37,7 +38,7 @@ export function Marked({ pieces, hot, onHot, arriving }: Props) {
         onPointerLeave={() => onHot?.(null)}
         // After some marks the rest come together, so a long message does not keep you waiting.
         style={arriving ? { animationDelay: `${Math.min(marks++, 8) * 120}ms` } : undefined}
-        className={`mark ${colour} ${font} ${arriving ? "cover" : ""} ${hot === label ? "is-hot" : ""}`}
+        className={`mark ${colour} ${font} ${wrap} ${arriving ? "cover" : ""} ${hot === label ? "is-hot" : ""}`}
       >
         {piece.text}
       </span>

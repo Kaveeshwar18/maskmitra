@@ -8,7 +8,7 @@ export function TrendChart({ days }: { days: DayCount[] }) {
   return (
     <div className="h-64">
       <ResponsiveContainer>
-        <BarChart data={days} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+        <BarChart data={days} margin={{ top: 8, right: 0, bottom: 0, left: 0 }}>
           <CartesianGrid vertical={false} stroke="var(--color-line)" />
           <XAxis
             dataKey="day"
@@ -18,7 +18,8 @@ export function TrendChart({ days }: { days: DayCount[] }) {
             tickLine={false}
             axisLine={{ stroke: "var(--color-line)" }}
           />
-          <YAxis allowDecimals={false} width={40} tick={AXIS} tickLine={false} axisLine={false} />
+          {/* The numbers start at the same edge as the title above them. */}
+          <YAxis allowDecimals={false} width={40} tick={{ ...AXIS, textAnchor: "start", dx: -32 }} tickLine={false} axisLine={false} />
           <Tooltip
             cursor={{ fill: "var(--color-line)", opacity: 0.5 }}
             isAnimationActive={false}

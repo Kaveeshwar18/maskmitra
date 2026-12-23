@@ -8,7 +8,7 @@ import { showDay, TYPE_NAMES } from "./stats";
 type Props = { onBack: () => void; onLoggedOut: () => void };
 
 const FIELD =
-  "mt-1.5 block h-11 rounded-lg border border-line bg-panel px-3 font-normal hover:border-quiet focus:border-cobalt pointer-coarse:h-12";
+  "mt-1.5 block h-11 w-full rounded-lg border border-quiet bg-panel px-3 font-normal hover:border-ink focus:border-cobalt pointer-coarse:h-12";
 
 /** Loads the numbers, and loads them again when a filter changes. */
 export default function Dashboard({ onBack, onLoggedOut }: Props) {
@@ -39,25 +39,25 @@ export default function Dashboard({ onBack, onLoggedOut }: Props) {
   const change = (part: Partial<Filters>) => setFilters({ ...filters, ...part });
 
   return (
-    <div className="mx-auto min-h-dvh max-w-6xl px-4 pb-16 md:px-8">
-      <header className="flex h-20 items-center justify-between text-cobalt">
+    <div className="mx-auto min-h-dvh max-w-[90rem] px-5 pb-16 md:px-10 lg:px-16">
+      <header className="flex h-16 items-center justify-between md:h-18">
         <Logo />
         <button
           type="button"
           onClick={onBack}
-          className="h-11 rounded-lg px-3 font-medium text-ink hover:bg-panel active:bg-panel/60 pointer-coarse:h-12"
+          className="h-11 rounded-lg border border-ink px-4 font-medium hover:bg-panel active:bg-panel/60 pointer-coarse:h-12"
         >
           Back to chat
         </button>
       </header>
 
       <main>
-        <div className="flex flex-wrap items-end justify-between gap-8 pt-6">
+        <div className="grid items-end gap-8 pt-10 lg:grid-cols-2 lg:gap-3">
           <div>
             <h1 className="font-display text-5xl leading-none tracking-tight md:text-6xl">What stayed private</h1>
             <p className="mt-4 text-lg text-quiet">Counts only. Nobody can read a message here.</p>
           </div>
-          <form className="flex flex-wrap gap-3 font-medium" aria-label="Filters">
+          <form className="grid gap-3 font-medium sm:grid-cols-3" aria-label="Filters">
             <label>
               From
               <input
@@ -81,7 +81,7 @@ export default function Dashboard({ onBack, onLoggedOut }: Props) {
               <select
                 value={filters.type}
                 onChange={(event) => change({ type: event.target.value })}
-                className={`${FIELD} min-w-36`}
+                className={FIELD}
               >
                 <option value="">All types</option>
                 {Object.entries(TYPE_NAMES).map(([type, name]) => (
@@ -113,14 +113,14 @@ export default function Dashboard({ onBack, onLoggedOut }: Props) {
 /** The numbers themselves. */
 export function StatsView({ stats }: { stats: Stats }) {
   return (
-    <div className="mt-10 grid gap-3 md:grid-cols-3">
+    <div className="mt-10 grid gap-3 md:grid-cols-2">
       <dl className="contents">
         <Figure name="Items hidden" value={stats.items_hidden} className="bg-cobalt text-panel" />
-        <Figure name="Messages checked" value={stats.messages_checked} className="bg-panel md:col-span-2" />
+        <Figure name="Messages checked" value={stats.messages_checked} className="bg-panel" />
       </dl>
 
       {stats.items_hidden === 0 ? (
-        <p className="rounded-2xl bg-panel p-6 text-lg md:col-span-3 md:p-8">Nothing was hidden in this time.</p>
+        <p className="rounded-2xl bg-panel p-6 text-lg md:col-span-2 md:p-8">Nothing was hidden in this time.</p>
       ) : (
         <>
           <Section title="Items hidden, by type">
@@ -132,9 +132,9 @@ export function StatsView({ stats }: { stats: Stats }) {
         </>
       )}
 
-      <details className="rounded-2xl bg-panel p-6 md:col-span-3 md:px-8">
+      <details className="rounded-2xl bg-panel p-6 md:col-span-2 md:px-8">
         <summary className="w-fit cursor-pointer rounded-md font-medium">Show the days as a table</summary>
-        <table className="mt-4 w-full max-w-lg text-left tabular-nums">
+        <table className="mt-4 w-full table-fixed text-left tabular-nums">
           <thead className="border-b border-line">
             <tr>
               <th className="py-3 font-medium">Day</th>
@@ -163,15 +163,13 @@ function TypeBars({ byType }: { byType: Record<string, number> }) {
   return (
     <ul className="space-y-2">
       {Object.entries(byType).map(([type, count]) => (
-        <li key={type} className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-4">
+        <li key={type} className="grid grid-cols-[6rem_minmax(0,1fr)_3.5rem] items-center gap-4">
           <span>{TYPE_NAMES[type] ?? type}</span>
-          <span className="flex items-center gap-3 pr-16">
-            <span
-              className={`grow-in h-9 min-w-1 rounded-md ${COLOURS[type] ?? "bg-type-other"}`}
-              style={{ width: `${(count / most) * 100}%` }}
-            />
-            <span className="-mr-16 font-medium tabular-nums">{count.toLocaleString("en-IN")}</span>
-          </span>
+          <span
+            className={`grow-in h-9 min-w-1 rounded-md ${COLOURS[type] ?? "bg-type-other"}`}
+            style={{ width: `${(count / most) * 100}%` }}
+          />
+          <span className="text-right font-medium tabular-nums">{count.toLocaleString("en-IN")}</span>
         </li>
       ))}
     </ul>
@@ -189,7 +187,7 @@ function Figure({ name, value, className }: { name: string; value: number; class
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl bg-panel p-6 md:col-span-3 md:p-8">
+    <section className="rounded-2xl bg-panel p-6 md:col-span-2 md:p-8">
       <h2 className="mb-6 font-display text-2xl">{title}</h2>
       {children}
     </section>

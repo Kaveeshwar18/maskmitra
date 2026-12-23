@@ -4,7 +4,7 @@ import { Board } from "./Board";
 import { Logo } from "./Logo";
 
 const FIELD =
-  "mt-2 h-12 w-full rounded-lg border border-line bg-panel px-4 text-base font-normal placeholder:text-quiet hover:border-quiet focus:border-cobalt";
+  "mt-2 h-12 w-full rounded-lg border border-quiet bg-panel px-4 text-base font-normal placeholder:text-quiet hover:border-ink focus:border-cobalt";
 const BUTTON =
   "h-12 w-full rounded-lg px-6 font-medium transition-transform enabled:hover:-translate-y-px enabled:active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none";
 
@@ -43,12 +43,13 @@ export function Login({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <main className="flex flex-col px-6 md:px-12">
-        <header className="flex h-20 items-center text-cobalt">
+    // The same frame as on the start page: one left edge, and a line in the middle.
+    <div className="grid min-h-dvh lg:grid-cols-2">
+      <main className="flex flex-col px-5 md:px-10 lg:pr-16 lg:pl-[max(4rem,calc(100%-41rem))]">
+        <header className="flex h-16 items-center md:h-18">
           <Logo />
         </header>
-        <form onSubmit={submit} className="rise my-auto w-full max-w-md self-center py-8">
+        <form onSubmit={submit} className="rise my-auto w-full max-w-md py-8">
           <h1 className="font-display text-5xl leading-none tracking-tight md:text-6xl">
             {isNew ? "New account" : "Log in"}
           </h1>
@@ -79,7 +80,7 @@ export function Login({ onDone }: { onDone: () => void }) {
               type="button"
               aria-label={visible ? "Hide password" : "Show password"}
               onClick={() => setVisible(!visible)}
-              className="absolute top-0 right-0 rounded-md text-quiet hover:text-ink pointer-coarse:-top-2 pointer-coarse:h-11 pointer-coarse:px-2"
+              className="absolute top-0 right-0 rounded-md text-quiet hover:text-ink pointer-coarse:-top-2 pointer-coarse:-right-2 pointer-coarse:h-11 pointer-coarse:px-2"
             >
               {visible ? "Hide" : "Show"}
             </button>
@@ -133,8 +134,8 @@ export function Login({ onDone }: { onDone: () => void }) {
         </form>
       </main>
 
-      <section className="on-cobalt m-3 hidden flex-col justify-between rounded-2xl bg-cobalt p-10 text-panel lg:flex xl:p-14">
-        <h2 className="max-w-[14ch] font-display text-4xl leading-tight tracking-tight xl:text-5xl">
+      <section className="on-cobalt my-3 mr-3 hidden flex-col gap-8 rounded-2xl bg-cobalt px-8 pt-10 pb-6 text-panel lg:flex">
+        <h2 className="font-display text-4xl leading-none tracking-tight text-balance">
           What the AI never gets to see
         </h2>
         <Board />

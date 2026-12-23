@@ -16,14 +16,14 @@ const ROWS: [name: string, value: string, label: string, type: string][] = [
 /** The ten types, like a departure board: a label covers each value, one row after the other. */
 export function Board() {
   return (
-    <ul className="divide-y divide-panel/20" aria-label="What MaskMitra finds, and the label it puts in its place">
+    <ul className="grid flex-1 auto-rows-fr divide-y divide-panel/20 border-t border-panel/20" aria-label="What MaskMitra finds, and the label it puts in its place">
       {ROWS.map(([name, value, label, type], index) => (
-        <li key={name} className="board-row grid grid-cols-[1fr_auto] items-center gap-6 py-[1.1vh]">
-          <span className="font-display text-2xl xl:text-3xl">{name}</span>
-          <span className="grid justify-items-end font-mono text-base xl:text-lg">
-            <span className="col-start-1 row-start-1 px-2 py-0.5">{value}</span>
+        <li key={name} className="board-row grid min-h-11 grid-cols-[minmax(0,1fr)_14rem] items-center gap-6">
+          <span className="font-display text-2xl">{name}</span>
+          <span className="grid font-mono text-[1.0625rem]">
+            <span className="col-start-1 row-start-1 px-3 py-1">{value}</span>
             <span
-              className={`board-label cover col-start-1 row-start-1 min-w-full rounded-md px-2 py-0.5 text-right ${COLOURS[type]}`}
+              className={`board-label cover col-start-1 row-start-1 rounded-md px-3 py-1 ${COLOURS[type]}`}
               style={{ animationDelay: `${700 + index * 320}ms` }}
             >
               {label}

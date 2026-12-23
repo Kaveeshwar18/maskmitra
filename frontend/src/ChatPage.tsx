@@ -100,28 +100,32 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
       <h1 className="sr-only">Chat with MaskMitra</h1>
 
       <aside className="relative z-10 flex min-h-0 flex-col lg:px-4 lg:pb-4">
-        <div className="flex h-16 shrink-0 items-center justify-between px-4 text-cobalt lg:h-20 lg:px-2">
+        {/* All text in this column starts at one edge, 12 px inside the buttons. */}
+        <div className="flex h-16 shrink-0 items-center justify-between px-5 lg:h-20 lg:px-3">
           <Logo />
           <button
             type="button"
             aria-expanded={menuIsOpen}
             aria-controls="menu"
             onClick={() => setMenuIsOpen(!menuIsOpen)}
-            className={`${QUIET_BUTTON} text-ink lg:hidden`}
+            className={`${QUIET_BUTTON} -mr-3 lg:hidden`}
           >
             Menu
           </button>
         </div>
         <div
           id="menu"
-          className={`${menuIsOpen ? "flex" : "hidden"} max-h-[80dvh] min-h-0 flex-col gap-5 bg-paper p-4 max-lg:absolute max-lg:inset-x-0 max-lg:top-16 max-lg:shadow-xl lg:flex lg:max-h-none lg:flex-1 lg:p-0`}
+          className={`${menuIsOpen ? "flex" : "hidden"} max-h-[80dvh] min-h-0 flex-col gap-5 bg-paper px-2 pb-4 max-lg:absolute max-lg:inset-x-0 max-lg:top-16 max-lg:shadow-xl lg:flex lg:max-h-none lg:flex-1 lg:p-0`}
         >
           <button
             type="button"
             onClick={startNew}
-            className="h-12 shrink-0 rounded-lg bg-ink px-4 font-medium text-panel transition-transform hover:-translate-y-px active:translate-y-0 motion-reduce:transition-none"
+            className="flex h-12 shrink-0 items-center justify-between rounded-lg bg-ink px-3 font-medium text-panel transition-transform hover:-translate-y-px active:translate-y-0 motion-reduce:transition-none"
           >
             New chat
+            <svg viewBox="0 0 16 16" className="size-4 fill-none stroke-current stroke-[1.5]" aria-hidden>
+              <path d="M8 2.5v11M2.5 8h11" />
+            </svg>
           </button>
           <nav aria-label="Saved chats" className="min-h-0 flex-1 overflow-y-auto">
             <SavedChats chats={chats} current={chat.conversationId} onOpen={open} onDelete={remove} />
@@ -145,12 +149,12 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
 
       <main className="two-sides flex min-h-0 flex-1 flex-col overflow-clip bg-panel md:mx-3 md:mb-3 md:rounded-2xl lg:my-3 lg:ml-0">
         {/* Each message repeats these headings for screen readers. */}
-        <div aria-hidden className="hidden shrink-0 grid-cols-2 font-display text-2xl md:grid">
-          <span className="px-6 pt-5 pb-2 lg:px-8">Your side</span>
-          <span className="px-6 pt-5 pb-2 text-panel lg:px-8">The AI's side</span>
+        <div aria-hidden className="hidden h-14 shrink-0 grid-cols-2 items-center font-display text-2xl tracking-tight md:grid">
+          <span className="px-6 lg:px-8">Your side</span>
+          <span className="px-6 text-panel lg:px-8">The AI’s side</span>
         </div>
         {problem && (
-          <p role="alert" className="mx-4 mt-3 rounded-lg border border-alarm bg-panel p-3 font-medium text-alarm md:mx-6">
+          <p role="alert" className="mx-5 mt-3 rounded-lg border border-alarm bg-panel p-3 font-medium text-alarm md:mx-6 lg:mx-8">
             {problem}
           </p>
         )}
@@ -177,10 +181,11 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
         </div>
 
         <footer className="grid shrink-0 border-t border-line md:grid-cols-2 md:border-0">
-          <div className="p-4 md:px-6 md:pb-5 lg:px-8">
+          <div className="px-5 py-4 md:px-6 lg:px-8">
             <Composer busy={busy} onSend={(text) => send(text)} />
           </div>
-          <p className="hidden items-center px-6 text-panel/80 md:flex lg:px-8">
+          {/* As high as the box for writing, so both stand on one line. */}
+          <p className="mt-4 hidden h-15.5 items-center px-6 text-panel/80 md:flex lg:px-8">
             {hidden > 0 && `Kept back in this chat: ${hidden} ${hidden === 1 ? "value" : "values"}`}
           </p>
         </footer>

@@ -11,8 +11,8 @@ type Props = {
 export function SavedChats({ chats, current, onOpen, onDelete }: Props) {
   return (
     <>
-      <h2 className="px-2 pb-2 text-sm font-medium text-quiet">Saved chats</h2>
-      {chats.length === 0 && <p className="px-2 text-quiet">Nothing saved yet.</p>}
+      <h2 className="px-3 pb-2 text-sm font-medium text-quiet">Saved chats</h2>
+      {chats.length === 0 && <p className="px-3 text-quiet">Nothing saved yet.</p>}
       <ul className="space-y-0.5">
         {chats.map(({ id, title }) => (
           <li key={id} className={`group flex items-center rounded-lg hover:bg-panel ${id === current ? "bg-panel" : ""}`}>

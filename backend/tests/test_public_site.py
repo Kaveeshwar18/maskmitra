@@ -21,6 +21,8 @@ from app.db.models import CheckedMessage, DetectionEvent, User
 from app.detection import names
 from app.detection.base import Match
 from app.main import app
+from app.masking.mask import mask
+from app.masking.vault import Vault
 
 PROJECT = Path(__file__).resolve().parents[2]
 sys.path.append(str(PROJECT))
@@ -83,10 +85,24 @@ def test_no_browser_keeps_an_answer_with_real_values(client: TestClient, path: s
     assert client.get(path).headers["cache-control"] == "no-store"
 
 
-@pytest.mark.parametrize("path", ["/", "/app/", "/start.css", "/assets/system.css", "/health"])
+@pytest.mark.parametrize("path", ["/", "/app/", "/start.css", "/start.js", "/health"])
 def test_a_browser_always_asks_for_the_newest_page(client: TestClient, path: str) -> None:
     """After an update, an old page would look for files that are gone, and stay white."""
     assert client.get(path).headers["cache-control"] == "no-cache"
+
+
+def test_the_start_page_shows_what_the_app_really_makes_of_its_examples() -> None:
+    """Each message stands there twice: once for the white side and once for the blue one."""
+    page = (PROJECT / "frontend" / "index.html").read_text(encoding="utf-8")
+    examples = re.findall(r'<p class="say[^"]*" data-say="\w+">(.*?)</p>', page)
+    assert len(examples) == 6 and examples[:3] == examples[3:]
+
+    pair = r'<span class="swap[^"]*"><span>(.*?)</span><span>(.*?)</span></span>'
+    for example in examples[:3]:
+        text = example.replace('<br class="wide" />', "").replace("<br />", "\n")
+        typed, labelled = re.sub(pair, r"\1", text), re.sub(pair, r"\2", text)
+        assert "<" not in typed and typed != labelled
+        assert mask(typed, Vault())[0] == labelled
 
 
 def test_the_docs_are_only_there_while_developing() -> None:
