@@ -1,31 +1,38 @@
 @import "tailwindcss";
 
-/* Every colour of the page. The page itself stays neutral, so the labels are what you notice. */
-@theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("/fonts/host-grotesk.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
 
-  --color-paper: oklch(98.5% 0.004 250);
+/* Every colour of the app. The start page has the same ones in public/landing.css. */
+@theme {
+  --font-sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #fff4ea;
   --color-panel: oklch(100% 0 0);
-  --color-line: oklch(88% 0.012 250);
-  --color-ink: oklch(25% 0.02 260);
-  --color-quiet: oklch(48% 0.02 260);
+  --color-line: #ecd5c4;
+  --color-ink: #2a1712;
+  --color-quiet: #745e54;
   --color-alarm: oklch(47% 0.17 27);
 
   /* The warm colours of the login page. */
-  --color-peach: #ffd2b0;
-  --color-ember: #d2450c;
+  --color-peach: #ffd9bd;
+  --color-ember: #cb410b;
   --color-leaf: #a9cf2f;
 
   /* One colour of masking tape for each type of private data. */
   --color-tape-aadhaar: oklch(82% 0.12 55);
   --color-tape-pan: oklch(87% 0.15 92);
   --color-tape-phone: oklch(84% 0.13 150);
-  --color-tape-email: oklch(82% 0.09 240);
-  --color-tape-upi: oklch(81% 0.1 300);
+  --color-tape-email: oklch(82% 0.09 225);
+  --color-tape-upi: oklch(80% 0.09 262);
   --color-tape-ifsc: oklch(84% 0.09 195);
   --color-tape-name: oklch(82% 0.1 5);
   --color-tape-address: oklch(86% 0.13 122);
-  --color-tape-other: oklch(89% 0.01 250);
+  --color-tape-other: #e4d3c7;
 }
 
 @layer base {

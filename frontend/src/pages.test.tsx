@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { ChatPage } from "./ChatPage";
+import { Landing } from "./Landing";
 import { Login } from "./Login";
 import { Mascot } from "./Mascot";
 import { plainText, TapedText, type Part } from "./TapedText";
@@ -47,4 +48,12 @@ test("two mascots never share their colours, so hiding one cannot break the othe
   const names = [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]);
   expect(names.length).toBeGreaterThan(0);
   expect(new Set(names).size).toBe(names.length);
+});
+
+test("the start page names the limits, leads to the demo and fits the safety headers", () => {
+  const html = renderToStaticMarkup(<Landing />);
+  expect(html).toContain('href="/app/#demo"');
+  expect(html).toContain("Please use made-up ones.");
+  expect(html).toContain("MaskMitra finds 58% of them, Presidio 74%.");
+  expect(html).not.toMatch(/ style=| on\w+=|<script/); // our Content-Security-Policy blocks all of these
 });

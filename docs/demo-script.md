@@ -9,7 +9,7 @@ the two logins would replace each other. Send a few messages first, so that it h
 
 | Time | Do | Say |
 |---|---|---|
-| 0:00 | Show the login page | "People paste phone numbers, PAN and even passwords into AI chatbots. Once it is sent, it is on someone else's computer. MaskMitra sits in between." |
+| 0:00 | Show the start page, and pull the tape over the letter | "People paste phone numbers, PAN and even passwords into AI chatbots. Once it is sent, it is on someone else's computer. MaskMitra sits in between." |
 | 0:15 | Click **Try the demo**, open the letter to the bank | "On the left is what I typed. On the right is what the AI saw: labels, no real values. And the reply has my real values again, because the app put them back." |
 | 0:40 | Type in the same chat: `Is 9876543210 my number?` | "The same phone number gets the same label, even when I write it without the space. So the AI can follow the conversation." |
 | 0:50 | Open the chat with the password | "Passwords and API keys are different. They are removed for good, never stored, and never put back." |

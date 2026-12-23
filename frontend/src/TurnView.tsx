@@ -7,15 +7,15 @@ type Props = { turn: Turn; onRetry?: () => void };
 /** One message: what you typed beside what the AI saw, and the reply below. */
 export function TurnView({ turn, onRetry }: Props) {
   return (
-    <li className="rise border-b border-line py-6">
-      <div className="grid gap-5 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
-        <section className="min-w-0 md:pr-6">
+    <li className="rise py-5">
+      <div className="grid gap-3 md:grid-cols-2">
+        <section className="min-w-0 rounded-2xl bg-panel p-5">
           {/* On a wide screen the two headings stand once, above the columns. */}
           <Heading className="md:sr-only">What you typed</Heading>
           <PlainText>{turn.typed}</PlainText>
         </section>
 
-        <section className="min-w-0 md:pl-6">
+        <section className="min-w-0 rounded-2xl bg-tape-pan/25 p-5">
           <Heading className="md:sr-only">What the AI saw</Heading>
           {turn.state === "waiting" && <Loading lines={1} text="Hiding your private data" />}
           {turn.state === "answered" && (
@@ -41,7 +41,7 @@ export function TurnView({ turn, onRetry }: Props) {
       </div>
 
       {turn.state !== "failed" && (
-        <section className="mt-5 rounded-lg border border-line bg-panel p-5">
+        <section className="mt-3 rounded-2xl bg-peach p-5">
           <Heading>Reply, with your real values put back</Heading>
           {turn.state === "waiting" ? (
             <Loading lines={2} text="Waiting for the AI" />
@@ -57,7 +57,7 @@ export function TurnView({ turn, onRetry }: Props) {
 }
 
 function Heading({ children, className = "" }: { children: string; className?: string }) {
-  return <h2 className={`mb-1 text-sm text-quiet ${className}`}>{children}</h2>;
+  return <h2 className={`mb-1 text-sm font-medium ${className}`}>{children}</h2>;
 }
 
 /** React shows this as text and never as HTML, so a reply cannot run code in the page. */
@@ -68,11 +68,11 @@ function PlainText({ children }: { children: ReactNode }) {
 function Loading({ lines, text }: { lines: number; text: string }) {
   return (
     <div role="status">
-      <span className="text-quiet">{text}</span>
+      <span className="">{text}</span>
       {Array.from({ length: lines }, (_, index) => (
         <span
           key={index}
-          className="sweep mt-3 block h-3 rounded-xs bg-line last:w-2/3"
+          className="sweep mt-3 block h-3 rounded-xs bg-ember/30 last:w-2/3"
         />
       ))}
     </div>

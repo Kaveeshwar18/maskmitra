@@ -51,7 +51,7 @@ export default function Dashboard({ onBack, onLoggedOut }: Props) {
       </header>
 
       <main>
-        <h2 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">What was protected</h2>
+        <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">What was protected</h2>
         <p className="mt-2 text-quiet">Counts only. Nobody can read a message here.</p>
 
         <form className="mt-8 flex flex-wrap gap-4 font-medium" aria-label="Filters">
@@ -110,7 +110,7 @@ export default function Dashboard({ onBack, onLoggedOut }: Props) {
 export function StatsView({ stats }: { stats: Stats }) {
   return (
     <>
-      <dl className="mt-10 flex flex-wrap gap-x-16 gap-y-6">
+      <dl className="mt-10 flex flex-wrap gap-4">
         <Figure name="Messages checked" value={stats.messages_checked} />
         <Figure name="Items hidden" value={stats.items_hidden} />
       </dl>
@@ -167,7 +167,7 @@ function TypeBars({ byType }: { byType: Record<string, number> }) {
           </span>
           <span className="flex items-center gap-2 pr-16">
             <span
-              className="grow-bar h-5 min-w-1 rounded-r-sm bg-ink"
+              className="grow-bar h-5 min-w-1 rounded-r-sm bg-ember"
               style={{ width: `${(count / most) * 100}%` }}
             />
             <span className="-mr-16 tabular-nums">{count.toLocaleString("en-IN")}</span>
@@ -180,16 +180,16 @@ function TypeBars({ byType }: { byType: Record<string, number> }) {
 
 function Figure({ name, value }: { name: string; value: number }) {
   return (
-    <div className="rise flex flex-col-reverse">
-      <dt className="text-quiet">{name}</dt>
-      <dd className="text-6xl font-bold tracking-tight">{value.toLocaleString("en-IN")}</dd>
+    <div className="rise flex flex-col-reverse rounded-2xl bg-peach px-8 py-6">
+      <dt>{name}</dt>
+      <dd className="text-6xl font-semibold tracking-tight">{value.toLocaleString("en-IN")}</dd>
     </div>
   );
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-12">
+    <section className="mt-4 rounded-2xl bg-panel p-6 md:p-8">
       <h3 className="mb-4 text-lg font-semibold">{title}</h3>
       {children}
     </section>

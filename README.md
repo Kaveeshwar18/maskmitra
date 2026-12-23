@@ -7,6 +7,8 @@ Ask an AI chatbot without giving yourself away. MaskMitra finds private data in 
 it for labels, and lets the AI see only the labels. When the reply comes back, it puts your real
 values in again. It is made for Indian data, in English and Hinglish.
 
+![The start page, with a letter and a roll of tape that you can pull over it](docs/start.jpg)
+
 ![The chat: what you typed on the left, what the AI saw on the right, and the reply with your real values](docs/chat.jpg)
 
 ## The problem
@@ -161,7 +163,10 @@ backend/
   migrations/      the steps that create the tables
   models/names/    the trained name and address model
   tests/
-frontend/src/      the page, in React
+frontend/
+  index.html       the start page, turned into plain HTML while building (src/Landing.tsx)
+  app/index.html   the app with login, chat and dashboard, in React (src/)
+  public/assets/   design kit "tasteskill" (MIT license, see the LICENSE there)
 ml/
   train/           word lists, sentence maker and training
   evaluate/        the comparison with Presidio, and its rules
@@ -171,4 +176,5 @@ Dockerfile         builds the page and the app into one image
 ```
 
 The name model starts from [spaCy's](https://spacy.io) `en_core_web_sm`, which is
-[MIT licensed](backend/models/names/LICENSE).
+[MIT licensed](backend/models/names/LICENSE). The font is [Host Grotesk](frontend/public/fonts/OFL.txt), under
+the Open Font License.

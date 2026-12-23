@@ -147,10 +147,10 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
               <>
                 <div
                   aria-hidden // each message repeats these headings for screen readers
-                  className="sticky top-0 hidden grid-cols-2 border-b border-line bg-paper py-3 font-semibold md:grid"
+                  className="sticky top-0 z-10 hidden grid-cols-2 gap-3 bg-paper py-3 font-semibold md:grid"
                 >
-                  <span>What you typed</span>
-                  <span className="pl-6">What the AI saw</span>
+                  <span className="pl-5">What you typed</span>
+                  <span className="pl-5">What the AI saw</span>
                 </div>
                 <ol aria-live="polite">
                   {chat.turns.map((turn, index) => (
@@ -171,7 +171,7 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
           </main>
 
           {/* A little wider than the messages, so nothing shows at its edges while they scroll. */}
-          <footer className="sticky bottom-0 -mx-1 border-t border-line bg-paper px-1 py-4">
+          <footer className="sticky bottom-0 -mx-1 bg-paper px-1 py-4">
             <Composer busy={busy} onSend={(text) => send(text)} />
           </footer>
         </div>

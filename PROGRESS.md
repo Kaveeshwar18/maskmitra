@@ -30,7 +30,7 @@
 More:
 
 - Tests: `.venv/bin/pytest` in `backend` (341 pass, needs the database) and `npm test` in
-  `frontend` (34 pass).
+  `frontend` (35 pass).
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo of the masking: `.venv/bin/python demo.py` in `backend`
 - After getting a new version of the code: `.venv/bin/alembic upgrade head` in `backend`
@@ -274,6 +274,9 @@ All commands run from the `ml` folder.
 - **The animations are plain CSS.** No extra library, and the safety headers stay strict. In the
   chat, tape rolls over private words, because that is what the app does. People who asked their device for
   less motion see the finished state at once, and the login page has a pause button.
+- **The start page is plain HTML.** `Landing.tsx` is turned into HTML while building, so visitors load no React
+  for it. The app itself moved to `/app/`, and `/app/#demo` opens the demo with one click.
+- **The font lies on our own server**, so visitors never contact Google.
 - **The mascot is our own drawing**, made of simple shapes in `Mascot.tsx`. A red panda is from the Himalayas
   and has a natural mask.
 - **Safety headers.** The browser runs only scripts from our own address, and other websites cannot show

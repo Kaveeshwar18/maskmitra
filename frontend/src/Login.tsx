@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ApiError, logIn, register, startDemo } from "./api";
 import { Drifting } from "./Drifting";
 import { Mascot } from "./Mascot";
@@ -34,6 +34,13 @@ export function Login({ onDone }: { onDone: () => void }) {
     }
   }
 
+  // "Try the demo" on the start page leads here, and nobody should have to click it twice.
+  useEffect(() => {
+    if (window.location.hash !== "#demo") return;
+    history.replaceState(null, "", window.location.pathname);
+    open(startDemo);
+  }, []);
+
   const action = isNew ? "Create account" : "Log in";
   return (
     <main
@@ -49,7 +56,7 @@ export function Login({ onDone }: { onDone: () => void }) {
           className="mx-auto w-full max-w-sm rounded-2xl bg-panel/55 p-6 text-base shadow-xl shadow-ember/15 backdrop-blur-xl sm:p-7"
         >
           <Wordmark />
-          <h2 className="mt-2 text-4xl font-bold tracking-tight">{isNew ? "Register" : "Login"}</h2>
+          <h2 className="mt-2 text-4xl font-semibold tracking-tight">{isNew ? "Register" : "Login"}</h2>
           <p className="mt-2 text-sm">Ask an AI without giving yourself away.</p>
 
           <label className="mt-6 block text-sm font-medium">

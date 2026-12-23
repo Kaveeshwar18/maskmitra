@@ -50,7 +50,7 @@ export function Mascot({ className = "" }: { className?: string }) {
         <g transform="rotate(-7 220 318)">
           <rect x="134" y="298" width="172" height="42" rx="3" fill={paint("tape")} />
           <text x="220" y="327" textAnchor="middle" fontSize="25" fontWeight="700" fill="#2b2f3a" fontFamily="ui-sans-serif, system-ui, sans-serif">
-            [NAME_1]
+            [<tspan>NAME_1</tspan>]
           </text>
         </g>
 
