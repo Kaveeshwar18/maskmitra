@@ -50,7 +50,7 @@ export function EmptyChat({ onPick }: { onPick: (text: string) => void }) {
             >
               <span className="text-lg font-semibold">{title}</span>
               <span className="mt-2 leading-8">
-                <TapedText parts={parts} when="hover" />
+                <TapedText parts={parts} />
               </span>
             </button>
           </li>

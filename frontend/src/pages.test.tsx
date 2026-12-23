@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import { ChatPage } from "./ChatPage";
 import { Login } from "./Login";
+import { Mascot } from "./Mascot";
 import { plainText, TapedText, type Part } from "./TapedText";
 
 const nothing = () => {};
@@ -33,10 +34,17 @@ test("without saved chats the list says so", () => {
 test("an example sends its real text, and a screen reader does not hear the label twice", () => {
   const parts: Part[] = ["Call ", { value: "98765 43210", type: "PHONE", label: "[PHONE_1]" }, "."];
   expect(plainText(parts)).toBe("Call 98765 43210.");
-  const html = renderToStaticMarkup(<TapedText parts={parts} when="hover" />);
+  const html = renderToStaticMarkup(<TapedText parts={parts} />);
   expect(html).toMatch(/aria-hidden="true"[^>]*bg-tape-phone[^>]*>\[PHONE_1\]/);
 });
 
 test("moving tape can be paused", () => {
   expect(renderToStaticMarkup(<Login onDone={nothing} />)).toContain("Pause animation");
+});
+
+test("two mascots never share their colours, so hiding one cannot break the other", () => {
+  const html = renderToStaticMarkup(<><Mascot /><Mascot /></>);
+  const names = [...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]);
+  expect(names.length).toBeGreaterThan(0);
+  expect(new Set(names).size).toBe(names.length);
 });
