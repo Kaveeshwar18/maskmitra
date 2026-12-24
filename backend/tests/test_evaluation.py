@@ -1,4 +1,4 @@
-"""The exam of Phase 8: are the messages fair, and is the counting right? All data is fake."""
+"""The second exam: are the messages fair, and is the counting right? All data is fake."""
 
 import sys
 from collections import Counter
@@ -12,6 +12,7 @@ sys.path += [str(Path(__file__).parents[2] / "ml" / "evaluate")]
 import answers
 import check_messages
 import messages
+from compare import names_by_training
 from measure import Result, false_alarms, leaks, merge, ordinary_text_hidden, score_type
 from messages import MARK, load, problems, read_marks, save
 
@@ -22,25 +23,23 @@ from app.llm.base import LLMError
 
 def test_the_exam_has_the_promised_messages() -> None:
     exam = load()
-    assert [message["id"] for message in exam] == list(range(1, 501))
-    assert len({message["message"] for message in exam}) == 500
+    assert [message["id"] for message in exam] == list(range(1, 291))
+    assert len({message["message"] for message in exam}) == 290
     styles = Counter(message["style"] for message in exam)
     languages = Counter(message["language"] for message in exam)
-    assert min(styles["misspelled"], styles["odd spacing"]) >= 30
-    assert min(languages["english"], languages["hinglish"]) >= 150
+    assert min(styles["misspelled"], styles["odd spacing"]) >= 19
+    assert min(languages["english"], languages["hinglish"]) >= 100
     kinds = [{kind for kind, _ in MARK.findall(message["message"])} for message in exam]
-    assert sum(found <= {"PLACE"} for found in kinds) >= 100  # nothing private in them
+    assert sum(found <= {"PLACE"} for found in kinds) >= 50  # nothing private in them
 
 
-def test_the_exam_shares_nothing_with_the_training() -> None:
+def test_the_exam_shares_no_sentence_with_the_training() -> None:
     assert {m["id"]: found for m in load() if (found := problems(m["message"]))} == {}
 
 
 @pytest.mark.parametrize(
     "message, problem",
     [
-        ("thanks, [NAME Rahul Zed]", "the name rahul"),
-        ("[ADDRESS 5 MG Road, Satna]", "mg road is in the training"),
         ("so mera naam [NAME Zed] hai", "mera naam {name} hai"),
         ("call [PHNE 98765 43210]", "unknown mark"),
     ],
@@ -139,6 +138,16 @@ def test_leaks_can_be_counted_for_some_types_only() -> None:
     message = result("[NAME Zed] pays [UPI zed@ybl]", ("Zed", "NAME"))
     assert leaks([message])["messages_with_a_leak"] == 1
     assert leaks([message], ("NAME", "PHONE"))["messages_with_a_leak"] == 0
+
+
+def test_names_are_split_by_how_much_the_training_had() -> None:
+    known = result("[NAME Priya Sharma]", ("Priya Sharma", "NAME"))
+    partly = result("[NAME Priya Zyqor]", ("Priya", "NAME"))
+    new = result("[NAME Zyqor]")
+    groups = names_by_training([known, partly, new])
+    assert groups["every word"] == {"names": 1, "recall": 1.0}
+    assert groups["some words"] == {"names": 1, "recall": 0.5}
+    assert groups["no word"] == {"names": 1, "recall": 0.0}
 
 
 # --- The two parts for a person ----------------------------------------------------------------

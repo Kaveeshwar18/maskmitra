@@ -1,5 +1,9 @@
 """Trains the name and address model, compares it with a ready-made one, and saves the results.
 
+It trains twice. The first model learns from 70% of the words, and the rest gives an honest score. The
+model for the app then learns from all words. Otherwise it would miss common names such as Priya, only
+because they were kept back for the score.
+
 One command, from the ml folder:   ../backend/.venv/bin/python train/train.py
 """
 
@@ -22,7 +26,7 @@ from score import Examples, Finder, false_alarms, read_handwritten, score
 from sentences import Maker, make_group
 
 SEED = 2  # the starting point. 1 scored the same, but missed an easy sentence in the tests
-MAX_ROUNDS = 20
+MAX_ROUNDS = 30
 LESSONS_PER_ROUND = 6000
 PATIENCE = 3  # stop after this many rounds without getting better
 CONFIDENCE = 0.5
@@ -57,7 +61,9 @@ def to_spacy(model: Language, text: str, spans: list[tuple[int, int, str]]) -> S
     return SpacyExample.from_dict(doc, {"entities": [(p.start_char, p.end_char, p.label_) for p in parts]})
 
 
-def train(validation: Examples) -> tuple[Language, list[dict[str, float]]]:
+def train(
+    group: str, max_rounds: int, validation: Examples
+) -> tuple[Language, list[dict[str, float]]]:
     """Learn round by round, and keep the model from the best round.
 
     It does not start from zero. The ready-made model already knows English, and learns our two
@@ -68,9 +74,9 @@ def train(validation: Examples) -> tuple[Language, list[dict[str, float]]]:
     for label in ("NAME", "ADDRESS"):
         model.get_pipe("ner").add_label(label)
     optimizer = model.resume_training()
-    maker = Maker("train")  # makes different sentences in every round, so none can be memorized
+    maker = Maker(group)  # makes different sentences in every round, so none can be memorized
     rounds, best, best_round, best_model = [], 0.0, 0, b""
-    for number in range(1, MAX_ROUNDS + 1):
+    for number in range(1, max_rounds + 1):
         lessons = [maker.message() for _ in range(LESSONS_PER_ROUND)]
         for batch in minibatch(lessons, size=64):
             # drop hides 30% of the signals each time, so the model cannot rely on a single one
@@ -92,17 +98,8 @@ def train(validation: Examples) -> tuple[Language, list[dict[str, float]]]:
 def main() -> None:
     started = time.time()
     groups = {g: [(e.text, e.spans) for e in make_group(g)] for g in ("validation", "test")}
-    model, rounds = train(groups["validation"])
-    MODEL_FOLDER.parent.mkdir(exist_ok=True)
-    model.meta.update(
-        name="maskmitra_names",
-        description="Finds Indian names and addresses. Trained by MaskMitra on made-up sentences, "
-        "starting from en_core_web_sm by Explosion (MIT licence).",
-    )
-    model.to_disk(MODEL_FOLDER)
-    # The ready-made model brings a list of 160,000 words from the web, with real email addresses.
-    # The model works without it, so it is not kept.
-    (MODEL_FOLDER / "vocab" / "strings.json").write_text('["ADDRESS", "NAME"]\n')
+    model, rounds = train("train", MAX_ROUNDS, groups["validation"])
+    best_round = max(rounds, key=lambda r: r["validation"])["round"]
 
     finders = {"our model": our_finder(model), f"baseline {BASELINE}": baseline_finder(spacy.load(BASELINE))}
     tests = {"generated test sentences": groups["test"], "handwritten sentences": read_handwritten()}
@@ -111,6 +108,7 @@ def main() -> None:
         "minutes": round((time.time() - started) / 60, 1),
         "practice_sentences": len(rounds) * LESSONS_PER_ROUND,
         "rounds": rounds,
+        "rounds_of_the_app_model": best_round,
         "comparison": {
             test: {
                 name: {**score(examples, find), "false_alarms": false_alarms(examples, find)}
@@ -129,6 +127,22 @@ def main() -> None:
     }
     (ML / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     print(json.dumps(results["comparison"], indent=1))
+
+    print("Now the model for the app, with all words")
+    save(train("all", best_round, groups["validation"])[0])
+
+
+def save(model: Language) -> None:
+    MODEL_FOLDER.parent.mkdir(exist_ok=True)
+    model.meta.update(
+        name="maskmitra_names",
+        description="Finds Indian names and addresses. Trained by MaskMitra on made-up sentences, "
+        "starting from en_core_web_sm by Explosion (MIT licence).",
+    )
+    model.to_disk(MODEL_FOLDER)
+    # The ready-made model brings a list of 160,000 words from the web, with real email addresses.
+    # The model works without it, so it is not kept.
+    (MODEL_FOLDER / "vocab" / "strings.json").write_text('["ADDRESS", "NAME"]\n')
 
 
 if __name__ == "__main__":

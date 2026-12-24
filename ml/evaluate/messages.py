@@ -1,4 +1,4 @@
-"""Reads and writes the 500 test messages. RULES.md explains the marks."""
+"""Reads and writes the messages of the second exam. RULES.md explains the marks."""
 
 import json
 import re
@@ -10,7 +10,7 @@ sys.path.append(str(ML / "train"))
 
 import words
 
-FILE = ML / "data" / "test_messages.jsonl"
+FILE = ML / "data" / "exam_2.jsonl"  # the first exam, test_messages.jsonl, is only for practice now
 
 PRIVATE = (
     "AADHAAR", "PAN", "PHONE", "EMAIL", "UPI", "IFSC", "API_KEY", "PASSWORD", "NAME", "ADDRESS",
@@ -43,15 +43,8 @@ def read_marks(marked: str) -> tuple[str, list[Span]]:
 
 
 def problems(marked: str) -> list[str]:
-    """What is wrong with a message: an unknown mark, or something that the training already used."""
+    """What is wrong with a message: an unknown mark, or a sentence that the training already used."""
     found = [f"unknown mark {mark}" for mark in re.findall(r"\[[A-Z_]+ [^\]]*\]?", MARK.sub("", marked))]
-    known_names = {name.lower() for name in words.FIRST_NAMES + words.LAST_NAMES}
-    for kind, value in MARK.findall(marked):
-        if kind == "NAME":
-            used = known_names & set(re.findall(r"\w+", value.lower()))
-            found += [f"the name {name} is in the training" for name in sorted(used)]
-        if kind == "ADDRESS":
-            found += [f"{p} is in the training" for p in _KNOWN_PLACES if _has(value.lower(), p)]
     return found + [f"this is a training sentence: {p}" for p in reused_patterns(marked)]
 
 
@@ -63,11 +56,8 @@ def reused_patterns(marked: str) -> list[str]:
     return [pattern for pattern, regex in _PATTERNS if regex.search(plain)]
 
 
-def _has(text: str, words_: str) -> bool:
-    return bool(re.search(rf"\b{re.escape(words_)}\b", text))
-
-
 def _pattern_regex(pattern: str) -> re.Pattern[str] | None:
+    pattern = pattern.replace("{newline}", " ")
     if len(re.findall(r"\w+", re.sub(r"\{\w+\}", " ", pattern))) < 3:
         return None  # too short to be special, such as "Regards, {name}"
     parts = []
@@ -81,10 +71,6 @@ def _pattern_regex(pattern: str) -> re.Pattern[str] | None:
     return re.compile(rf"\b{' '.join(parts)}\b")
 
 
-_KNOWN_PLACES = [
-    place.replace("_", " ").lower()
-    for place in words.AREAS + words.STREETS + words.BUILDINGS + words.LANDMARKS + words.VILLAGES
-]
 _PATTERNS = [
     (pattern, regex)
     for pattern in (
@@ -92,6 +78,7 @@ _PATTERNS = [
         + words.ADDRESS_SENTENCES
         + words.BOTH_SENTENCES
         + words.PLAIN_SENTENCES
+        + words.FIRST_EXAM
     )
     if (regex := _pattern_regex(pattern))
 ]

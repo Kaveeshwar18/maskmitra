@@ -36,6 +36,29 @@ def test_clear_sentences(text: str, masked: str) -> None:
     assert restore(masked, vault) == text
 
 
+@pytest.mark.parametrize(
+    "text, name",
+    [
+        ("My name is Priya Nair. Write a leave request for Friday.", "Priya Nair"),
+        ("Tell Deepak that the meeting moves to 5 pm.", "Deepak"),
+        ("Write an email to Nikhil Joshi about the invoice.", "Nikhil Joshi"),
+        ("How do I thank Dr Mehta for the operation?", "Mehta"),
+        ("Mishra ji ko kal phone karna hai", "Mishra"),
+    ],
+)
+def test_common_names_are_hidden(text: str, name: str) -> None:
+    """Priya and Deepak were often missed: the first training had kept them back for its score."""
+    assert mask(text, Vault())[0] == text.replace(name, "[NAME_1]")
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["raat ko neend nahi aati, kya karu", "dukaan ke liye ek offer likho", "NEFT or RTGS, which is faster?"],
+)
+def test_everyday_words_in_the_place_of_a_name_stay(text: str) -> None:
+    assert mask(text, Vault())[0] == text
+
+
 def test_a_name_keeps_its_label_in_any_writing() -> None:
     vault = Vault()
     assert mask("My name is Priya Sharma.", vault)[0] == "My name is [NAME_1]."
@@ -119,3 +142,18 @@ def test_practice_and_test_sentences_share_no_words_and_no_patterns() -> None:
         parts = [set(divide(items, group)) for group in ("train", "validation", "test")]
         assert all(parts)
         assert not (parts[0] & parts[1] or parts[0] & parts[2] or parts[1] & parts[2])
+        assert divide(items, "all") == sorted(set(items))  # the model for the app learns from everything
+
+
+def test_the_marks_of_practice_sentences_are_in_the_right_place() -> None:
+    from sentences import Maker, Span
+
+    maker = Maker("validation")
+    text, spans = "ask Zed  about\nMira Rao", [(4, 7, "NAME"), (15, 23, "NAME")]
+    wide = maker.widen(text, spans)
+    assert wide.text.split() == text.split()
+
+    def private(text: str, spans: list[Span]) -> list[str]:
+        return [" ".join(text[start:end].split()) for start, end, _ in spans]
+
+    assert private(wide.text, wide.spans) == private(text, spans) == ["Zed", "Mira Rao"]

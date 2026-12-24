@@ -1,4 +1,4 @@
-"""Lets MaskMitra and Microsoft Presidio find private data in the same 500 messages.
+"""Lets MaskMitra and Microsoft Presidio find private data in the same messages.
 
 From the ml folder:   .venv/bin/python evaluate/compare.py
 
@@ -7,6 +7,7 @@ It prints the tables and saves everything in evaluation.json. RULES.md has the r
 
 import json
 import logging
+import re
 import sys
 import time
 from collections.abc import Callable
@@ -14,7 +15,7 @@ from datetime import date
 
 from measure import Result, false_alarms, leaks, ordinary_text_hidden, score_type
 from measure import visible_share, wrong_finds
-from messages import ML, PRIVATE, Span, load, read_marks
+from messages import ML, PRIVATE, Span, load, read_marks, words
 
 sys.path.append(str(ML.parent / "backend"))
 
@@ -80,6 +81,20 @@ def run(find: Finder, messages: list[tuple[str, list[Span]]]) -> tuple[list[Resu
     return results, (time.perf_counter() - started) * 1000 / (ROUNDS * len(messages))
 
 
+def names_by_training(results: list[Result]) -> dict[str, dict[str, float | int]]:
+    """How many names were hidden, split by how many of their words the training had."""
+    known = {name.lower() for name in words.FIRST_NAMES + words.LAST_NAMES}
+    groups: dict[str, list[Result]] = {"every word": [], "some words": [], "no word": []}
+    for result in results:
+        for item in result.answers:
+            if item[2] == "NAME":
+                parts = set(re.findall(r"\w+", result.text[item[0] : item[1]].lower()))
+                group = "every word" if parts <= known else "some words" if parts & known else "no word"
+                groups[group].append(Result(result.text, [item], result.found))
+    scores = {group: score_type(items, "NAME") for group, items in groups.items()}
+    return {group: {"names": s["items"], "recall": s["recall"]} for group, s in scores.items()}
+
+
 def list_mistakes(messages: list[dict], results: list[Result]) -> dict[str, list[dict]]:
     """Every leak and every wrong detection, to read and to learn from."""
     leaked, wrong = [], []
@@ -143,6 +158,7 @@ def main() -> None:
                 group: leaks([r for r, m in zip(results, raw) if group in (m["language"], m["style"])])
                 for group in ("english", "hinglish", "normal", "misspelled", "odd spacing")
             },
+            "names_by_training": names_by_training(results),
             "false_alarms": false_alarms(results),
             "ordinary_text_hidden": ordinary_text_hidden(results),
             "milliseconds_per_message": speed,
@@ -177,6 +193,10 @@ def print_tables(report: dict) -> None:
         "Ordinary text hidden": lambda s: f"{s['ordinary_text_hidden']:.1%}",
         "Time per message": lambda s: f"{s['milliseconds_per_message']:.1f} ms",
     }
+    for group in ("every word", "some words", "no word"):
+        rows[f"Names of which the training had {group}"] = lambda s, group=group: (
+            f"{s['names_by_training'][group]['recall']:.0%} of {s['names_by_training'][group]['names']}"
+        )
     for name, value in rows.items():
         print(f"| {name} | " + " | ".join(str(value(system)) for system in systems.values()) + " |")
 
