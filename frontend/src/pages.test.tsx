@@ -47,9 +47,9 @@ test("the login page shows all ten types with their labels", () => {
 test("the start page names the limits, leads to the demo and fits the safety headers", () => {
   const html = startPage;
   expect(html).toContain('href="/app/#demo"');
-  expect(html).toContain("something private stayed visible in 29% of the messages.");
-  expect(html).toContain("Presidio finds more names.");
-  expect(html).toMatch(/Names found[^]*?>58%<[^]*?>74%</);
+  expect(html).toContain("something private stayed visible in 7% of the messages.");
+  expect(html).toContain("7 of 100 messages still show something.");
+  expect(html).toMatch(/Names found[^]*?>93%<[^]*?>80%</);
   // Our Content-Security-Policy blocks styles and scripts that stand in the page itself.
   expect(html).not.toMatch(/ style=| on\w+=|<style|<script(?![^>]* src=)/);
 });

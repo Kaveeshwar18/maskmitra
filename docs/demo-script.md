@@ -15,8 +15,8 @@ normal one, the two logins would replace each other. Send a few messages first, 
 | 0:50 | Open the chat with the password | "Passwords and API keys are different. They are removed for good, never stored, and never put back." |
 | 1:00 | New chat, type: `mera naam amit hai, call me on 98765 43210` | "It also works in Hinglish. Fixed rules find numbers and codes. For names and addresses, I trained a small spaCy model on generated sentences." |
 | 1:20 | Show the dashboard | "An admin sees only counts, never a message. In the database, messages are masked and real values are encrypted. A test reads every column to prove it." |
-| 1:35 | Show the results table in the README | "I compared it with Microsoft Presidio on 500 synthetic messages, with rules that I wrote down before the first run. Something private stayed visible in 29% of the messages, with Presidio in 52 to 61%." |
-| 1:50 | Stay on the table | "It is not perfect. It finds only 58% of the names, and Presidio finds 74%. My model had learned names more than sentences, so I would train it with many more names next." |
+| 1:35 | Show the results table in the README | "I compared it with Microsoft Presidio on 290 synthetic messages, with rules that I wrote down before the run. Something private stayed visible in 7% of the messages, with Presidio in 35 to 42%." |
+| 1:50 | Stay on the table | "It is not perfect. My first test showed that the model had learned names by heart. So I wrote a new test first, and then trained it with eight times as many names. Now it finds 93% of the names, and 85% of those it has never seen." |
 
 **If something goes wrong:** the picture at the top of the README shows the same chat.
 

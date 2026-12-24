@@ -78,18 +78,21 @@ Passwords and API keys are removed for good. They are never stored and never put
 
 ## How good is it?
 
-500 new, synthetic messages in English and Hinglish, compared with Microsoft Presidio. The rules were
-written before the first run, and the detection was not changed afterwards.
+290 new, synthetic messages in English and Hinglish, compared with Microsoft Presidio. The messages and the
+rules were fixed before the last training, and nothing was changed after the run.
 
 | | MaskMitra | Presidio, default | Presidio, Indian rules on |
 |---|---|---|---|
-| Messages in which something private stays visible | 29% | 61% | 52% |
-| The same, only for types that both tools know | 33% | 50% | 37% |
-| Ordinary text hidden by mistake | 2.5% | 15.0% | 15.6% |
-| Time per message, in four runs | 2.3 to 2.5 ms | 2.9 to 3.4 ms | 3.0 to 4.0 ms |
+| Messages in which something private stays visible | 7% | 42% | 35% |
+| The same, only for types that both tools know | 7% | 30% | 22% |
+| Names found | 93% | 80% | 80% |
+| Ordinary text hidden by mistake | 1.4% | 17.6% | 17.9% |
+| Time per message, in four runs | 1.5 to 1.6 ms | 2.7 to 5.8 ms | 2.9 to 3.3 ms |
 
-It is strong on Aadhaar, PAN, UPI and IFSC, and weak on names: it finds 58% of them, Presidio 74%. The
-[full report](ml/EVALUATION.md) has every type, the 10 worst mistakes, and what the numbers cannot tell.
+This is the second exam. The first one showed that the name model had learned names by heart. After a better
+training, 7% of the messages leak instead of 19%, both measured on the new messages. A name that it has never seen
+is still harder: it finds 85% of those. The [full report](ml/EVALUATION.md) has every type, the 10 worst mistakes,
+and what the numbers cannot tell.
 
 ## Safety rules in the code
 
@@ -114,7 +117,7 @@ The numbers in this picture are sample data.
 
 ## Known limits
 
-- **No detector finds everything.** In 3 of 10 test messages with private data, some of it stayed
+- **No detector finds everything.** In 7 of 100 test messages with private data, some of it stayed
   visible. A value that is missed reaches the AI and the database as typed, so leave out what must never leak.
 - **The test messages are synthetic.** Real messages can give other results.
 - **Masking lowers the risk, but it does not by itself make a company legally compliant.**
@@ -170,7 +173,7 @@ frontend/
 ml/
   train/           word lists, sentence maker and training
   evaluate/        the comparison with Presidio, and its rules
-  data/            500 test messages, and the check sentences of the training
+  data/            the messages of both exams, and the check sentences of the training
 docs/              pictures, the Railway guide and a 2-minute demo script
 Dockerfile         builds the page and the app into one image
 ```

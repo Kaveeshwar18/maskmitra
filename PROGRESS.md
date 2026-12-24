@@ -8,8 +8,8 @@
 | 4 | Chat page | Done, 22 December 2026 |
 | 5 | Database and login | Done, 22 December 2026 |
 | 6 | Admin dashboard | Done, 22 December 2026 |
-| 7 | Name and address model | Done, 22 December 2026 |
-| 8 | Evaluation | Done, 23 December 2026, except for scoring the AI's answers |
+| 7 | Name and address model | Done, 22 December 2026. Trained again with many more names on 25 December |
+| 8 | Evaluation | Done, 23 December 2026, except for scoring the AI's answers. Second exam on 25 December |
 | 9 | Finish and publish | Done, 23 December 2026. It was online for a day and now runs on localhost only |
 
 ## How to run it
@@ -29,13 +29,13 @@
 
 More:
 
-- Tests: `.venv/bin/pytest` in `backend` (356 pass, needs the database) and `npm test` in
+- Tests: `.venv/bin/pytest` in `backend` (364 pass, needs the database) and `npm test` in
   `frontend` (42 pass).
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo of the masking: `.venv/bin/python demo.py` in `backend`
 - After getting a new version of the code: `.venv/bin/alembic upgrade head` in `backend`
 - Look into the database: `docker compose exec db psql -U maskmitra`
-- Train the name model again, about 3 minutes, from the `ml` folder. The first line only once:
+- Train the name model again, about 8 minutes, from the `ml` folder. The first line only once:
   `../backend/.venv/bin/pip install -r requirements.txt`
   `../backend/.venv/bin/python train/train.py`
 - Compare with Presidio, or score AI answers: see Phase 8 below
@@ -198,23 +198,30 @@ of the private text was hidden, and how much of the hidden text was really priva
 | | Names, F1 | Addresses, F1 | Messages with a false alarm |
 |---|---|---|---|
 | **800 generated test sentences** | | | |
-| Our model | 0.80 | 0.98 | 11% |
-| Ready-made spaCy model | 0.38 | 0.13 | 32% |
+| Our model | 0.76 | 0.96 | 16% |
+| Ready-made spaCy model | 0.31 | 0.11 | 46% |
 | **70 sentences written by hand** | | | |
-| Our model | 0.83 | 0.92 | 13% |
+| Our model | 0.83 | 0.82 | 23% |
 | Ready-made spaCy model | 0.33 | 0.28 | 70% |
 
 "False alarm" counts only messages without any private data.
 
-**These numbers are too friendly to our model.** The test sentences come from the same generator as
-the practice sentences, only with other words and patterns. The handwritten ones guided the
-improvements, so they are not a fair exam any more. Phase 8 is the real test.
+These are the scores of the second training, on 25 December. They are of a model that saw only 70% of the words.
+Its test sentences are harder than those of the first training (names 0.80, addresses 0.98), because sentences of
+the first exam are among them. On the handwritten sentences it finds 98% of the name words instead of 80%, but it has
+more false alarms and misses more addresses there. Phase 8 is the real test.
 
 ### Choices worth remembering
 
 - **Transfer learning.** Training starts from spaCy's ready-made English model (MIT licence). From
   zero, names reached 0.70 on the handwritten sentences. From the ready-made model, 0.81.
 - **New practice sentences in every round**, so the model cannot learn them by heart.
+- **Many names, not a few.** With 275 first names, the model learned the names and not the sentences around them. Now
+  there are 2,242 first names and 988 surnames, and mixed ones such as Priya + Suresh = Priesh.
+- **Everyday words stand where names stand**, as in "dukaan ke liye". The new names alone found more, but nearly
+  doubled the false alarms. These sentences brought them down again.
+- **Train twice.** The first model leaves out 30% of the words, for an honest score. The model for the app then learns
+  from all of them. Before, common names such as Priya were missing in the app, only because of the score.
 - **An everyday word in small letters is never a name by itself.** More is a surname, so "shorter and
   more polite" lost its "more", and the AI signed a letter with it. All scores stayed the same.
 - **Names, places and patterns are divided before any sentence is made.** A test checks that the
@@ -225,15 +232,15 @@ improvements, so they are not a fair exam any more. Phase 8 is the real test.
 - **The fixed rules always win over the model.** Otherwise a password could be stored as a name.
 - **A known name stays hidden** in the rest of the chat, even where the model sees only half of it.
 - **`NAME_CONFIDENCE` in `.env`** sets how sure the model must be. The default is 0.5. On the
-  validation sentences, 0.1 hides 81% of the name words with 22% false alarms, and 0.9 hides 68%
+  validation sentences, 0.1 hides 92% of the name words with 22% false alarms, and 0.9 hides 79%
   with 5%.
 - **The trained model is in Git** (6 MB), so the app works without training first. The word list that
   spaCy's model brings along was removed, because real email addresses from the web were in it.
 
 ### Known limits
 
-- About one in five name words is missed, more often in small letters and without words such as
-  "naam" around them, as in `Sent 2k to bablu`.
+- About one in seven new name words is missed, more often in small letters and without words such as
+  "naam" around them.
 - Some ordinary words are hidden by mistake, mostly unknown ones with a capital letter.
 - Names and addresses in Hindi letters are not found. The model never saw any.
 - A part of a known name is not linked to it: "Priya Sharma" and "Priya" get two labels.
@@ -253,16 +260,18 @@ All commands run from the `ml` folder.
 1. **Do the AI's answers stay useful after masking?** Put a Groq key into `.env`, let the AI answer 15
    questions, and score its answers: `../backend/.venv/bin/python evaluate/answers.py ask`, then the
    same with `score`.
-2. **A careful check of the marks.** So far, a person only looked quickly through 100 of the 500
-   messages. To do it properly, run `../backend/.venv/bin/python evaluate/check_messages.py`, open
-   http://localhost:8020 and use the button Change. Then compare again:
-   `.venv/bin/python evaluate/compare.py`
+2. **A check of the marks.** No person has looked at the 290 messages of the second exam yet. To do it, run
+   `../backend/.venv/bin/python evaluate/check_messages.py`, open http://localhost:8020 and use the button
+   Change. Then compare again: `.venv/bin/python evaluate/compare.py`
 
 ### Choices worth remembering
 
 - **Rules first, results later.** The messages and the rules are one commit, the results another.
-- **The app was not changed because of the results.** Otherwise these messages would become training
-  material, and the numbers would mean nothing.
+- **An exam counts only once.** The first exam showed that names were the weak spot. The training changed because of
+  that, so the first exam became practice, and a new exam was written before the training. After its result, nothing
+  was changed.
+- **Close sentences are left out of the practice.** One author wrote both exams, and some sentences were nearly the
+  same. The training skips every old sentence that shares four words in a row with the new exam.
 - **Every item counts the same**, and half a phone number counts as half.
 - **What is unfair to Presidio is left out or named.** Places alone are neutral, and dates and web addresses
   are not called mistakes.
@@ -324,10 +333,8 @@ All commands run from the `ml` folder.
 ## To do later
 
 - Score the AI's answers after masking (Phase 8).
-- Teach the name model the first names that were kept back to test it. "Priya" and "Deepak" are among
-  them: in simple sentences, 96% of common names are hidden, but these two only about half of the time.
-- Names: more and more varied names in the training, because the model leans on names it has seen. This
-  needs a new exam afterwards. The 500 messages are known now and would not be fair any more.
+- Names: 85% of the names that the model has never seen are found. More kinds of sentences would help next, and then
+  a third exam.
 - Rules for the causes in the list of the 10 worst mistakes.
 - Changing and resetting a password, and deleting an account.
 - After publishing: check that Groq accepts the network of the host, because it blocks some.

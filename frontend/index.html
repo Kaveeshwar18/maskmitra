@@ -193,7 +193,7 @@
           <div class="halves head">
             <h2 id="results-h">Comparison with Microsoft Presidio</h2>
             <div>
-              <p class="lead">500 test messages with 584 private items, scored by rules that were written down before the first run. MaskMitra leaks less, and Presidio finds more names.</p>
+              <p class="lead">290 test messages with 308 private items, scored by rules that were written down before the first run. MaskMitra leaks less, but 7 of 100 messages still show something.</p>
               <a class="link" href="https://github.com/Kaveeshwar18/maskmitra/blob/main/ml/EVALUATION.md">Read the test report</a>
             </div>
           </div>
@@ -209,27 +209,27 @@
             <tbody role="rowgroup">
               <tr role="row">
                 <th role="rowheader" scope="row">Messages in which something private stays visible</th>
-                <td role="cell" class="v-29">29%</td>
-                <td role="cell" class="v-61">61%</td>
-                <td role="cell" class="v-52">52%</td>
+                <td role="cell" class="v-7">7%</td>
+                <td role="cell" class="v-42">42%</td>
+                <td role="cell" class="v-35">35%</td>
               </tr>
               <tr role="row">
                 <th role="rowheader" scope="row">The same, for types that both tools know</th>
-                <td role="cell" class="v-33">33%</td>
-                <td role="cell" class="v-50">50%</td>
-                <td role="cell" class="v-37">37%</td>
+                <td role="cell" class="v-7">7%</td>
+                <td role="cell" class="v-30">30%</td>
+                <td role="cell" class="v-22">22%</td>
               </tr>
               <tr role="row">
                 <th role="rowheader" scope="row">Ordinary text hidden by mistake</th>
-                <td role="cell" class="v-2">2.5%</td>
-                <td role="cell" class="v-15">15.0%</td>
-                <td role="cell" class="v-16">15.6%</td>
+                <td role="cell" class="v-1">1.4%</td>
+                <td role="cell" class="v-17">17.6%</td>
+                <td role="cell" class="v-18">17.9%</td>
               </tr>
               <tr role="row">
                 <th role="rowheader" scope="row">Names found (here a higher number is better)</th>
-                <td role="cell" class="v-58">58%</td>
-                <td role="cell" class="v-74">74%</td>
-                <td role="cell" class="v-74">74%</td>
+                <td role="cell" class="v-93">93%</td>
+                <td role="cell" class="v-80">80%</td>
+                <td role="cell" class="v-80">80%</td>
               </tr>
             </tbody>
           </table>
@@ -271,7 +271,7 @@
           </div>
         </div>
         <ul>
-          <li class="halves ask"><h3>Does MaskMitra find everything?</h3><p>No. In our test, something private stayed visible in 29% of the messages.</p></li>
+          <li class="halves ask"><h3>Does MaskMitra find everything?</h3><p>No. In our test, something private stayed visible in 7% of the messages.</p></li>
           <li class="halves ask"><h3>Where does MaskMitra keep my values?</h3><p>In its own database, encrypted. Deleting a chat deletes them.</p></li>
           <li class="halves ask"><h3>Which AI answers in MaskMitra?</h3><p>In the demo, a built-in reply repeats your message. With a Groq key, a language model answers.</p></li>
           <li class="halves ask"><h3>Who can read my MaskMitra chats?</h3><p>Only you, after logging in. An admin sees counts and no messages.</p></li>
