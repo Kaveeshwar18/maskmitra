@@ -16,9 +16,12 @@ HINTS = {
 
 class GroqLLM:
     def __init__(self, api_key: str, transport: httpx.BaseTransport | None = None) -> None:
-        # The tests pass a transport, to look at the request without sending it.
+        # The tests pass a transport, to look at the request without sending it. The normal one uses
+        # IPv4 only: some networks offer IPv6 addresses that lead nowhere, and httpx waits for them.
         self._client = httpx.Client(
-            headers={"Authorization": f"Bearer {api_key}"}, timeout=30, transport=transport
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=30,
+            transport=transport or httpx.HTTPTransport(local_address="0.0.0.0"),
         )
 
     def reply(self, messages: list[Message]) -> str:
