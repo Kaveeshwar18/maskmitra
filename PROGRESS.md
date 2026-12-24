@@ -4,7 +4,7 @@
 |---|---|---|
 | 1 | Detector and masking | Done, 22 December 2026 |
 | 2 | Web API | Done, 22 December 2026 |
-| 3 | LLM connection | Done, 22 December 2026 |
+| 3 | LLM connection | Done, 22 December 2026. With the real AI since 25 December |
 | 4 | Chat page | Done, 22 December 2026 |
 | 5 | Database and login | Done, 22 December 2026 |
 | 6 | Admin dashboard | Done, 22 December 2026 |
@@ -29,7 +29,7 @@
 
 More:
 
-- Tests: `.venv/bin/pytest` in `backend` (350 pass, needs the database) and `npm test` in
+- Tests: `.venv/bin/pytest` in `backend` (356 pass, needs the database) and `npm test` in
   `frontend` (42 pass).
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo of the masking: `.venv/bin/python demo.py` in `backend`
@@ -101,11 +101,20 @@ More:
 - **A failed call saves nothing**, so no question is left without an answer in the conversation.
 - **One label never stands for two values**, even if two messages come at once. See Phase 5.
 - **Errors from Groq are replaced by our own words**, because its text could repeat the prompt.
+- **The rules for the AI come from real answers.** At first it made up labels such as `[BANK_NAME]`,
+  wrote `**` around words, mixed Hindi letters into Hinglish, and took a hidden password for the
+  mistake in some code. Clearer rules helped, and so did `reasoning_effort` "medium" instead of "low".
+- **A misspelled Aadhaar label is repaired.** In 2 of 7 answers the AI wrote `[AADHAR_1]` or
+  `[AADHAHRA_1]`, and the number did not come back. No other label uses only the letters A, D, H and R.
+- **Groq is reached over IPv4 only.** On a network with broken IPv6, a request took 30 seconds
+  instead of 0.3.
 
 ### Known limits
 
-- **Not tried with a real key yet.** The app reaches Groq, which correctly refuses an invalid key
-  (error 401). The request follows the documentation, but no real answer has been seen.
+- **The AI does not always follow the rules.** It can still leave a gap such as `[Bank Name]` or make up
+  a label. It never learns a real value that way, so this costs usefulness and not privacy.
+- **Groq's free plan allows 10 messages a minute and 100 a day** (December 2026). It also refuses a
+  chat with several very long messages (error 413). Then a new chat helps.
 - Groq blocks some networks. With a VPN on, it refused the connection at first (error 403) and
   accepted it later.
 - Everything on the lists of limits of Phase 1 and Phase 7 reaches the AI as typed.
@@ -206,6 +215,8 @@ improvements, so they are not a fair exam any more. Phase 8 is the real test.
 - **Transfer learning.** Training starts from spaCy's ready-made English model (MIT licence). From
   zero, names reached 0.70 on the handwritten sentences. From the ready-made model, 0.81.
 - **New practice sentences in every round**, so the model cannot learn them by heart.
+- **An everyday word in small letters is never a name by itself.** More is a surname, so "shorter and
+  more polite" lost its "more", and the AI signed a letter with it. All scores stayed the same.
 - **Names, places and patterns are divided before any sentence is made.** A test checks that the
   groups share nothing, because a shared name would be data leakage.
 - **Training stops when validation stops improving** for 3 rounds, and the best round is kept.
@@ -312,7 +323,9 @@ All commands run from the `ml` folder.
 
 ## To do later
 
-- Score the AI's answers after masking (Phase 8), and check whether a real AI keeps the labels.
+- Score the AI's answers after masking (Phase 8).
+- Teach the name model the first names that were kept back to test it. "Priya" and "Deepak" are among
+  them: in simple sentences, 96% of common names are hidden, but these two only about half of the time.
 - Names: more and more varied names in the training, because the model leans on names it has seen. This
   needs a new exam afterwards. The 500 messages are known now and would not be fair any more.
 - Rules for the causes in the list of the 10 worst mistakes.

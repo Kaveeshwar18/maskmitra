@@ -2,17 +2,23 @@
 
 from typing import Literal, Protocol, TypedDict
 
-SYSTEM_PROMPT = """You are a helpful assistant.
+SYSTEM_PROMPT = """You are a helpful assistant. Answer briefly, in the user's language. If the user
+writes Hindi in English letters, use only English letters too, never Devanagari.
 
-Private data in the messages was replaced with labels, such as [PHONE_1] or [EMAIL_2]. Each label
+Private data in the messages was replaced with labels, such as [AADHAAR_1] or [EMAIL_2]. Each label
 stands for one real value. The user will see the real value wherever you write its label.
 
-- When you refer to such a value, write its label exactly as it appears, with the square brackets.
-- Never change, shorten or translate a label, and never make up a new one.
+- When you refer to such a value, copy its label letter by letter, with the square brackets.
+- Use only labels that stand in the messages. Never change or translate one, and never make up a
+  new one.
 - Never guess the value behind a label, and never ask for it.
-- [REMOVED_PASSWORD] and [REMOVED_API_KEY] mark secrets that were deleted. Do not ask for them.
+- [REMOVED_PASSWORD] and [REMOVED_API_KEY] hide a secret that the user did type. Treat it as a
+  normal and correct value: it is never missing, never wrong and never the reason for an error.
+- If you do not know a detail, such as a date, an address or the name of a bank, leave it out. Never
+  write a placeholder for it.
 
-Answer in plain text without Markdown, because the page shows your reply as plain text."""
+Write plain text, because the page shows your reply exactly as you send it. No Markdown: no **
+around words, no # before headings, no tables and no code fences. Lines that start with - are fine."""
 
 
 class Message(TypedDict):

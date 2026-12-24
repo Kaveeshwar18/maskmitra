@@ -33,15 +33,15 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
   const [hot, setHot] = useState<string | null>(null); // the label that somebody points at
   const lastId = useRef(0);
   const lastClick = useRef(0);
-  const end = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLOListElement>(null);
   const busy = chat.turns.some((turn) => turn.state === "waiting");
   const answered = chat.turns.filter((turn) => turn.state === "answered");
   const known = answered.flatMap((turn) => pairUp(turn.typed, turn.maskedText));
   const hidden = countLabels(answered.map((turn) => turn.maskedText));
 
-  // Keep the newest message in view.
+  // Show the newest message from its start, because a long reply is read from the top.
   useEffect(() => {
-    if (chat.turns.length > 0) end.current?.scrollIntoView({ block: "end" });
+    list.current?.lastElementChild?.scrollIntoView({ block: "start" });
   }, [chat.turns]);
 
   /** Run something that can fail, and show the problem at the top of the page. */
@@ -163,7 +163,7 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
           {chat.turns.length === 0 ? (
             <EmptyChat onPick={(text) => send(text)} />
           ) : (
-            <ol aria-live="polite">
+            <ol ref={list} aria-live="polite">
               {chat.turns.map((turn, index) => (
                 <TurnView
                   key={turn.id}
@@ -177,7 +177,6 @@ export function ChatPage({ firstChats, onLoggedOut, onDashboard }: Props) {
               ))}
             </ol>
           )}
-          <div ref={end} />
         </div>
 
         <footer className="grid shrink-0 border-t border-line md:grid-cols-2 md:border-0">

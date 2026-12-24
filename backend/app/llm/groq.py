@@ -1,5 +1,7 @@
 """Talks to Groq, following https://console.groq.com/docs/api-reference#chat-create"""
 
+import re
+
 import httpx
 
 from app.llm.base import SYSTEM_PROMPT, LLMError, Message
@@ -10,8 +12,13 @@ MODEL = "openai/gpt-oss-120b"
 HINTS = {
     401: "Check LLM_API_KEY in .env.",
     403: "Groq blocks some networks, so switch off any VPN.",
+    413: "This chat is too long for your Groq plan, so start a new one.",
     429: "The limit of your Groq plan is reached, so wait a little.",
 }
+
+# The AI often misspells this one label, as in [AADHAR_1] or [AADHAHRA_1], and then the number would
+# not come back. No other label is made of only these four letters.
+ANY_AADHAAR = re.compile(r"\[[ADHR]+_(\d+)\]")
 
 
 class GroqLLM:
@@ -29,8 +36,8 @@ class GroqLLM:
             "model": MODEL,
             "messages": [{"role": "system", "content": SYSTEM_PROMPT}, *messages],
             "max_completion_tokens": 2048,
-            # This model thinks before it answers. Keep that short, and leave it out of the reply.
-            "reasoning_effort": "low",
+            # This model thinks before it answers. With "low" it made up labels and ignored rules.
+            "reasoning_effort": "medium",
             "include_reasoning": False,
         }
         # Every error is replaced by our own words, because Groq's text could repeat the prompt.
@@ -47,4 +54,4 @@ class GroqLLM:
             raise LLMError("Groq sent an answer in an unexpected form.") from None
         if not text:
             raise LLMError("Groq sent an empty answer.")
-        return text
+        return ANY_AADHAAR.sub(r"[AADHAAR_\1]", text)

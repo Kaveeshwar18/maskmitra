@@ -42,6 +42,13 @@ def test_a_name_keeps_its_label_in_any_writing() -> None:
     assert mask("PRIYA  sharma called again", vault)[0] == "[NAME_1] called again"
 
 
+@pytest.mark.parametrize("text", ["Make it shorter and more polite.", "and more"])
+def test_an_everyday_word_is_not_taken_for_a_surname(text: str) -> None:
+    """More is a surname. After "more" was hidden, the AI signed a letter with it."""
+    assert mask(text, Vault())[0] == text
+    assert mask("Tell Sunil More that I am late.", Vault())[0] == "Tell [NAME_1] that I am late."
+
+
 def found(data_type: str, text: str, part: str, confidence: float = 1.0) -> Match:
     start = text.index(part)
     return Match(data_type, start, start + len(part), confidence, names.DETECTOR)

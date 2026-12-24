@@ -79,7 +79,8 @@ def block_message(request: Request, error: MaskingError) -> JSONResponse:
 @app.exception_handler(LLMError)
 def ai_did_not_answer(request: Request, error: LLMError) -> JSONResponse:
     logger.error("%s", error)  # these are our own words, so they are safe to log
-    return JSONResponse({"detail": "The AI did not answer. Please try again."}, status_code=502)
+    detail = "The AI did not answer. Please try again in a minute."  # its free plan has a limit
+    return JSONResponse({"detail": detail}, status_code=502)
 
 
 @app.exception_handler(RequestValidationError)

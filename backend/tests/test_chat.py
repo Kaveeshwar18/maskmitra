@@ -189,6 +189,7 @@ def test_a_failed_ai_gives_a_clear_error_and_leaves_no_half_message(
     [
         (401, {}, "Check LLM_API_KEY"),
         (403, {}, "switch off any VPN"),
+        (413, {}, "start a new one"),
         (429, {}, "wait a little"),
         (500, {}, "error 500"),
         (200, {"surprise": 1}, "unexpected form"),
@@ -200,6 +201,16 @@ def test_every_groq_problem_is_explained_in_our_own_words(
 ) -> None:
     with pytest.raises(LLMError, match=problem):
         groq_that_answers(status, body, []).reply([{"role": "user", "content": "hello"}])
+
+
+@pytest.mark.parametrize("label", ["[AADHAAR_1]", "[AADHAR_1]", "[AADHAHRA_1]"])
+def test_a_misspelled_aadhaar_label_still_brings_the_number_back(
+    client: TestClient, label: str
+) -> None:
+    """The real AI wrote all three, and the user saw a wrong label instead of the number."""
+    use(groq_that_answers(200, answer(f"Your number is {label}."), []))
+    reply = send(client, "My Aadhaar is 9999 4105 7058").json()["reply"]
+    assert reply == "Your number is 9999 4105 7058."
 
 
 def test_no_connection_to_groq_is_explained() -> None:

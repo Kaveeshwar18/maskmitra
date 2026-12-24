@@ -120,7 +120,8 @@ The numbers in this picture are sample data.
 - **Masking lowers the risk, but it does not by itself make a company legally compliant.**
 - Not in the list of types, so never hidden: bank accounts, card numbers, PINs and dates of birth.
 - Names and addresses in Hindi letters are not found.
-- The connection to Groq follows its documentation, but has not been tried with a real key yet.
+- The AI does not always follow its rules. It can make up a label or leave a gap such as `[Bank Name]`.
+- Groq's free plan allows 10 messages a minute and 100 a day, and refuses very long chats.
 
 All limits and the reasons behind every choice are in [PROGRESS.md](PROGRESS.md).
 

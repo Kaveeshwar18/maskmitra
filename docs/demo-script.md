@@ -2,9 +2,10 @@
 
 For an interview or a short video. The left side is what you do, the right side is what you say.
 
-**Before you start:** run `docker compose up` and open http://localhost:8088. It also works without internet. Make the
-window wide, and log out if you are logged in. For the dashboard, log in as an admin in a **private window**. In a normal one,
-the two logins would replace each other. Send a few messages first, so that it has numbers to show.
+**Before you start:** run `docker compose up` and open http://localhost:8088. With Groq it needs the
+internet, and the answers differ a little each time. The demo reply works without. Make the window wide,
+and log out if you are logged in. For the dashboard, log in as an admin in a **private window**. In a
+normal one, the two logins would replace each other. Send a few messages first, so that it has numbers to show.
 
 | Time | Do | Say |
 |---|---|---|

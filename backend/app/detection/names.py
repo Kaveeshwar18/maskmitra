@@ -61,7 +61,8 @@ def find_all(model: Language, text: str) -> list[Match]:
     for (first, end, label), confidence in points.items():
         # Signs at the edges, as in "Pune,", are not part of the name.
         inside = [word for word in words[first:end] if any(c.isalnum() for c in word.text)]
-        if inside:
+        # More and Will are names, but "more" and "will" in small letters are nearly always not.
+        if not all(word.is_stop and word.is_lower for word in inside):
             start, stop = inside[0].idx, inside[-1].idx + len(inside[-1])
             matches.append(Match(label, start, stop, min(confidence, 1.0), DETECTOR))
     return matches

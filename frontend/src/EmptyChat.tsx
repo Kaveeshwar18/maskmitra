@@ -6,8 +6,8 @@ import { Marked } from "./Marked";
 const EXAMPLES = [
   {
     title: "A letter to the bank",
-    typed: "Write a short letter to my bank. My name is Amit Verma and my PAN is ABCPE1234F.",
-    masked: "Write a short letter to my bank. My name is [NAME_1] and my PAN is [PAN_1].",
+    typed: "Tell my bank that I lost my debit card. My name is Amit Verma and my PAN is ABCPE1234F.",
+    masked: "Tell my bank that I lost my debit card. My name is [NAME_1] and my PAN is [PAN_1].",
   },
   {
     title: "Help in Hinglish",
