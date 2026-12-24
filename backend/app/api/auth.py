@@ -90,7 +90,7 @@ def login(credentials: Credentials, request: Request, response: Response) -> Non
 
 @router.post("/demo", status_code=204)
 def demo(request: Request, response: Response) -> None:
-    """Open a new account with made-up chats, for visitors who only want to look around."""
+    """Open a new account with example chats, for visitors who only want to look around."""
     address_limit.check(_address(request))
     response.set_cookie(
         value=make_token(create_demo_user()), max_age=LOGIN_SECONDS, **_cookie_rules()

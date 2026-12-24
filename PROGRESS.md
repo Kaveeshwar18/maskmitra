@@ -30,7 +30,7 @@
 More:
 
 - Tests: `.venv/bin/pytest` in `backend` (350 pass, needs the database) and `npm test` in
-  `frontend` (41 pass).
+  `frontend` (42 pass).
 - The web API by itself: http://127.0.0.1:8010/docs
 - Terminal demo of the masking: `.venv/bin/python demo.py` in `backend`
 - After getting a new version of the code: `.venv/bin/alembic upgrade head` in `backend`
@@ -104,7 +104,7 @@ More:
 
 ### Known limits
 
-- **Not tried with a real key yet.** The app reaches Groq, which correctly refuses a made-up key
+- **Not tried with a real key yet.** The app reaches Groq, which correctly refuses an invalid key
   (error 401). The request follows the documentation, but no real answer has been seen.
 - Groq blocks some networks. With a VPN on, it refused the connection at first (error 403) and
   accepted it later.
@@ -274,17 +274,18 @@ All commands run from the `ml` folder.
   and pointing at one lights up the other. The browser finds the pairs by laying the two texts side by side
   (`labels.ts`). If they could fit in more than one way, it marks nothing, because a wrong mark would mislead.
 - **The start page is plain HTML**, so visitors load no React for it. It is one page, one stylesheet
-  (`start.css`) and about 40 lines of script. The app itself lives at `/app/`, and `/app/#demo` opens the demo
+  (`start.css`) and about 60 lines of script. The app itself lives at `/app/`, and `/app/#demo` opens the demo
   with one click.
 - **One frame for every page:** a left edge, a right edge and a line in the middle. On the start page this line can
   be dragged: left of it a message has its real values, right of it the labels. The message stands there twice in
-  the same place, and the blue copy is cut at the line (`clip-path`). A value and its label share a box of one
-  size, so both copies break into the same lines.
+  the same place, and the blue copy is cut at the line (`clip-path`).
+- **The line never rests on a letter.** The text stands in two columns with the line between them. While you drag, it
+  follows you. When you let go, it moves to the nearest of three places: the left end, the middle or the right end.
 - **Text decides how high a part is.** An earlier version used a design kit that made every part exactly one screen
   high. In a lower window the text no longer fitted and lay on top of other text. The kit is gone.
 - **The examples on the start page cannot lie.** A test reads them from the page and runs them through the real
   detectors.
-- **The pictures of the app on the start page are real screenshots**, with made-up data.
+- **The pictures of the app on the start page are real screenshots** of the demo.
 - **Nothing moves for ever.** The line comes in once, and people who asked their device for less motion see the
   finished state at once.
 - **The fonts lie on our own server**, so visitors never contact Google.

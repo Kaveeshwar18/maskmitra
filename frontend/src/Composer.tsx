@@ -59,7 +59,7 @@ export function Composer({ busy, onSend }: { busy: boolean; onSend: (text: strin
             Too long: {text.length.toLocaleString("en")} of {MAX_LENGTH.toLocaleString("en")} characters.
           </span>
         ) : (
-          "No detector finds everything. Use made-up data only."
+          "No detector finds everything. Leave out what must never leak."
         )}
       </p>
     </form>

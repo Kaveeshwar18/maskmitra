@@ -10,7 +10,7 @@ from app.llm.mock import MockLLM
 
 @lru_cache  # build it once, then reuse it
 def get_llm() -> LLM:
-    """Return the AI named by LLM_PROVIDER, or the fake one if nothing is set."""
+    """Return the AI named by LLM_PROVIDER, or the built-in reply if nothing is set."""
     provider = os.environ.get("LLM_PROVIDER") or "mock"
     if provider == "mock":
         return MockLLM()

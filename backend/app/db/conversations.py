@@ -62,7 +62,7 @@ def save_exchange(
 ) -> UUID:
     """Save a question with its answer, and return the ID of the conversation.
 
-    matches is None for the made-up chats of a demo account. They do not count in the dashboard.
+    matches is None for the example chats of a demo account. They do not count in the dashboard.
     """
     try:
         with open_session() as db:

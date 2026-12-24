@@ -85,7 +85,7 @@ different, but the main reason is that the sentences of Phase 7 were too similar
 
 ## What these numbers cannot tell
 
-- The messages are made up, by the AI assistant that also helped to build the app. Real messages will differ.
+- The messages are synthetic: the AI assistant that also helped to build the app wrote them. Real messages will differ.
 - Some types have few examples. With 22 UPI IDs, one more mistake changes the score by almost 5 points.
 - Sentences from the training were not allowed, so very common ones such as "my name is ..." are missing.
 - Presidio was made for English, and 189 of the 500 messages are Hinglish.

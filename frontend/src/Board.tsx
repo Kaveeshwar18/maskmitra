@@ -10,7 +10,7 @@ const ROWS: [name: string, value: string, label: string, type: string][] = [
   ["Name", "Amit Verma", "[NAME_1]", "NAME"],
   ["Address", "Lake Road, Pune", "[ADDRESS_1]", "ADDRESS"],
   ["Password", "Rocky@123", "[REMOVED_PASSWORD]", "PASSWORD"],
-  ["API key", "sk-made-up-4f8a2c", "[REMOVED_API_KEY]", "API_KEY"],
+  ["API key", "sk-7d20-9b1e-4f8a", "[REMOVED_API_KEY]", "API_KEY"],
 ];
 
 /** The ten types, like a departure board: a label covers each value, one row after the other. */

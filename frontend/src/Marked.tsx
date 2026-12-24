@@ -28,7 +28,6 @@ export function Marked({ pieces, hot, onHot, arriving }: Props) {
   return pieces.map((piece, index) => {
     if (!piece.type) return piece.text;
     const label = piece.label ?? piece.text;
-    const font = piece.label ? "" : "font-mono text-[0.9em]"; // labels look like code, values like normal text
     const colour = COLOURS[piece.type] ?? "bg-type-other text-ink";
     const wrap = piece.text.length > 24 ? "" : "whitespace-nowrap"; // only a long address may break
     return (
@@ -38,9 +37,10 @@ export function Marked({ pieces, hot, onHot, arriving }: Props) {
         onPointerLeave={() => onHot?.(null)}
         // After some marks the rest come together, so a long message does not keep you waiting.
         style={arriving ? { animationDelay: `${Math.min(marks++, 8) * 120}ms` } : undefined}
-        className={`mark ${colour} ${font} ${wrap} ${arriving ? "cover" : ""} ${hot === label ? "is-hot" : ""}`}
+        className={`mark ${colour} ${wrap} ${arriving ? "cover" : ""} ${hot === label ? "is-hot" : ""}`}
       >
-        {piece.text}
+        {/* Labels look like code. Their own element keeps every mark, and so every line, equally tall. */}
+        {piece.label ? piece.text : <span className="font-mono text-[0.9em] leading-none">{piece.text}</span>}
       </span>
     );
   });

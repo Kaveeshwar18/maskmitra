@@ -28,10 +28,10 @@ test("HTML in any text is shown as text and never runs", () => {
 
 test("each type of label has its own colour, and removed secrets are black", () => {
   const html = show(answered("[PHONE_1] [EMAIL_1] [REMOVED_PASSWORD] [TEXT_1]"));
-  expect(html).toMatch(/bg-type-phone[^>]*>\[PHONE_1\]/);
-  expect(html).toMatch(/bg-type-email[^>]*>\[EMAIL_1\]/);
-  expect(html).toMatch(/bg-ink[^>]*>\[REMOVED_PASSWORD\]/);
-  expect(html).toMatch(/bg-type-other[^>]*>\[TEXT_1\]/);
+  expect(html).toMatch(/bg-type-phone[^>]*><span[^>]*>\[PHONE_1\]/);
+  expect(html).toMatch(/bg-type-email[^>]*><span[^>]*>\[EMAIL_1\]/);
+  expect(html).toMatch(/bg-ink[^>]*><span[^>]*>\[REMOVED_PASSWORD\]/);
+  expect(html).toMatch(/bg-type-other[^>]*><span[^>]*>\[TEXT_1\]/);
 });
 
 test("while waiting it says so", () => {

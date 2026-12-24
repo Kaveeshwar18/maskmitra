@@ -31,7 +31,7 @@ export function EmptyChat({ onPick }: { onPick: (text: string) => void }) {
         <h2 className="max-w-[16ch] font-display text-4xl leading-[1.05] tracking-tight text-balance xl:text-5xl">
           Write something the AI should not know
         </h2>
-        <p className="mt-4 text-lg text-quiet">Use made-up names and numbers, or send one of these.</p>
+        <p className="mt-4 text-lg text-quiet">Type your own message, or send one of these.</p>
       </div>
       <div className="rise px-5 py-8 md:col-start-1 md:px-6 lg:px-8">
         <ul className="divide-y divide-line border-y border-line">

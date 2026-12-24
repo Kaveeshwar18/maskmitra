@@ -1,21 +1,42 @@
 // The page can be read without this file. It lets people move the line and closes the menu on a phone.
 const gate = document.querySelector(".gate");
-const range = gate.querySelector(".gate__range");
+const sheet = gate.querySelector(".gate__sheet");
+const range = gate.querySelector(".gate__range"); // has three steps, one for each place where the line may rest
 const arrival = gate.getAnimations()[0]; // the line coming in from the right, made in start.css
+const RESTS = { 0: "-2px", 50: "50%", 100: "calc(100% + 2px)" }; // at both ends the line leaves the sheet
 
-function moveLine() {
+function moveLine(place) {
   arrival?.finish();
-  // The middle of the handle: it is 96px wide and stays inside the sheet.
-  gate.style.setProperty("--cut", `calc(48px + ${range.value / 100} * (100% - 96px))`);
+  gate.style.setProperty("--cut", place);
+}
+
+function rest() {
+  moveLine(RESTS[range.value]);
+}
+
+function follow(event) {
+  const { left, width } = sheet.getBoundingClientRect();
+  range.value = ((event.clientX - left) / width) * 100; // the browser rounds it to the nearest step
+  moveLine(`${event.clientX - left}px`);
 }
 
 range.hidden = false;
-range.addEventListener("input", moveLine);
+range.addEventListener("input", rest);
+sheet.addEventListener("pointerdown", (event) => {
+  sheet.setPointerCapture(event.pointerId); // so that the line also follows outside the sheet
+  gate.classList.add("gate--held");
+  follow(event);
+});
+sheet.addEventListener("pointermove", (event) => sheet.hasPointerCapture(event.pointerId) && follow(event));
+sheet.addEventListener("lostpointercapture", () => {
+  gate.classList.remove("gate--held");
+  rest();
+});
 
 // Every new message comes in with its real values first, and then the line covers them.
 gate.querySelector("fieldset").addEventListener("change", () => {
   range.value = 50;
-  moveLine();
+  rest();
   arrival?.play();
 });
 

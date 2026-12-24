@@ -12,9 +12,9 @@ the two logins would replace each other. Send a few messages first, so that it h
 | 0:15 | Click **Try the demo**, open the letter to the bank | "White is my side, blue is the AI's side: it saw labels, no real values. I point at a name, and its label lights up. And the reply has my real values again, because the app put them back." |
 | 0:40 | Type in the same chat: `Is 9876543210 my number?` | "The same phone number gets the same label, even when I write it without the space. So the AI can follow the conversation." |
 | 0:50 | Open the chat with the password | "Passwords and API keys are different. They are removed for good, never stored, and never put back." |
-| 1:00 | New chat, type: `mera naam amit hai, call me on 98765 43210` | "It also works in Hinglish. Fixed rules find numbers and codes. For names and addresses, I trained a small spaCy model on made-up sentences." |
+| 1:00 | New chat, type: `mera naam amit hai, call me on 98765 43210` | "It also works in Hinglish. Fixed rules find numbers and codes. For names and addresses, I trained a small spaCy model on generated sentences." |
 | 1:20 | Show the dashboard | "An admin sees only counts, never a message. In the database, messages are masked and real values are encrypted. A test reads every column to prove it." |
-| 1:35 | Show the results table in the README | "I compared it with Microsoft Presidio on 500 made-up messages, with rules that I wrote down before the first run. Something private stayed visible in 29% of the messages, with Presidio in 52 to 61%." |
+| 1:35 | Show the results table in the README | "I compared it with Microsoft Presidio on 500 synthetic messages, with rules that I wrote down before the first run. Something private stayed visible in 29% of the messages, with Presidio in 52 to 61%." |
 | 1:50 | Stay on the table | "It is not perfect. It finds only 58% of the names, and Presidio finds 74%. My model had learned names more than sentences, so I would train it with many more names next." |
 
 **If something goes wrong:** the picture at the top of the README shows the same chat.

@@ -92,16 +92,13 @@ def test_a_browser_always_asks_for_the_newest_page(client: TestClient, path: str
 
 
 def test_the_start_page_shows_what_the_app_really_makes_of_its_examples() -> None:
-    """Each message stands there twice: once for the white side and once for the blue one."""
+    """Three messages stand on the white side as typed, and on the blue side as the AI gets them."""
     page = (PROJECT / "frontend" / "index.html").read_text(encoding="utf-8")
-    examples = re.findall(r'<p class="say[^"]*" data-say="\w+">(.*?)</p>', page)
-    assert len(examples) == 6 and examples[:3] == examples[3:]
-
-    pair = r'<span class="swap[^"]*"><span>(.*?)</span><span>(.*?)</span></span>'
-    for example in examples[:3]:
-        text = example.replace('<br class="wide" />', "").replace("<br />", "\n")
-        typed, labelled = re.sub(pair, r"\1", text), re.sub(pair, r"\2", text)
-        assert "<" not in typed and typed != labelled
+    messages = re.findall(r'<p class="say[^"]*" data-say="\w+">(.*?)</p>', page)
+    texts = [re.sub(r"<[^>]+>", "", message.replace("<br />", "\n")) for message in messages]
+    assert len(texts) == 6
+    for typed, labelled in zip(texts[:3], texts[3:]):
+        assert typed != labelled
         assert mask(typed, Vault())[0] == labelled
 
 

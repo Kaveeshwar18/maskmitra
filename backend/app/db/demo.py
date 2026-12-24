@@ -1,7 +1,7 @@
 """Accounts for visitors who want to look around without registering.
 
 Every visitor gets a new account, so nobody can see what another visitor typed. It starts with
-made-up chats, and it is deleted after a day.
+example chats, and it is deleted after a day.
 """
 
 from datetime import timedelta

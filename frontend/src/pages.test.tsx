@@ -13,7 +13,6 @@ test("the login asks for an email and a hidden password", () => {
   expect(html).toContain('type="password"');
   expect(html).toContain("Create an account");
   expect(html).toContain("Try the demo");
-  expect(html).toContain("Please use made-up data only.");
 });
 
 test("saved chats are listed, can be deleted, and their titles never run as HTML", () => {
@@ -34,7 +33,8 @@ test("without saved chats the list says so", () => {
 test("the empty chat shows what the AI would get of an example", () => {
   const html = renderToStaticMarkup(<ChatPage firstChats={[]} onLoggedOut={nothing} />);
   expect(html).toMatch(/bg-type-pan[^>]*>ABCPE1234F</);
-  expect(html).toMatch(/bg-type-pan[^>]*>\[PAN_1\]</);
+  expect(html).toMatch(/bg-type-pan[^>]*><span[^>]*>\[PAN_1\]</);
+  expect(html).toContain("No detector finds everything.");
 });
 
 test("the login page shows all ten types with their labels", () => {
@@ -47,9 +47,15 @@ test("the login page shows all ten types with their labels", () => {
 test("the start page names the limits, leads to the demo and fits the safety headers", () => {
   const html = startPage;
   expect(html).toContain('href="/app/#demo"');
-  expect(html).toContain("please use made-up ones.");
+  expect(html).toContain("something private stayed visible in 29% of the messages.");
   expect(html).toContain("Presidio finds more names.");
   expect(html).toMatch(/Names found[^]*?>58%<[^]*?>74%</);
   // Our Content-Security-Policy blocks styles and scripts that stand in the page itself.
   expect(html).not.toMatch(/ style=| on\w+=|<style|<script(?![^>]* src=)/);
+});
+
+test("no page calls itself fake or made up", () => {
+  const login = renderToStaticMarkup(<Login onDone={nothing} />);
+  const chat = renderToStaticMarkup(<ChatPage firstChats={[]} onLoggedOut={nothing} />);
+  for (const html of [startPage, login, chat]) expect(html).not.toMatch(/made[- ]up|fake|student project/i);
 });

@@ -50,12 +50,11 @@ export function Login({ onDone }: { onDone: () => void }) {
           <Logo />
         </header>
         <form onSubmit={submit} className="rise my-auto w-full max-w-md py-8">
-          <h1 className="font-display text-5xl leading-none tracking-tight md:text-6xl">
+          <h1 className="-ml-[0.05em] font-display text-5xl leading-none tracking-tight md:text-6xl">
             {isNew ? "New account" : "Log in"}
           </h1>
           <p className="mt-4 text-quiet">
-            A student project that does not find everything.{" "}
-            <strong className="font-medium text-ink">Please use made-up data only.</strong>
+            The AI gets labels. You keep your real values.
           </p>
 
           <label className="mt-8 block font-medium">
@@ -98,7 +97,7 @@ export function Login({ onDone }: { onDone: () => void }) {
           </div>
           <p id="login-note" className="mt-2 text-sm text-quiet">
             {isNew
-              ? "At least 8 characters. A made-up email works, no mail is ever sent."
+              ? "At least 8 characters. We never send you any mail."
               : "You stay logged in for 12 hours."}
           </p>
           {problem && (
@@ -136,7 +135,7 @@ export function Login({ onDone }: { onDone: () => void }) {
 
       <section className="on-cobalt my-3 mr-3 hidden flex-col gap-8 rounded-2xl bg-cobalt px-8 pt-10 pb-6 text-panel lg:flex">
         <h2 className="font-display text-4xl leading-none tracking-tight text-balance">
-          What the AI never gets to see
+          Ten types that get a label
         </h2>
         <Board />
       </section>

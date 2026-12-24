@@ -54,24 +54,23 @@
           </div>
         </div>
 
-        <!-- Every text on the blue side is what the app really makes of the white one. A test checks that. -->
+        <!-- One message on two sides. The blue one is what the app really makes of the white one, and a test checks that. -->
         <div class="gate">
           <div class="gate__sheet">
             <div class="gate__side gate__side--you">
               <p class="gate__name">Your side</p>
               <div class="gate__texts">
-                <p class="say" data-say="bank">Draft a complaint to my bank. <br class="wide" />My name is <span class="swap k-name"><span>Amit Verma</span><span>[NAME_1]</span></span>, my PAN is <span class="swap k-pan"><span>ABCPE1234F</span><span>[PAN_1]</span></span> <br class="wide" />and the UPI ID for my refund is <span class="swap k-upi"><span>amit@demobank</span><span>[UPI_1]</span></span>.</p>
-                <p class="say" data-say="hinglish">mera naam <span class="swap k-name"><span>Amit Verma</span><span>[NAME_1]</span></span> hai, PAN se <br class="wide" />link nahi ho raha mera Aadhaar <span class="swap k-aadhaar"><span>9999 4105 7058</span><span>[AADHAAR_1]</span></span>, <br class="wide" />kya karu?</p>
-                <p class="say say--code" data-say="password">Why does this fail?<br />login(email="<span class="swap k-email"><span>amit@example.com</span><span>[EMAIL_1]</span></span>", password="<span class="swap k-gone"><span>Monsoon-42-river</span><span>[REMOVED_PASSWORD]</span></span>")</p>
+                <p class="say" data-say="bank"><span>Draft a complaint to my bank. <br class="wide" />My name is <span class="tag k-name">Amit Verma</span></span> <span>and my PAN is <span class="tag k-pan">ABCPE1234F</span>. <br class="wide" />My UPI ID is <span class="tag k-upi">amit@demobank</span>.</span></p>
+                <p class="say" data-say="hinglish"><span>mera naam <span class="tag k-name">Amit Verma</span> hai, <br class="wide" />PAN se link nahi ho raha</span> <span>mera Aadhaar <span class="tag k-aadhaar">9999 4105 7058</span>, <br class="wide" />kya karu?</span></p>
+                <p class="say say--code" data-say="password"><span>Why does this fail?<br />login("<span class="tag k-email">amit@example.com</span>",</span> <span><br class="wide" />password="<span class="tag k-gone">Monsoon-42-river</span>")</span></p>
               </div>
-              <div class="gate__notes"></div>
             </div>
             <div class="gate__side gate__side--ai">
               <p class="gate__name">The AI’s side</p>
               <div class="gate__texts">
-                <p class="say" data-say="bank">Draft a complaint to my bank. <br class="wide" />My name is <span class="swap k-name"><span>Amit Verma</span><span>[NAME_1]</span></span>, my PAN is <span class="swap k-pan"><span>ABCPE1234F</span><span>[PAN_1]</span></span> <br class="wide" />and the UPI ID for my refund is <span class="swap k-upi"><span>amit@demobank</span><span>[UPI_1]</span></span>.</p>
-                <p class="say" data-say="hinglish">mera naam <span class="swap k-name"><span>Amit Verma</span><span>[NAME_1]</span></span> hai, PAN se <br class="wide" />link nahi ho raha mera Aadhaar <span class="swap k-aadhaar"><span>9999 4105 7058</span><span>[AADHAAR_1]</span></span>, <br class="wide" />kya karu?</p>
-                <p class="say say--code" data-say="password">Why does this fail?<br />login(email="<span class="swap k-email"><span>amit@example.com</span><span>[EMAIL_1]</span></span>", password="<span class="swap k-gone"><span>Monsoon-42-river</span><span>[REMOVED_PASSWORD]</span></span>")</p>
+                <p class="say" data-say="bank"><span>Draft a complaint to my bank. <br class="wide" />My name is <span class="tag k-name"><span class="mono">[NAME_1]</span></span></span> <span>and my PAN is <span class="tag k-pan"><span class="mono">[PAN_1]</span></span>. <br class="wide" />My UPI ID is <span class="tag k-upi"><span class="mono">[UPI_1]</span></span>.</span></p>
+                <p class="say" data-say="hinglish"><span>mera naam <span class="tag k-name"><span class="mono">[NAME_1]</span></span> hai, <br class="wide" />PAN se link nahi ho raha</span> <span>mera Aadhaar <span class="tag k-aadhaar"><span class="mono">[AADHAAR_1]</span></span>, <br class="wide" />kya karu?</span></p>
+                <p class="say say--code" data-say="password"><span>Why does this fail?<br />login("<span class="tag k-email">[EMAIL_1]</span>",</span> <span><br class="wide" />password="<span class="tag k-gone">[REMOVED_PASSWORD]</span>")</span></p>
               </div>
               <div class="gate__notes">
                 <p data-say="bank">3 values stayed with you</p>
@@ -79,11 +78,12 @@
                 <p data-say="password">Passwords are not stored</p>
               </div>
             </div>
-            <div class="gate__line" aria-hidden="true">
+            <div class="gate__line" aria-hidden="true"></div>
+            <div class="gate__hold" aria-hidden="true">
               <span class="gate__grip"><svg viewBox="0 0 8 12"><path d="M8 0v12L0 6z" /></svg>Drag<svg viewBox="0 0 8 12"><path d="M0 0v12l8-6z" /></svg></span>
             </div>
           </div>
-          <input class="gate__range" type="range" min="0" max="100" step="any" value="50" hidden aria-label="The line between your side and the AI’s side" />
+          <input class="gate__range" type="range" min="0" max="100" step="50" value="50" hidden aria-label="The line between your side and the AI’s side" />
           <fieldset class="gate__pick">
             <legend class="sr-only">Example message</legend>
             <label><input type="radio" name="say" value="bank" checked />Letter</label>
@@ -102,9 +102,9 @@
               <a class="link" href="#results">See the test results</a>
             </div>
           </div>
-          <!-- Two pictures of the real app, with made-up data. -->
+          <!-- Two pictures of the app, taken in the demo. -->
           <div class="shots">
-            <img src="/shots/chat.webp" width="2560" height="1600" loading="lazy" alt="The MaskMitra chat on a laptop: a complaint to a bank as it was typed, beside the copy with labels that the AI got" />
+            <img src="/shots/chat.webp" width="2560" height="1600" loading="lazy" alt="The MaskMitra chat on a laptop: a letter to a bank as it was typed, beside the copy with labels that the AI got" />
             <img src="/shots/phone.webp" width="780" height="1688" loading="lazy" alt="The chat on a phone: a message in Hinglish, under it the copy that the AI got, and the reply with the real values" />
           </div>
         </div>
@@ -143,7 +143,7 @@
             <article class="part" id="lanes">
               <h3>MaskMitra splits a message three ways</h3>
               <ul class="lanes">
-                <li class="lane lane--ai"><span class="tag mono k-name">[NAME_1]</span><span>The AI gets labels.</span></li>
+                <li class="lane lane--ai"><span class="tag k-name"><span class="mono">[NAME_1]</span></span><span>The AI gets labels.</span></li>
                 <li class="lane"><span class="tag k-name">Amit Verma</span><span>Real values are encrypted and stored apart.</span></li>
                 <li class="lane lane--gone"><s>Rocky@123</s><span>Passwords and API keys are deleted.</span></li>
               </ul>
@@ -193,7 +193,7 @@
           <div class="halves head">
             <h2 id="results-h">Comparison with Microsoft Presidio</h2>
             <div>
-              <p class="lead">500 made-up messages with 584 private items, scored by rules that were written down before the first run. MaskMitra leaks less, and Presidio finds more names.</p>
+              <p class="lead">500 test messages with 584 private items, scored by rules that were written down before the first run. MaskMitra leaks less, and Presidio finds more names.</p>
               <a class="link" href="https://github.com/Kaveeshwar18/maskmitra/blob/main/ml/EVALUATION.md">Read the test report</a>
             </div>
           </div>
@@ -239,7 +239,7 @@
       <section class="wrap halves stack" id="stack" aria-labelledby="stack-h">
         <div>
           <h2 id="stack-h">What MaskMitra is built with</h2>
-          <p class="lead">FastAPI runs the checks in Python. The small spaCy model that finds names and addresses was trained on made-up sentences.</p>
+          <p class="lead">FastAPI runs the checks in Python. A small spaCy model, trained for MaskMitra, finds names and addresses.</p>
           <a class="link" href="https://github.com/Kaveeshwar18/maskmitra">Read the code</a>
         </div>
         <dl class="tools">
@@ -266,14 +266,14 @@
         <div class="halves head">
           <h2 id="questions-h">Questions</h2>
           <div>
-            <p class="lead">MaskMitra is a student project, and it does not find everything. Please use made-up data only.</p>
+            <p class="lead">MaskMitra lowers the risk, but no detector finds everything. Leave out what must never leak.</p>
             <a class="link" href="https://github.com/Kaveeshwar18/maskmitra/blob/main/PROGRESS.md">See the known limits</a>
           </div>
         </div>
         <ul>
-          <li class="halves ask"><h3>Can I give MaskMitra my real details?</h3><p>No, please use made-up ones. It still misses some private data.</p></li>
+          <li class="halves ask"><h3>Does MaskMitra find everything?</h3><p>No. In our test, something private stayed visible in 29% of the messages.</p></li>
           <li class="halves ask"><h3>Where does MaskMitra keep my values?</h3><p>In its own database, encrypted. Deleting a chat deletes them.</p></li>
-          <li class="halves ask"><h3>Which AI answers in MaskMitra?</h3><p>Here, a built-in fake one that repeats your message. The code can also use Groq.</p></li>
+          <li class="halves ask"><h3>Which AI answers in MaskMitra?</h3><p>In the demo, a built-in reply repeats your message. With a Groq key, a language model answers.</p></li>
           <li class="halves ask"><h3>Who can read my MaskMitra chats?</h3><p>Only you, after logging in. An admin sees counts and no messages.</p></li>
           <li class="halves ask"><h3>Can I see how MaskMitra works?</h3><p>Yes. The code, the tests and the test messages are all on GitHub.</p></li>
           <li class="halves ask"><h3>Is that enough for the privacy law?</h3><p>No. It lowers the risk, but the law asks a company for more.</p></li>
@@ -285,7 +285,7 @@
     <section class="close" aria-labelledby="close-h">
       <div class="close__text">
         <div class="wrap halves">
-          <h2 id="close-h">Send MaskMitra a made-up message</h2>
+          <h2 id="close-h">Send your first message</h2>
           <div>
             <p class="lead">No account needed. Your demo is deleted after a day.</p>
             <a class="btn" href="/app/#demo">Try the demo</a>
@@ -304,7 +304,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" /><circle cx="17.5" cy="6.5" r="4.5" /><circle cx="6.5" cy="17.5" r="4.5" /><rect x="13" y="13" width="9" height="9" rx="1.5" /></svg>
             MaskMitra
           </a>
-          <p>An AI privacy gateway, built as a student project.</p>
+          <p>An AI privacy gateway for India.</p>
         </div>
         <div class="foot__links">
           <nav aria-labelledby="foot-product">

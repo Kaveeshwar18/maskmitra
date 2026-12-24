@@ -1,9 +1,9 @@
 /* Hallmark · shape: The Line (one middle line from the first screen to the footer) · genre: modern-minimal · theme: brand · redesign: full · job: try
  * paper: #eef0f3 · accent: #1f2de6 · display: Funnel Display · body: Funnel Sans · hero: Counter · nav: logo on the left edge, links from the middle line · footer: a mast split by the line, links under it · imagery: screenshots 2 (the real app) · signature: a message with a line you drag, values on your side turn into labels on the AI's
  * axes: light/grotesk-sans/chromatic-blue · posture: committed (cobalt is the AI's side) · surface: absolute · contrast: pass · fold: pass · v2.0.0
- * hero-review: in-thread · 2 findings · 2 resolved (values cut by the line, phone version) · finish-review: in-thread · 1 finding · 1 resolved (one fact said twice) · gap: none */
+ * hero-review: in-thread · 3 findings · 3 resolved (values cut by the line, phone version, letters cut where the line rests) · finish-review: in-thread · 1 finding · 1 resolved (one fact said twice) · gap: none */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, many parts share the middle line, so every edge is measured by a script on 20 window sizes */
-/* Hallmark · waive 72 · a value and its label sit in a marker inside a sentence of 49px · wider padding would tear the sentence apart */
+/* Hallmark · waive 72 · a value and its label sit in a marker inside a sentence of 42px · wider padding would tear the sentence apart */
 /* Hallmark · waive 26b · no disabled control, no aria-disabled anywhere · Drag, Letter, Hinglish, Password and Menu always work, so none is ever switched off */
 /* Hallmark · dismissed 23 · the blue side is a declared field: cobalt always means the AI's side, on this page and in the app */
 /* Hallmark · dismissed 40 · the last band changes from white to blue in one hard step on the middle line, and every text stands wholly on one side of it */
@@ -84,8 +84,9 @@ html, body { overflow-x: clip; }
 html { caret-color: var(--color-accent); scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + var(--space-lg)); scrollbar-color: var(--color-muted) var(--color-paper); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-h1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.035em; }
-h2 { font-size: var(--text-section); line-height: 1.06; letter-spacing: -0.03em; }
+/* Big letters bring their own empty space at the left. Moved by it, they stand on the same edge as the small text. */
+h1 { margin-left: -0.02em; font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.035em; }
+h2 { margin-left: -0.05em; font-size: var(--text-section); line-height: 1.06; letter-spacing: -0.03em; }
 h3 { font-size: var(--text-title); line-height: 1.2; letter-spacing: -0.015em; }
 p, ul, dl, dd, figure { margin: 0; padding: 0; }
 p { max-width: 62ch; text-wrap: pretty; }
@@ -115,7 +116,7 @@ img, svg { display: block; }
 .bar { position: sticky; top: 0; z-index: 300; background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
 .bar__row { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-xl); height: var(--bar); }
 .name { display: inline-flex; align-items: center; justify-self: start; gap: var(--space-xs); min-height: 44px; color: inherit; font: 400 1.375rem/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
-.name svg { width: 22px; height: 22px; fill: var(--color-accent); }
+.name svg { margin-left: -2px; width: 22px; height: 22px; fill: var(--color-accent); }
 .bar__right { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-lg); }
 .bar__links a { display: flex; align-items: center; min-height: 44px; color: inherit; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .bar__links a:hover { color: var(--color-accent); }
@@ -143,43 +144,46 @@ img, svg { display: block; }
 @media (max-width: 30rem) { .bar .btn { display: none; } }
 
 /* ---------------------------------------------------------------- the first screen */
-.hero { display: grid; grid-template-rows: auto minmax(23rem, 1fr); gap: var(--space-xl); min-height: min(calc(100svh - var(--bar)), 60rem); padding-block: clamp(var(--space-lg), 5.5vh, var(--space-2xl)) clamp(var(--space-lg), 5vh, var(--space-2xl)); }
+.hero { display: grid; grid-template-rows: auto minmax(23rem, 1fr); gap: var(--space-xl); min-height: min(calc(100svh - var(--bar)), 52rem); padding-block: clamp(var(--space-lg), 5.5vh, var(--space-2xl)) clamp(var(--space-lg), 5vh, var(--space-2xl)); }
 .hero__head { align-items: last baseline; }
 .hero__say { display: grid; justify-items: start; gap: var(--space-lg); }
 
-/* One message, written twice in the same place: with the values on white, with the labels on blue. The blue copy is
-   cut at the line. A value and its label share a box of one size, so both copies break into the same lines. */
-.gate { position: relative; max-height: 40rem; container-type: inline-size; animation: arrive 1.5s var(--ease-in-out) 0.35s backwards; }
+/* One message on two sides of a line. It is written twice in the same place: with the values on white, with the labels
+   on blue. The blue copy is cut at the line. The text stands in two columns with the line between them, and start.js
+   lets the line rest only there or at one of the two ends. So it never rests on a letter. */
+.gate { position: relative; max-height: 30rem; container-type: inline-size; animation: arrive 1.5s var(--ease-in-out) 0.35s backwards; transition: --cut 0.45s var(--ease-out); }
+.gate--held { transition-duration: 60ms; }
 @keyframes arrive { from { --cut: 100%; } }
-.gate__sheet { position: relative; height: 100%; border-radius: var(--radius-sheet); overflow: clip; }
-.gate__side { display: grid; grid-template-rows: 44px minmax(0, 1fr) var(--foot, 44px); height: 100%; padding: var(--space-lg) var(--space-xl); }
+/* The longest line of a message is 14em long and a column 14.5em wide, so every line fits at every size. */
+.gate__sheet { --size: calc((100cqi - 2 * var(--space-xl) - var(--middle)) / 29); position: relative; height: 100%; border-radius: var(--radius-sheet); overflow: clip; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+/* The rows: name, two lines of text, room for the handle, buttons. */
+.gate__side, .gate__hold { display: grid; grid-template-rows: 44px calc(3.2 * var(--size)) minmax(44px, 1fr) 44px; gap: var(--space-xs); height: 100%; padding: var(--space-lg) var(--space-xl); }
 .gate__side--you { background: var(--color-sheet); }
 .gate__side--ai { position: absolute; inset: 0; background: var(--color-accent); color: var(--color-accent-ink); clip-path: inset(0 0 0 var(--cut)); }
 .gate__name { font: 400 1.25rem/44px var(--font-display); letter-spacing: -0.01em; }
-.gate__side--ai .gate__name { justify-self: end; }
-.gate__texts { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
-.say { grid-area: 1 / 1; max-width: none; font-size: 3.75cqi; line-height: 1.5; letter-spacing: -0.015em; text-wrap: wrap; visibility: hidden; }
-.say--code { font-family: var(--font-mono); font-size: 2.5cqi; line-height: 2; letter-spacing: -0.03em; }
-.swap { display: inline-grid; align-items: baseline; padding: 0 0.28em; border-radius: 0.22em; background: var(--k); color: var(--k-ink, var(--color-ink)); line-height: 1.24; white-space: nowrap; }
-.swap > * { grid-area: 1 / 1; }
-.swap > :last-child { justify-self: center; font-family: var(--font-mono); font-size: 0.88em; letter-spacing: -0.03em; }
-.say--code .swap > :last-child { font-size: 1em; }
-.gate__side--you .swap > :last-child, .gate__side--ai .swap > :first-child { visibility: hidden; }
-.gate__notes { grid-row: 3; display: grid; justify-items: end; align-items: start; }
+/* This name walks with the line. It stands above the right column, or above the left one when all is blue. */
+.gate__side--ai .gate__name { position: absolute; inset: var(--space-lg) 0 auto; max-width: none; padding-left: var(--space-xl); translate: max(0px, calc(var(--cut) - var(--space-xl) + var(--middle) / 2)); }
+.gate__texts { grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); }
+.say { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--middle); max-width: none; font-size: var(--size); line-height: 1.6; letter-spacing: -0.015em; text-wrap: wrap; visibility: hidden; }
+.say--code { font-family: var(--font-mono); font-size: calc(var(--size) * 0.77); line-height: 2.08; letter-spacing: -0.03em; }
+.say > span { margin-left: -0.05em; }
+.say--code > span { margin-left: -0.03em; }
+.say .tag { padding: 0 0.28em; border-radius: 0.22em; line-height: 1.25; }
+.gate__notes { grid-row: 4; display: grid; margin-left: calc(50% + var(--middle) / 2); }
 .gate__notes p { grid-area: 1 / 1; line-height: 44px; visibility: hidden; }
 .gate:has([value="bank"]:checked) [data-say="bank"],
 .gate:has([value="hinglish"]:checked) [data-say="hinglish"],
 .gate:has([value="password"]:checked) [data-say="password"] { visibility: visible; }
 
-/* The line you see, and the invisible slider above it that keyboards, fingers and mice can move. Its handle is 96px
-   wide, so the line stops 48px before each side. start.js uses the same numbers. */
+/* The line, and its handle. The handle is 96px wide and stays between the two edges of the text, also when the line has
+   gone to one end. Mice and fingers move them on the sheet, keyboards with the invisible slider. */
 .gate__line { position: absolute; inset: 0; translate: var(--cut); border-left: 2px solid var(--color-ink); margin-left: -1px; pointer-events: none; }
-.gate__grip { position: absolute; top: var(--space-lg); left: -1px; display: flex; align-items: center; gap: var(--space-xs); height: 44px; padding: 0 var(--space-md); translate: -50%; border-radius: 22px; background: var(--color-ink); color: var(--color-sheet); font-weight: 500; }
+.gate__hold { position: absolute; inset: 0; padding-inline: 0; translate: clamp(calc(var(--space-xl) + 48px), var(--cut), calc(100% - var(--space-xl) - 48px)); pointer-events: none; }
+.gate__grip { grid-row: 3; place-self: center start; display: flex; align-items: center; justify-content: center; gap: var(--space-xs); width: 96px; height: 44px; translate: -50%; border-radius: 22px; background: var(--color-ink); color: var(--color-sheet); font-weight: 500; }
 .gate__grip svg { width: 8px; height: 12px; fill: currentColor; }
-.gate__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: var(--radius-sheet); appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; }
-.gate__range::-webkit-slider-runnable-track { height: 100%; }
-.gate__range::-webkit-slider-thumb { appearance: none; width: 96px; height: 100%; }
-.gate__range::-moz-range-thumb { width: 96px; height: 100%; border: 0; opacity: 0; }
+.gate__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: var(--radius-sheet); appearance: none; background: none; pointer-events: none; }
+.gate__range::-webkit-slider-thumb { appearance: none; }
+.gate__range::-moz-range-thumb { opacity: 0; }
 
 .gate__pick { position: absolute; left: var(--space-xl); bottom: var(--space-lg); display: flex; gap: var(--space-xs); margin: 0; padding: 0; border: 0; }
 .gate__pick label { position: relative; display: flex; white-space: nowrap; align-items: center; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-control); background: var(--color-sheet); font-weight: 500; cursor: pointer; }
@@ -198,25 +202,26 @@ img, svg { display: block; }
 .k-address { --k: var(--color-address); }
 .k-gone { --k: var(--color-ink); --k-ink: var(--color-sheet); }
 
-@media (max-width: 60rem) { .hero { min-height: 0; } }
-/* A phone is too narrow for a line in the middle. There one side stands above the other, as in the app. */
-@media (max-width: 40rem) {
-  .hero { grid-template-rows: auto auto; }
+/* Narrow windows have no middle line. There one side stands above the other, as in the app. */
+@media (max-width: 60rem) {
+  .hero { grid-template-rows: auto auto; min-height: 0; }
   .gate { display: flex; flex-direction: column; max-height: none; border-radius: var(--radius-sheet); overflow: clip; animation: none; }
-  .gate__sheet { border-radius: 0; }
-  .gate__range, .gate__line, .say br.wide { display: none; }
-  .gate__pick { position: static; order: -1; flex-wrap: wrap; padding: 20px 20px var(--space-xs); background: var(--color-sheet); }
-  .gate__pick label { padding: 0 var(--space-sm); }
-  .gate__side { display: block; height: auto; padding: var(--space-xs) 20px var(--space-lg); }
+  .gate__sheet { border-radius: 0; cursor: auto; touch-action: auto; user-select: auto; }
+  .gate__range, .gate__line, .gate__hold, .say br.wide { display: none; }
+  .gate__pick { position: static; order: -1; flex-wrap: wrap; padding: var(--space-lg) var(--space-xl) var(--space-xs); background: var(--color-sheet); }
+  .gate__side { display: block; height: auto; padding: var(--space-xs) var(--space-xl) var(--space-lg); }
   .gate__side--ai { position: static; clip-path: none; padding-top: var(--space-md); }
-  .gate__side--ai .gate__name { justify-self: start; }
-  .gate__texts { align-items: start; }
-  .gate__notes { justify-items: start; margin-top: var(--space-md); }
+  .gate__side--ai .gate__name { position: static; padding: 0; translate: none; }
+  .gate__notes { margin: var(--space-md) 0 0; }
   .gate__notes p { line-height: 1.5; }
-  .gate__side--you .gate__notes { display: none; }
-  .gate__side--you .swap > :last-child, .gate__side--ai .swap > :first-child { display: none; }
-  .say { font-size: 1.375rem; line-height: 1.6; }
-  .say--code { font-size: clamp(0.8125rem, 4.1vw, 1.0625rem); line-height: 2; }
+  .say { display: block; font-size: clamp(1.375rem, 3.6vw, 2rem); }
+  .say > span { margin: 0; }
+  .say--code { font-size: clamp(0.8125rem, 4.1vw, 1.375rem); line-height: 2; }
+}
+@media (max-width: 40rem) {
+  .gate__pick { padding: 20px 20px var(--space-xs); }
+  .gate__pick label { padding: 0 var(--space-sm); }
+  .gate__side { padding-inline: 20px; }
 }
 
 /* ---------------------------------------------------------------- sections */
@@ -249,6 +254,7 @@ img, svg { display: block; }
 @keyframes fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 .tag { display: inline-block; padding: 0.1em 0.45em; border-radius: 0.3em; background: var(--k); color: var(--k-ink, var(--color-ink)); white-space: nowrap; }
+.tag .mono { line-height: 0; } /* so a label's box is exactly as tall as a value's */
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .sheet { padding: var(--space-xs) var(--space-xl); border-radius: var(--radius-sheet); background: var(--color-sheet); }
 .sheet__say { padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); font-size: 1.5rem; line-height: 1.5; }

@@ -1,6 +1,6 @@
 # MaskMitra: an AI privacy gateway
 
-**Try it on your own computer:** see [Run it yourself](#run-it-yourself). Please use made-up data only.
+**Try it on your own computer:** see [Run it yourself](#run-it-yourself).
 
 Ask an AI chatbot without giving yourself away. MaskMitra finds private data in your message, swaps
 it for labels, and lets the AI see only the labels. When the reply comes back, it puts your real
@@ -32,7 +32,7 @@ Open http://localhost:8088 and click **Try the demo**. The first start takes som
 downloads everything. Ctrl+C stops it, and your chats stay.
 
 - **An admin account**, for the dashboard: `docker compose exec app python create_admin.py`
-- **A real AI**: a fake one is built in, so you need no key. For real answers, set
+- **A real AI**: the built-in demo reply needs no key. For real answers, set
   `LLM_PROVIDER=groq` and your key from https://console.groq.com/keys in `.env`, then start again.
 - **On the internet**: see the [guide for Railway](docs/deploy-railway.md).
 
@@ -43,7 +43,7 @@ flowchart TD
     You(["You, in the browser"]) -->|message| App["Web app: login and limits"]
     App --> Detect["Detectors: 8 rules and a spaCy model"]
     Detect --> Mask["Masking: values become labels"]
-    Mask -->|labels only| AI(["AI: Groq, or a fake one"])
+    Mask -->|labels only| AI(["AI: Groq, or the demo reply"])
     AI -->|reply with labels| Restore["Restoring: labels become values"]
     Restore -->|reply with your values| You
     Mask -->|masked messages, encrypted values| DB[("PostgreSQL")]
@@ -70,7 +70,7 @@ flowchart TD
 | Email | `[EMAIL_1]` | Email addresses |
 | UPI ID | `[UPI_1]` | `name@bank`, told apart from email |
 | IFSC | `[IFSC_1]` | Bank branch codes |
-| Name, address | `[NAME_1]`, `[ADDRESS_1]` | Our own small spaCy model, trained on made-up sentences |
+| Name, address | `[NAME_1]`, `[ADDRESS_1]` | Our own small spaCy model, trained on generated sentences |
 | API key | `[REMOVED_API_KEY]` | Known formats, and random text near words like "key" or "token" |
 | Password | `[REMOVED_PASSWORD]` | By the words around it, such as "password is" or "password hai" |
 
@@ -78,7 +78,7 @@ Passwords and API keys are removed for good. They are never stored and never put
 
 ## How good is it?
 
-500 new, made-up messages in English and Hinglish, compared with Microsoft Presidio. The rules were
+500 new, synthetic messages in English and Hinglish, compared with Microsoft Presidio. The rules were
 written before the first run, and the detection was not changed afterwards.
 
 | | MaskMitra | Presidio, default | Presidio, Indian rules on |
@@ -106,17 +106,17 @@ It is strong on Aadhaar, PAN, UPI and IFSC, and weak on names: it finds 58% of t
 - The page shows AI replies as plain text, so a reply can never run code in it.
 - If you type a label such as `[PAN_1]` yourself, it is treated as plain text and never reveals a
   stored value.
-- Code, tests, demo and pictures use fake data only.
+- Code, tests, demo and pictures use synthetic data only.
 
 ![The dashboard for admins, with counts by type and by day](docs/dashboard.jpg)
 
-The numbers in this picture are made up, too.
+The numbers in this picture are sample data.
 
 ## Known limits
 
 - **No detector finds everything.** In 3 of 10 test messages with private data, some of it stayed
-  visible. A value that is missed reaches the AI and the database as typed, so use fake data only.
-- **Made-up test data is not the same as real messages.** Real ones can give other results.
+  visible. A value that is missed reaches the AI and the database as typed, so leave out what must never leak.
+- **The test messages are synthetic.** Real messages can give other results.
 - **Masking lowers the risk, but it does not by itself make a company legally compliant.**
 - Not in the list of types, so never hidden: bank accounts, card numbers, PINs and dates of birth.
 - Names and addresses in Hindi letters are not found.
@@ -155,7 +155,7 @@ backend/
   app/
     detection/     one small file per data type, and the name model
     masking/       labels, masking, restoring, and the vault
-    llm/           one socket for any AI, the fake AI, and Groq
+    llm/           one socket for any AI, the demo reply, and Groq
     api/           web addresses such as /api/chat
     core/          settings, limits, safe logging, encryption and logins
     db/            the tables, accounts, saved chats and the demo

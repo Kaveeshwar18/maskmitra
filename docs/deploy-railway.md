@@ -9,7 +9,7 @@ since 24 December. What nobody has tried yet is marked.
 - **Costs:** a new account gets $5 for 30 days, without a credit card. **Then the app stops.** To go on,
   choose the Free plan on Railway's Plans page and deploy again. It includes $5 of usage every month.
   Railway deletes the database 30 days after the trial ends, unless you have changed the plan.
-- **Do not let people enter real private data.** This is a student project. See "Known limits" in the
+- **Do not invite people to enter real private data.** No detector finds everything, see "Known limits" in the
   [README](../README.md).
 
 ## 1. Install the tool and sign in
@@ -106,7 +106,7 @@ Every email can have only one account, so do not use one that already has a norm
 ## 6. Use a real AI (optional)
 
 In **Variables**, set `LLM_PROVIDER` to `groq`, add `LLM_API_KEY` with a key from
-https://console.groq.com/keys, seal it, and deploy. Then send a message with made-up data.
+https://console.groq.com/keys, seal it, and deploy. Then send a message with example data.
 
 If the page says that the AI did not answer, look into the logs. "error 403" means that Groq blocks the
 network of the host. Everybody who uses your page shares the limits of your key.
