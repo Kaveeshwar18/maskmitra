@@ -10,7 +10,7 @@
 | 6 | Admin dashboard | Done, 22 December 2026 |
 | 7 | Name and address model | Done, 22 December 2026 |
 | 8 | Evaluation | Done, 23 December 2026, except for scoring the AI's answers |
-| 9 | Finish and publish | Done, 23 December 2026. Online at https://maskmitra-production.up.railway.app |
+| 9 | Finish and publish | Done, 23 December 2026. It was online for a day and now runs on localhost only |
 
 ## How to run it
 
@@ -300,8 +300,8 @@ All commands run from the `ml` folder.
 
 ### Known limits
 
-- **Railway's trial ends about 22 January 2027, and then the site stops.** Before that, choose the Free plan
-  and deploy again, see docs/deploy-railway.md.
+- **The app is not on the internet.** It was taken offline on 24 December 2026, see docs/deploy-railway.md for
+  the way back. Railway's trial ends about 22 January 2027. After that, it needs the Free plan first.
 - All limits, such as 20 messages a minute, are counted in the memory of one running app. A restart
   resets them, and a second copy of the app would count for itself.
 - One name model for everybody means that long messages wait for each other. 40 at once took 4 seconds

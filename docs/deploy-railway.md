@@ -1,8 +1,8 @@
 # Put MaskMitra on the internet with Railway
 
 [Railway](https://railway.com) runs the app and its database, and gives you an address with HTTPS. These
-steps put https://maskmitra-production.up.railway.app online on 23 December 2026. What nobody has tried
-yet is marked.
+steps put https://maskmitra-production.up.railway.app online on 23 December 2026. It has been offline
+since 24 December. What nobody has tried yet is marked.
 
 **Good to know first**
 
@@ -119,6 +119,17 @@ network of the host. Everybody who uses your page shares the limits of your key.
 | The first page takes about 20 seconds | The app was asleep and is waking up. Railway says that it can also answer "502" once |
 | Everybody is logged out | `ENCRYPTION_KEY` was changed. Old chats cannot be read with a new key |
 | It never sleeps | Check that Serverless is on. An open page does not keep it awake, a monitoring service does |
+
+## Take it offline for a while
+
+This stops only the app. The database, the settings and the address stay:
+
+```bash
+railway down --service maskmitra
+```
+
+`railway redeploy --from-source` from step 3 should put it online again. Nobody has tried that from the offline
+state yet.
 
 ## Remove it again
 

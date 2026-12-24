@@ -1,7 +1,6 @@
 # MaskMitra: an AI privacy gateway
 
-**Try it: https://maskmitra-production.up.railway.app** (click **Try the demo**, no account needed). It runs with a
-built-in fake AI. Please use made-up data only.
+**Try it on your own computer:** see [Run it yourself](#run-it-yourself). Please use made-up data only.
 
 Ask an AI chatbot without giving yourself away. MaskMitra finds private data in your message, swaps
 it for labels, and lets the AI see only the labels. When the reply comes back, it puts your real
