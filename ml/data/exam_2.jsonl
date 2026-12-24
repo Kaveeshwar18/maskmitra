@@ -1,0 +1,290 @@
+{"id": 1, "language": "english", "style": "normal", "checked": false, "message": "Suggest a reply to my aunt [NAME Vimala], she asks about marriage every single day."}
+{"id": 2, "language": "english", "style": "normal", "checked": false, "message": "I borrowed a book from [NAME Leela] and lost it. How should I tell her?"}
+{"id": 3, "language": "hinglish", "style": "normal", "checked": false, "message": "mere papa [NAME Ramkishore Yadav] ka pension atak gaya hai, bank ko chitthi likho"}
+{"id": 4, "language": "english", "style": "normal", "checked": false, "message": "Police complaint: my scooter was stolen, I am [NAME Jagjit Bedi], phone [PHONE +91 98141 55027]."}
+{"id": 5, "language": "english", "style": "normal", "checked": false, "message": "Why did the Mughal Empire decline? Keep it under 100 words."}
+{"id": 6, "language": "english", "style": "normal", "checked": false, "message": "How old is the [PLACE Brihadeeswarar Temple]?"}
+{"id": 7, "language": "english", "style": "normal", "checked": false, "message": "Make a seating plan for ten people. [NAME Irfan] and [NAME Suresh] must not sit together."}
+{"id": 8, "language": "english", "style": "normal", "checked": false, "message": "Can I claim HRA and a home loan together?"}
+{"id": 9, "language": "english", "style": "normal", "checked": false, "message": "Give me a Python function that returns the second largest number in a list."}
+{"id": 10, "language": "hinglish", "style": "normal", "checked": false, "message": "boss [NAME Venkatesh] sir ko resign mail, last day 31 March"}
+{"id": 11, "language": "english", "style": "normal", "checked": false, "message": "Shorten: \"As discussed with Mr [NAME Wadhwa] over the phone, the goods will reach by Friday.\""}
+{"id": 12, "language": "english", "style": "normal", "checked": false, "message": "Meeting invite for [NAME Sarah Khan], [NAME Ganesh Pillai] and me about the audit."}
+{"id": 13, "language": "english", "style": "misspelled", "checked": false, "message": "my adress is [ADDRESS 45 Gandhi Colony, Ambala Cantt] and the parcle never arived, writ a complant"}
+{"id": 14, "language": "hinglish", "style": "normal", "checked": false, "message": "mausa ji ka naam [NAME Brijmohan], unki 25vi saalgirah pe kavita"}
+{"id": 15, "language": "english", "style": "odd spacing", "checked": false, "message": "pan-[PAN CDEPT7743J]/mobile-[PHONE 9051127864]/format this for a form"}
+{"id": 16, "language": "hinglish", "style": "normal", "checked": false, "message": "office me [NAME Tripathi] ji se chhutti kaise maangu, subah mood kharab rehta hai unka"}
+{"id": 17, "language": "english", "style": "normal", "checked": false, "message": "What is wrong here? client = OpenAI(api_key=\"[API_KEY sk-proj-B2a5Mv5ClxTDd0cuvmdz~~przz0ppkjSp5tDPr_L_cgA6mpU6K]\")"}
+{"id": 18, "language": "english", "style": "normal", "checked": false, "message": "I need a short bio. [NAME Tanmay Joglekar], civil engineer, likes trekking, plays the tabla."}
+{"id": 19, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Shabnam] aapa ne biryani ki recipe maangi hai, short me likh do"}
+{"id": 20, "language": "hinglish", "style": "normal", "checked": false, "message": "dadaji [NAME Harbans Lal] ki barsi ka message, sadgi se"}
+{"id": 21, "language": "english", "style": "normal", "checked": false, "message": "Convert 3.5 acres to square feet."}
+{"id": 22, "language": "english", "style": "normal", "checked": false, "message": "Shorter please, and end with a question."}
+{"id": 23, "language": "hinglish", "style": "normal", "checked": false, "message": "wifi ka password [PASSWORD ghar@pe5G] hai, mehmaano ke liye ek mazedaar note likho"}
+{"id": 24, "language": "hinglish", "style": "normal", "checked": false, "message": "college friend [NAME Swati] se 10 saal baad mil raha hu, baat kaise shuru karu"}
+{"id": 25, "language": "english", "style": "normal", "checked": false, "message": "Who should sign the affidavit, me or my partner [NAME Jignesh Bhai Patel]?"}
+{"id": 26, "language": "hinglish", "style": "normal", "checked": false, "message": "doctor [NAME Naidu] se appointment ka message, daant me dard hai"}
+{"id": 27, "language": "hinglish", "style": "normal", "checked": false, "message": "HR se [NAME Komal] ka call aaya tha, salary negotiate kaise karu"}
+{"id": 28, "language": "english", "style": "normal", "checked": false, "message": "Answer this ticket: \"[NAME Olivia Pereira] here, I was charged twice for order 88213.\""}
+{"id": 29, "language": "english", "style": "normal", "checked": false, "message": "Please draft a no objection letter, tenant [NAME Shyamal Ghoshal], flat [ADDRESS 5A, Lake Terrace, Kolkata 700029]."}
+{"id": 30, "language": "hinglish", "style": "normal", "checked": false, "message": "ye message theek karo: \"[NAME Arbaaz] tu kal aaja, kaam bahut pada hai\""}
+{"id": 31, "language": "english", "style": "normal", "checked": false, "message": "How much water does a tulsi plant need in summer?"}
+{"id": 32, "language": "english", "style": "normal", "checked": false, "message": "Translate to Tamil: \"[NAME Kavitha], please collect the keys from the watchman.\""}
+{"id": 33, "language": "english", "style": "normal", "checked": false, "message": "Interview questions for a driver. The candidate is [NAME Yunus], 15 years of experience."}
+{"id": 34, "language": "english", "style": "odd spacing", "checked": false, "message": "my   email   is [EMAIL nitin.k@example.com]   ,   why   no   reply   ?"}
+{"id": 35, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Kajal] ne block kar diya, ab maafi kaise maangu"}
+{"id": 36, "language": "english", "style": "normal", "checked": false, "message": "Now translate it into Marathi and keep the tone light."}
+{"id": 37, "language": "english", "style": "normal", "checked": false, "message": "Compare these two candidates: [NAME Shreya Ghosh] has five years in sales, [NAME Naveen] has three but speaks Telugu."}
+{"id": 38, "language": "hinglish", "style": "normal", "checked": false, "message": "kya roz dahi khana sahi hai?"}
+{"id": 39, "language": "hinglish", "style": "normal", "checked": false, "message": "meri behen [NAME Nandita] ko interview me kya pehenna chahiye?"}
+{"id": 40, "language": "english", "style": "normal", "checked": false, "message": "My two numbers are [PHONE 9903318420] and [PHONE 98315 07764]. Write a signature with both."}
+{"id": 41, "language": "hinglish", "style": "normal", "checked": false, "message": "school ki madam [NAME D'Souza] ko thank you note likhna hai english me"}
+{"id": 42, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Munna] bhaiya se 5000 udhaar liye the, kaise bolu ki agle mahine dunga"}
+{"id": 43, "language": "hinglish", "style": "odd spacing", "checked": false, "message": "aadhaar    no   [AADHAAR 9999-0933-5214]    ,   pan   [PAN GQRPB1965K]   ,   dono   sahi   format   me   hai   kya"}
+{"id": 44, "language": "hinglish", "style": "normal", "checked": false, "message": "ghazal aur nazm me kya farak hai"}
+{"id": 45, "language": "english", "style": "normal", "checked": false, "message": "Review my settings: DB_HOST=10.0.0.5 DB_USER=report DB_PASS=[PASSWORD t4Bl3au!Refresh]"}
+{"id": 46, "language": "english", "style": "normal", "checked": false, "message": "Write a reference for our cook [NAME Selvi], who has worked with us for eleven years."}
+{"id": 47, "language": "hinglish", "style": "misspelled", "checked": false, "message": "[NAME Pinky] ko bolo ki ham nhi aa payenge, achcha sa msg lkh do"}
+{"id": 48, "language": "english", "style": "odd spacing", "checked": false, "message": "aadhaar:[AADHAAR 999945992879]name:[NAME Lata Bisht]write a request for a duplicate card"}
+{"id": 49, "language": "english", "style": "normal", "checked": false, "message": "Make this a poem: [NAME Ishaan] lost his first tooth today and hid it in a matchbox."}
+{"id": 50, "language": "english", "style": "misspelled", "checked": false, "message": "wat is the capitl of [PLACE Meghalaya]"}
+{"id": 51, "language": "hinglish", "style": "normal", "checked": false, "message": "mera pan [PAN DHTPS4406M] kho gaya, naya kaise banega?"}
+{"id": 52, "language": "english", "style": "normal", "checked": false, "message": "Reply to this review: \"Worst service, ask for [NAME Manohar], he was rude.\" We want to stay friendly."}
+{"id": 53, "language": "english", "style": "normal", "checked": false, "message": "Draft a cheque bounce notice to [NAME Harpreet Singh Gill], [ADDRESS Shop No 14, Sector 22 Market, Chandigarh]. The amount is 48,000."}
+{"id": 54, "language": "english", "style": "normal", "checked": false, "message": "Which documents does my brother [NAME Gaurav Thapliyal] need for a [PLACE Schengen] visa?"}
+{"id": 55, "language": "hinglish", "style": "odd spacing", "checked": false, "message": "pata:[ADDRESS 61,Subhash Ward,Katni] ,isko english me likho"}
+{"id": 56, "language": "hinglish", "style": "normal", "checked": false, "message": "ye invoice [NAME Rameshwar Lohar] ko bhejna hai, email me kya likhu"}
+{"id": 57, "language": "hinglish", "style": "normal", "checked": false, "message": "sapne me saanp dikhna shubh hai ya ashubh?"}
+{"id": 58, "language": "english", "style": "normal", "checked": false, "message": "Write a product complaint, bought by [NAME Umesh Gowda], fridge makes noise, warranty until June."}
+{"id": 59, "language": "english", "style": "normal", "checked": false, "message": "How far is [ADDRESS Plot 23, Jubilee Enclave, Hyderabad] from the airport by cab?"}
+{"id": 60, "language": "hinglish", "style": "odd spacing", "checked": false, "message": "[PHONE 88 00 47 61 29]  pe  call  nahi  lag  raha ,  kya  karu"}
+{"id": 61, "language": "hinglish", "style": "normal", "checked": false, "message": "driver ka naam [NAME Ramzan] hai, uski salary slip ka format do"}
+{"id": 62, "language": "hinglish", "style": "normal", "checked": false, "message": "10th ke baad science lu ya commerce?"}
+{"id": 63, "language": "english", "style": "normal", "checked": false, "message": "Rewrite as bullet points: patient [NAME Gurmeet Kaur], 54, sugar high since March, allergic to sulfa drugs."}
+{"id": 64, "language": "hinglish", "style": "normal", "checked": false, "message": "mail id [EMAIL dubey.travels@example.com] pe confirmation nahi aaya, airline ko complaint likho"}
+{"id": 65, "language": "english", "style": "misspelled", "checked": false, "message": "tel [NAME Firoz] that the meting is cancled"}
+{"id": 66, "language": "english", "style": "odd spacing", "checked": false, "message": "NAME:[NAME Rajiv Nambisan]\nCITY:[PLACE Mysuru]\nREQUEST:new passbook"}
+{"id": 67, "language": "english", "style": "normal", "checked": false, "message": "Write an out of office reply that points people to [EMAIL accounts@example.org] until 14 January."}
+{"id": 68, "language": "english", "style": "normal", "checked": false, "message": "How do I say \"the food was delicious\" in Bengali?"}
+{"id": 69, "language": "english", "style": "normal", "checked": false, "message": "A collect request came from [UPI 7019442586@paytm]. Is it a scam?"}
+{"id": 70, "language": "english", "style": "normal", "checked": false, "message": "Who has won more Grand Slam titles, Federer or Nadal?"}
+{"id": 71, "language": "english", "style": "normal", "checked": false, "message": "Write a farewell message for [NAME Priya], who is leaving our team after four years."}
+{"id": 72, "language": "hinglish", "style": "odd spacing", "checked": false, "message": "naam  :  [NAME Farida Bano]   umar : 43   gaon : [PLACE Barwani]   ration card ka form"}
+{"id": 73, "language": "hinglish", "style": "normal", "checked": false, "message": "IFSC [IFSC BARB0VJNAGA] kis branch ka hai?"}
+{"id": 74, "language": "english", "style": "normal", "checked": false, "message": "Payment details for a client abroad: account [OTHER 50200041877123], IFSC [IFSC HDFC0001742], beneficiary [NAME Cauvery Muthanna]. Put them in a neat paragraph."}
+{"id": 75, "language": "hinglish", "style": "normal", "checked": false, "message": "[EMAIL farhana.tailors@example.org] ye mail professional lagta hai kya?"}
+{"id": 76, "language": "english", "style": "odd spacing", "checked": false, "message": "TO:[NAME GEETHA KRISHNAMURTHY]\nFROM:[NAME ANIRUDH]\nSUBJECT:SITE VISIT"}
+{"id": 77, "language": "english", "style": "normal", "checked": false, "message": "Email to the client [NAME Andrew Thompson]: the site visit moves from Tuesday to Thursday."}
+{"id": 78, "language": "hinglish", "style": "normal", "checked": false, "message": "gst number galat hai bill me, vendor [NAME Chaurasia] ji ko mail likho"}
+{"id": 79, "language": "hinglish", "style": "normal", "checked": false, "message": "client [NAME Oberoi] sahab ka payment 3 mahine se pending hai, reminder likho"}
+{"id": 80, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Simran] ki mehndi me kaunsa gaana bajau?"}
+{"id": 81, "language": "english", "style": "normal", "checked": false, "message": "Write a caption: me and [NAME Tushar] at the top of the hill, soaked in rain."}
+{"id": 82, "language": "hinglish", "style": "normal", "checked": false, "message": "bade bhai [NAME Santosh] ki job chali gayi, usko himmat dene wala message"}
+{"id": 83, "language": "english", "style": "normal", "checked": false, "message": "My bank merged and [IFSC CORP0000651] no longer works. How do I find the new code?"}
+{"id": 84, "language": "english", "style": "normal", "checked": false, "message": "What is a good nickname for a boy called [NAME Devansh]?"}
+{"id": 85, "language": "hinglish", "style": "normal", "checked": false, "message": "mobile ki battery jaldi khatam hoti hai, kya karu"}
+{"id": 86, "language": "english", "style": "normal", "checked": false, "message": "Write a limerick about a lazy cat and a ceiling fan."}
+{"id": 87, "language": "english", "style": "normal", "checked": false, "message": "Is [EMAIL hr_dept@example.com] or [EMAIL hr.dept@example.com] the better style for a company address?"}
+{"id": 88, "language": "english", "style": "normal", "checked": false, "message": "mysql -u admin -p[PASSWORD Qwerty#5566] shop_db gives access denied, why?"}
+{"id": 89, "language": "english", "style": "normal", "checked": false, "message": "The new laptop login is admin and the password is [PASSWORD blue.Tiger.09], write setup steps for my dad."}
+{"id": 90, "language": "english", "style": "normal", "checked": false, "message": "Give feedback on my intern [NAME Pranjal Deka]: quick learner, late every day, good with clients."}
+{"id": 91, "language": "english", "style": "normal", "checked": false, "message": "My code prints None instead of the total. What did I forget?"}
+{"id": 92, "language": "english", "style": "normal", "checked": false, "message": "Which branch does [IFSC KKBK0000958] belong to?"}
+{"id": 93, "language": "hinglish", "style": "normal", "checked": false, "message": "[PLACE Manali] december me jaana theek rahega kya?"}
+{"id": 94, "language": "english", "style": "normal", "checked": false, "message": "Sort by surname: [NAME Amruta Khandekar], [NAME Joseph Mathai], [NAME Bina Agarwala], [NAME Wasim Akhtar]"}
+{"id": 95, "language": "english", "style": "normal", "checked": false, "message": "Add a stronger opening line and remove the last paragraph."}
+{"id": 96, "language": "english", "style": "normal", "checked": false, "message": "Draft rules for a quiet hour in a hostel."}
+{"id": 97, "language": "hinglish", "style": "misspelled", "checked": false, "message": "ghr ka pta [ADDRESS 12 Tilak Marg, Ratlam] h, letr me sahi se likh do"}
+{"id": 98, "language": "hinglish", "style": "normal", "checked": false, "message": "society group me likhna hai ki flat [ADDRESS 302, Tower C, Green Valley, Ghaziabad] ke saamne gaadi na lagaye"}
+{"id": 99, "language": "english", "style": "normal", "checked": false, "message": "Two lines for the trophy: Best Goalkeeper 2026, [NAME Lalrinmawia Ralte]."}
+{"id": 100, "language": "english", "style": "normal", "checked": false, "message": "Proofread this: \"Dear Ms [NAME Fernandes], I regret to inform you that the position has been filled.\""}
+{"id": 101, "language": "english", "style": "normal", "checked": false, "message": "Join these into one sentence: Contact [NAME Elizabeth Varghese]. Her email is [EMAIL elizabeth.v@example.net]. She works in [PLACE Kochi]."}
+{"id": 102, "language": "english", "style": "normal", "checked": false, "message": "Reminder to [NAME Chetan Bhagwat]: the library books were due on 3 January."}
+{"id": 103, "language": "english", "style": "normal", "checked": false, "message": "Why is this JSON invalid? {\"customer\": \"[NAME Vaidehi Phatak]\", \"mobile\": \"[PHONE 9881203346]\",}"}
+{"id": 104, "language": "english", "style": "normal", "checked": false, "message": "What does the fifth letter of a PAN stand for? Mine is [PAN BVQPS6127L]."}
+{"id": 105, "language": "hinglish", "style": "normal", "checked": false, "message": "isse english me likho: kal se dukaan subah 9 baje khulegi"}
+{"id": 106, "language": "english", "style": "odd spacing", "checked": false, "message": "call me-[PHONE 6299-417-085]-after 6"}
+{"id": 107, "language": "hinglish", "style": "normal", "checked": false, "message": "[UPI tiffin.wali@okaxis] pe monthly payment ka reminder likho, 2800 rupaye"}
+{"id": 108, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Farhan] ke startup ke liye naam suggest karo, wo chai bechta hai"}
+{"id": 109, "language": "hinglish", "style": "misspelled", "checked": false, "message": "pese [UPI golu.77@okaxis] pe bhj diye, screnshot nhi aaya"}
+{"id": 110, "language": "english", "style": "normal", "checked": false, "message": "Somebody sent money to [UPI rakshit.n@okicici] by mistake. How can they get it back?"}
+{"id": 111, "language": "english", "style": "normal", "checked": false, "message": "Is it bad that I committed [API_KEY hf_FXfAVKBukQVUnkt~~VxyGlfAtOAIVJmMhOQh] to a public repo last night?"}
+{"id": 112, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Hardik] aur [NAME Krupa] ka joint account khulwana hai, kaunse kagaz lagenge"}
+{"id": 113, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Vicky] ke liye ek roast script likho, farewell party hai, zyada bura mat likhna"}
+{"id": 114, "language": "hinglish", "style": "normal", "checked": false, "message": "mera number [PHONE 7607218845] DND me dalna hai kaise karu"}
+{"id": 115, "language": "english", "style": "normal", "checked": false, "message": "Leave note: [NAME Diya] of class 4 has fever and will be absent for two days."}
+{"id": 116, "language": "english", "style": "normal", "checked": false, "message": "List of winners: 1. [NAME Hrithik Naik] 2. [NAME Samaira] 3. [NAME Om Tiwari]. Write a post for the school page."}
+{"id": 117, "language": "hinglish", "style": "odd spacing", "checked": false, "message": "[NAME Bablu]\nkal\naana\nmat\nisko ek line me likho"}
+{"id": 118, "language": "hinglish", "style": "normal", "checked": false, "message": "landlord ka UPI [UPI 9890112764@axl] hai, rent bhejne ke baad kya message likhu"}
+{"id": 119, "language": "english", "style": "normal", "checked": false, "message": "Our volunteer list: [NAME Sanya], [NAME Kritika], [NAME Abhinav], [NAME Theresa]. Make a duty chart for three days."}
+{"id": 120, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Aman] aur main dukaan khol rahe hai, partnership deed me kya likhna hota hai"}
+{"id": 121, "language": "hinglish", "style": "normal", "checked": false, "message": "gas connection transfer karna hai, purana pata [ADDRESS 17/3 Nai Basti, Kanpur], naya [ADDRESS C-45 Shyam Vihar, Lucknow]"}
+{"id": 122, "language": "english", "style": "normal", "checked": false, "message": "git push wants a token. I used [API_KEY ghp_ZNohpxuT0Fz6Wtw1~~e5NUY27ZCNJGC0Prlxyf] and it answers 403."}
+{"id": 123, "language": "hinglish", "style": "normal", "checked": false, "message": "nani ka naam [NAME Savitri Devi], umar 78, unke liye health insurance batao"}
+{"id": 124, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Poonam] bhabhi ko karva chauth ki badhai"}
+{"id": 125, "language": "english", "style": "normal", "checked": false, "message": "Vendor PAN [PAN AAECR5047K] is a company, right? How can one tell?"}
+{"id": 126, "language": "hinglish", "style": "normal", "checked": false, "message": "bhai [NAME Sohail] ko party me bulana hai, [PHONE 9319044872] pe bhejne ke liye invite bana do"}
+{"id": 127, "language": "english", "style": "normal", "checked": false, "message": "Here is my .env, what is missing?\nSTRIPE_KEY=[API_KEY sk_test_LEZInWyz~~YM5yljDz11pxWL1s]\nPORT=8080"}
+{"id": 128, "language": "english", "style": "normal", "checked": false, "message": "How do I politely remind Professor [NAME Bhattacharya] about my recommendation letter?"}
+{"id": 129, "language": "english", "style": "normal", "checked": false, "message": "Term plan or endowment policy, what suits a family with one income?"}
+{"id": 130, "language": "hinglish", "style": "normal", "checked": false, "message": "beta [NAME Aarush] padhai nahi karta, kaise samjhaun?"}
+{"id": 131, "language": "hinglish", "style": "normal", "checked": false, "message": "ye code kyu nahi chal raha: requests.get(url, headers={\"X-API-Key\": \"[API_KEY ec5fd4e252e557b3~~9ad88602cdb6c089]\"})"}
+{"id": 132, "language": "hinglish", "style": "odd spacing", "checked": false, "message": "upi id-[UPI meena_stores@okhdfcbank]-isko board pe kaise likhu"}
+{"id": 133, "language": "english", "style": "normal", "checked": false, "message": "What is the format of an Aadhaar number? I have [AADHAAR 9999-6250-7255] on the card."}
+{"id": 134, "language": "english", "style": "normal", "checked": false, "message": "My login mail is [EMAIL s.raghavan1981@example.com] and the OTP never arrives. Write to the support team."}
+{"id": 135, "language": "english", "style": "normal", "checked": false, "message": "Suggest a three day plan for [PLACE Hampi] in November."}
+{"id": 136, "language": "english", "style": "normal", "checked": false, "message": "Poster text: donate for the flood victims, UPI [UPI helpinghands@sbi], every rupee counts."}
+{"id": 137, "language": "hinglish", "style": "normal", "checked": false, "message": "aadhaar [AADHAAR 9999 8163 4292] me janm tithi galat hai, sudharne ka tarika batao"}
+{"id": 138, "language": "english", "style": "normal", "checked": false, "message": "Create a stronger version of my password [PASSWORD Ludhiana@1984]."}
+{"id": 139, "language": "english", "style": "normal", "checked": false, "message": "Give three reasons to learn the violin as an adult."}
+{"id": 140, "language": "english", "style": "normal", "checked": false, "message": "Write a condolence message to the family of [NAME Abdul Kareem]."}
+{"id": 141, "language": "hinglish", "style": "misspelled", "checked": false, "message": "shadi k liye hall bok krna h, msg likho [NAME Omprakash] ji ko"}
+{"id": 142, "language": "english", "style": "normal", "checked": false, "message": "Truecaller shows [PHONE +91-7788016642] as spam, it is my own number. Whom do I write to?"}
+{"id": 143, "language": "english", "style": "normal", "checked": false, "message": "Form 16 shows [PAN AFZPK7719Q] instead of [PAN AFZPK7791Q]. Draft a mail to HR."}
+{"id": 144, "language": "english", "style": "normal", "checked": false, "message": "Fill the RTGS form: IFSC [IFSC ICIC0002217], account [OTHER 221701509934], name [NAME Hemlata Joshi]."}
+{"id": 145, "language": "hinglish", "style": "normal", "checked": false, "message": "excel me percentage kaise nikalte hai"}
+{"id": 146, "language": "english", "style": "normal", "checked": false, "message": "Invitation text: [NAME Ananya] turns six on Sunday, party at [ADDRESS Flat 7B, Silver Springs, Kharadi, Pune 411014] from 4 pm."}
+{"id": 147, "language": "english", "style": "normal", "checked": false, "message": "Is Monday a bank holiday in [PLACE Karnataka]?"}
+{"id": 148, "language": "hinglish", "style": "normal", "checked": false, "message": "jio number [PHONE 70032 91186] port karna hai airtel me, sms kya bheju"}
+{"id": 149, "language": "hinglish", "style": "normal", "checked": false, "message": "dost [NAME Gurpreet] ne paise wapas nahi kiye, thoda strict message chahiye"}
+{"id": 150, "language": "english", "style": "normal", "checked": false, "message": "Convert to a table: [NAME Bhavesh Solanki], [AADHAAR 999950388963], [PHONE 9727031845]; [NAME Hetal Solanki], [AADHAAR 999905934252], [PHONE 9427118306]"}
+{"id": 151, "language": "english", "style": "normal", "checked": false, "message": "The courier left it with a neighbour. Write to their support, the parcel was for [NAME Revathi], phone [PHONE 99620 18843]."}
+{"id": 152, "language": "english", "style": "normal", "checked": false, "message": "Write a break-up text to [NAME Aryan] that is kind but clear."}
+{"id": 153, "language": "english", "style": "normal", "checked": false, "message": "Do I need to surrender one of my PAN cards? I have [PAN AGHPV1503E] and [PAN BNSPV4471T]."}
+{"id": 154, "language": "hinglish", "style": "normal", "checked": false, "message": "net banking ka password [PASSWORD Mahakaal@108] bhool jaata hu, yaad rakhne ka tarika"}
+{"id": 155, "language": "english", "style": "normal", "checked": false, "message": "Compare the Swift and the Baleno for city driving."}
+{"id": 156, "language": "english", "style": "normal", "checked": false, "message": "Can I nominate my niece [NAME Gayathri Iyengar] for my mutual fund if she is a minor?"}
+{"id": 157, "language": "english", "style": "normal", "checked": false, "message": "Explain the Doppler effect with a train."}
+{"id": 158, "language": "english", "style": "normal", "checked": false, "message": "Write a tagline for a shop that sells handmade candles."}
+{"id": 159, "language": "english", "style": "normal", "checked": false, "message": "This fails with 401: curl -H \"Authorization: Bearer [API_KEY sk-proj-HpkHlTSzQ6gQ95sW5Q9p~~-Ng4CLibdrnOJtYSD77X40UeJgLY]\" https://api.example.com/v1/models"}
+{"id": 160, "language": "hinglish", "style": "normal", "checked": false, "message": "mera beta [NAME Lakshya] 3 saal ka hai, uske liye kahani sunao jisme uska naam ho"}
+{"id": 161, "language": "hinglish", "style": "normal", "checked": false, "message": "tez bukhar me kya khana chahiye"}
+{"id": 162, "language": "english", "style": "misspelled", "checked": false, "message": "thnk u note for [NAME Jacob], he fixd my cycel for fre"}
+{"id": 163, "language": "english", "style": "normal", "checked": false, "message": "Can you make this sound less angry? \"[NAME Karthik], you promised the tiles by Monday and nobody has come.\""}
+{"id": 164, "language": "english", "style": "normal", "checked": false, "message": "Rent agreement clause for [ADDRESS House 88, Lane 5, Rajpur Road, Dehradun], eleven months, two months notice."}
+{"id": 165, "language": "english", "style": "normal", "checked": false, "message": "Mask everything but the last four digits: [AADHAAR 9999 4505 5459]"}
+{"id": 166, "language": "english", "style": "odd spacing", "checked": false, "message": "What   is   the   boiling   point   of   milk   ?"}
+{"id": 167, "language": "english", "style": "normal", "checked": false, "message": "Make a packing list for the [PLACE Hemkund Sahib] trek."}
+{"id": 168, "language": "english", "style": "normal", "checked": false, "message": "Summarise the complaint: customer [NAME Zainab Khatoon] says the mixer stopped after two days and wants her money back."}
+{"id": 169, "language": "hinglish", "style": "normal", "checked": false, "message": "cousin [NAME Zoya] ke nikah ke liye shayari"}
+{"id": 170, "language": "english", "style": "normal", "checked": false, "message": "The wifi password at our homestay is [PASSWORD mango-tree-77]. Write a cute sign for it."}
+{"id": 171, "language": "english", "style": "odd spacing", "checked": false, "message": "[NAME S . Parthasarathy]   retired   teacher   needs   a   pension   letter"}
+{"id": 172, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Rekha] chachi ke haath ka achaar famous hai, uske liye ek label ka text do"}
+{"id": 173, "language": "english", "style": "misspelled", "checked": false, "message": "adhar no [AADHAAR 9999 7821 3479] is not geting linked, wat to do"}
+{"id": 174, "language": "hinglish", "style": "normal", "checked": false, "message": "diwali ke liye rangoli ke ideas do"}
+{"id": 175, "language": "english", "style": "normal", "checked": false, "message": "\"Dear [NAME Meenakshi], hope you are well.\" Continue this letter, I want to ask about her father's health."}
+{"id": 176, "language": "english", "style": "normal", "checked": false, "message": "My flatmate [NAME Joel] never cleans. Write a funny note for the fridge."}
+{"id": 177, "language": "english", "style": "normal", "checked": false, "message": "Tell [NAME Alok], [NAME Rubina] and [NAME George] that lunch is at 1:30 instead of 1."}
+{"id": 178, "language": "english", "style": "normal", "checked": false, "message": "Is [NAME Bharathi] a girl's name or a boy's name in Tamil?"}
+{"id": 179, "language": "english", "style": "normal", "checked": false, "message": "Why does my regex not match [EMAIL tara-dsouza@example.com]?"}
+{"id": 180, "language": "english", "style": "normal", "checked": false, "message": "My passport says [NAME Mohammad Saif] and my ticket says [NAME Saif Mohammad]. Will the airline object?"}
+{"id": 181, "language": "hinglish", "style": "normal", "checked": false, "message": "principal [NAME Mishra] ji ke liye TC ka application, bachche ka naam [NAME Yuvraj]"}
+{"id": 182, "language": "english", "style": "normal", "checked": false, "message": "Python: r = requests.get(url, params={\"api_key\": \"[API_KEY a8de78e147e34500~~96cad93d78c3a30b]\"}) returns an empty list."}
+{"id": 183, "language": "english", "style": "normal", "checked": false, "message": "Does the Rajdhani stop at [PLACE Kota]?"}
+{"id": 184, "language": "hinglish", "style": "normal", "checked": false, "message": "mummy ke liye saree order ki thi, delivery [ADDRESS 8 Patel Chowk, Rajkot 360001] pe honi thi, ab tak nahi aayi, complaint karo"}
+{"id": 185, "language": "hinglish", "style": "normal", "checked": false, "message": "ye wala theek hai, bas last line badal do"}
+{"id": 186, "language": "english", "style": "normal", "checked": false, "message": "Log file excerpt: user=[NAME harini] ip=10.2.4.8 status=failed. Why does it repeat every minute?"}
+{"id": 187, "language": "english", "style": "normal", "checked": false, "message": "What happened at the [PLACE Dandi] March?"}
+{"id": 188, "language": "english", "style": "normal", "checked": false, "message": "My neighbour [NAME Nasreen] aunty sent sweets. Suggest a return gift under 500 rupees."}
+{"id": 189, "language": "hinglish", "style": "normal", "checked": false, "message": "didi [NAME Sangeeta] ki shaadi ka card banana hai, dulha [NAME Manish], 12 February"}
+{"id": 190, "language": "english", "style": "normal", "checked": false, "message": "A mail from [EMAIL lottery.claims@example.net] says I won. How do I check it?"}
+{"id": 191, "language": "english", "style": "normal", "checked": false, "message": "Explain this bank SMS: \"NEFT of Rs 12,500 to [NAME Sunita Devi] failed, IFSC [IFSC PUNB0183400]\"."}
+{"id": 192, "language": "english", "style": "normal", "checked": false, "message": "boto3 says InvalidAccessKeyId. aws_access_key_id=[API_KEY AKIACH335W~~H7ANLHQ7S4] is what I have in the file."}
+{"id": 193, "language": "english", "style": "normal", "checked": false, "message": "Prepare a quotation for Mr [NAME Lobo], painting of a 2 BHK, 38,000 rupees."}
+{"id": 194, "language": "english", "style": "normal", "checked": false, "message": "Turn these notes into minutes: [NAME Shweta] to send the budget, [NAME Imtiaz] to call the vendor, [NAME Lavanya] on leave till the 9th."}
+{"id": 195, "language": "english", "style": "misspelled", "checked": false, "message": "acount locked, pasword was [PASSWORD Sunshine_82], how to reset"}
+{"id": 196, "language": "english", "style": "normal", "checked": false, "message": "Write a WhatsApp status for my daughter [NAME Aadhya]'s first dance show."}
+{"id": 197, "language": "hinglish", "style": "normal", "checked": false, "message": "meri biwi [NAME Shalini] naraz hai, manane ka message do"}
+{"id": 198, "language": "english", "style": "normal", "checked": false, "message": "Write a product description for a steel water bottle, 750 ml."}
+{"id": 199, "language": "hinglish", "style": "normal", "checked": false, "message": "isko thoda chhota karo aur emoji hata do"}
+{"id": 200, "language": "hinglish", "style": "misspelled", "checked": false, "message": "kl barish hogi kya [PLACE Indore] me"}
+{"id": 201, "language": "hinglish", "style": "misspelled", "checked": false, "message": "[NAME Saurav] or [NAME Jyoti] ki anivrsry h"}
+{"id": 202, "language": "english", "style": "normal", "checked": false, "message": "What do I write on a wedding envelope for [NAME Nupur] and [NAME Dhruv]?"}
+{"id": 203, "language": "hinglish", "style": "normal", "checked": false, "message": "ye kahawat ka matlab batao: naach na jaane aangan tedha"}
+{"id": 204, "language": "english", "style": "normal", "checked": false, "message": "The nominee's Aadhaar is [AADHAAR 999967779101] and her PAN is [PAN DLAPM8852N]. Put both in a sentence."}
+{"id": 205, "language": "english", "style": "normal", "checked": false, "message": "Is it safe to send a photo of my Aadhaar [AADHAAR 9999 8985 9734] to the hotel before check-in?"}
+{"id": 206, "language": "hinglish", "style": "normal", "checked": false, "message": "bijli ka bill [NAME Kanta Prasad] ke naam se aata hai, mere naam karwana hai, kya process hai?"}
+{"id": 207, "language": "english", "style": "misspelled", "checked": false, "message": "how to mak good cofee at home withot machine"}
+{"id": 208, "language": "english", "style": "normal", "checked": false, "message": "How do I put [PASSWORD S3cur3Pa55] into a Kubernetes secret? It is the password for redis."}
+{"id": 209, "language": "english", "style": "normal", "checked": false, "message": "Write to the principal: my son [NAME Atharva Deshpande], roll number 27, needs to leave early on Friday."}
+{"id": 210, "language": "english", "style": "normal", "checked": false, "message": "What does \"Terms and Conditions Apply\" really mean for a customer?"}
+{"id": 211, "language": "english", "style": "normal", "checked": false, "message": "Refund the amount to [UPI vani.crafts@upi]. Rephrase it as a request."}
+{"id": 212, "language": "english", "style": "normal", "checked": false, "message": "Is this sentence correct? \"Please change the mobile number on my account from [PHONE 9845077312] to [PHONE 8088451290].\""}
+{"id": 213, "language": "hinglish", "style": "misspelled", "checked": false, "message": "mje englsh sikhni h, kha se strt kru"}
+{"id": 214, "language": "english", "style": "normal", "checked": false, "message": "[NAME Faisal Qureshi] from accounts says the invoice is missing a GST number. What do I reply?"}
+{"id": 215, "language": "hinglish", "style": "normal", "checked": false, "message": "hamare teacher [NAME Iqbal] sir retire ho rahe hai, do minute ka speech"}
+{"id": 216, "language": "hinglish", "style": "normal", "checked": false, "message": "loan ke documents: aadhaar [AADHAAR 9999 1017 0420], pan [PAN BSKPL3392R], account [OTHER 31877200456]. ek checklist banao"}
+{"id": 217, "language": "hinglish", "style": "normal", "checked": false, "message": "kirayedar [NAME Jitender] aur uski wife [NAME Babita] ka police verification kaise kare"}
+{"id": 218, "language": "hinglish", "style": "normal", "checked": false, "message": "makaan malik [NAME Chandrakant] uncle ko bolo ki geyser kharab hai, thoda tameez se likhna"}
+{"id": 219, "language": "hinglish", "style": "normal", "checked": false, "message": "[NAME Priyanka] ko birthday wish karna hai, do line ka pyara sa message likho"}
+{"id": 220, "language": "english", "style": "normal", "checked": false, "message": "Complaint to the housing society about water. I stay at [ADDRESS B-1204, Orchid Enclave, Thane West 400607]."}
+{"id": 221, "language": "hinglish", "style": "normal", "checked": false, "message": "cibil score kaise badhaye"}
+{"id": 222, "language": "hinglish", "style": "normal", "checked": false, "message": "[UPI sunil.kirana@ybl] pe 340 rupaye bhej diye par dukandaar keh raha hai aaya nahi"}
+{"id": 223, "language": "english", "style": "normal", "checked": false, "message": "UIDAI rejected my update for Aadhaar [AADHAAR 9999 4166 7131]. The name should read [NAME Md Rizwan Alam]. Write an appeal."}
+{"id": 224, "language": "hinglish", "style": "normal", "checked": false, "message": "aloo paratha ke saath kya sabzi achhi lagegi?"}
+{"id": 225, "language": "english", "style": "normal", "checked": false, "message": "What should I say to [NAME Rohit] if he asks for money again?"}
+{"id": 226, "language": "english", "style": "normal", "checked": false, "message": "Shift the delivery to [ADDRESS 56/2, 3rd Main, Basavanagudi, Bengaluru 560004], gate code is not needed. Write it politely."}
+{"id": 227, "language": "hinglish", "style": "odd spacing", "checked": false, "message": "[NAME Kishan]/[NAME Mohit]/[NAME Tarannum] teeno ko ek hi message bhejna hai , kal chhutti hai"}
+{"id": 228, "language": "english", "style": "odd spacing", "checked": false, "message": "Send it to [NAME Aparna]   ,  phone   [PHONE 98 456 10 372]"}
+{"id": 229, "language": "english", "style": "normal", "checked": false, "message": "Write the vote of thanks. The chief guest is retired judge [NAME Vasudha Nagaraj]."}
+{"id": 230, "language": "english", "style": "misspelled", "checked": false, "message": "my frend [NAME Shruthi] is geting maried, sugest a gift for hre"}
+{"id": 231, "language": "english", "style": "odd spacing", "checked": false, "message": "password:[PASSWORD Jhumka_1975]\nuser:[EMAIL front.desk@example.org]\nshift:night"}
+{"id": 232, "language": "english", "style": "normal", "checked": false, "message": "Write a short thank you note to Dr [NAME Kuriakose] for the surgery last week."}
+{"id": 233, "language": "english", "style": "normal", "checked": false, "message": "Write an apology from me to [NAME Swapnil], I forgot his housewarming."}
+{"id": 234, "language": "english", "style": "normal", "checked": false, "message": "The security guard, [NAME Bahadur], found my wallet. Write a letter of appreciation to his agency."}
+{"id": 235, "language": "english", "style": "normal", "checked": false, "message": "Give me a polite way to tell Mrs [NAME Subramaniam] that her dog barks all night."}
+{"id": 236, "language": "hinglish", "style": "normal", "checked": false, "message": "naye customer ka form bhar do: naam [NAME Kiran Bala], pata [ADDRESS Makan No 221, Gali 4, Model Colony, Karnal], phone [PHONE 94160 33871]"}
+{"id": 237, "language": "hinglish", "style": "normal", "checked": false, "message": "pados wale [NAME Banerjee] babu ko kaise bolu ki gaana dheere bajaye"}
+{"id": 238, "language": "hinglish", "style": "normal", "checked": false, "message": "[AADHAAR 9999 8010 5329] ye number card pe hai, pvc card kaise mangwau"}
+{"id": 239, "language": "english", "style": "normal", "checked": false, "message": "Plan a vegetarian dinner for eight with paneer and no onion."}
+{"id": 240, "language": "english", "style": "normal", "checked": false, "message": "Netflix keeps saying wrong password. I typed [PASSWORD Chai&Samosa4] for [EMAIL ritwik.b@example.com]. What now?"}
+{"id": 241, "language": "english", "style": "normal", "checked": false, "message": "My ex-colleague [NAME Rajdeep] keeps calling. Help me set a boundary in one message."}
+{"id": 242, "language": "english", "style": "normal", "checked": false, "message": "[NAME Sunidhi] says the server is down, [NAME Prateek] says it is only the VPN. Draft a neutral status update."}
+{"id": 243, "language": "english", "style": "normal", "checked": false, "message": "Slack bot stopped posting. token=[API_KEY xoxb-973125267465-2573489362~~596-Z5y7KWlpbTzumZ3mtWwnvQqD], channel is #orders."}
+{"id": 244, "language": "hinglish", "style": "misspelled", "checked": false, "message": "mra number [PHONE 8872105936] bnd ho gya h, kya kru"}
+{"id": 245, "language": "english", "style": "normal", "checked": false, "message": "I think [NAME Vikrant] took credit for my work. How do I bring it up with my manager?"}
+{"id": 246, "language": "english", "style": "normal", "checked": false, "message": "I am drafting a will. My wife [NAME Kamala] gets the house, my son [NAME Ashwin] gets the shop."}
+{"id": 247, "language": "english", "style": "normal", "checked": false, "message": "Write a LinkedIn message to [NAME Siddharth Menon], I met him at the fintech meetup."}
+{"id": 248, "language": "english", "style": "normal", "checked": false, "message": "Find the mistake in this address: [ADDRESS 14 Chowringhee Lane, Kolkata 70016]"}
+{"id": 249, "language": "english", "style": "normal", "checked": false, "message": "Cancel my gym membership. Member [NAME Ritika Malhotra], mobile [PHONE 8130942267], reason: moving to [PLACE Noida]."}
+{"id": 250, "language": "english", "style": "normal", "checked": false, "message": "Write directions for guests: get down at the temple stop, walk to [ADDRESS No 9, Agraharam Street, Kumbakonam]."}
+{"id": 251, "language": "english", "style": "odd spacing", "checked": false, "message": "Ship to :\n[NAME Roshni Dias]\n[ADDRESS 3 / 11 Hill Road\nBandra West\nMumbai 400050]\nMake a label."}
+{"id": 252, "language": "english", "style": "misspelled", "checked": false, "message": "my panc ard [PAN CUNPG5518H] has wrng date of brith"}
+{"id": 253, "language": "hinglish", "style": "normal", "checked": false, "message": "kaam wali [NAME Shanti] kal nahi aayegi, ghar walo ke liye note"}
+{"id": 254, "language": "english", "style": "normal", "checked": false, "message": "Send the receipt to [EMAIL ashok.verma77@example.com] and copy [EMAIL office@example.org]. Write one line for it."}
+{"id": 255, "language": "english", "style": "normal", "checked": false, "message": "Make a birthday poem for my mother-in-law, [NAME Pushpa]."}
+{"id": 256, "language": "hinglish", "style": "normal", "checked": false, "message": "holi ke rang kapdo se kaise hataye"}
+{"id": 257, "language": "english", "style": "normal", "checked": false, "message": "Explain the difference between RAM and storage to a ten year old."}
+{"id": 258, "language": "english", "style": "misspelled", "checked": false, "message": "can u chek if this IFSC is rite [IFSC CNRB0002614]"}
+{"id": 259, "language": "english", "style": "normal", "checked": false, "message": "My tenant [NAME Deepak Rawat] has stopped answering. His number is [PHONE 97180 26634]. What are my legal options?"}
+{"id": 260, "language": "hinglish", "style": "normal", "checked": false, "message": "instagram hack ho gaya, purana password [PASSWORD Rani#lovely99] tha, ab kya karu"}
+{"id": 261, "language": "english", "style": "normal", "checked": false, "message": "Our babysitter [NAME Rosy] wants a raise. How much is fair in [PLACE Gurugram]?"}
+{"id": 262, "language": "hinglish", "style": "normal", "checked": false, "message": "tuition teacher [NAME Mithilesh] sir ki fees badhane wali baat ka jawab likho"}
+{"id": 263, "language": "english", "style": "normal", "checked": false, "message": "Turn this into a formal notice: flat sold by [NAME Ramola Chatterji] to [NAME Debjit Kundu] for 62 lakh."}
+{"id": 264, "language": "english", "style": "normal", "checked": false, "message": "Old password: [PASSWORD monsoon2019] New password: [PASSWORD Monsoon!2026] Is the new one good enough?"}
+{"id": 265, "language": "english", "style": "normal", "checked": false, "message": "Our maid [NAME Parvati] will be away for a month, ask in the building group for a replacement."}
+{"id": 266, "language": "english", "style": "normal", "checked": false, "message": "Which is healthier, ghee or olive oil?"}
+{"id": 267, "language": "hinglish", "style": "normal", "checked": false, "message": "hamare yahan ka plumber [NAME Raju], number [PHONE 9576620314], group me share karne ke liye message"}
+{"id": 268, "language": "hinglish", "style": "normal", "checked": false, "message": "PAN [PAN EJYPD2280C] aur aadhaar [AADHAAR 999943144472] link hai ya nahi kaise check kare"}
+{"id": 269, "language": "hinglish", "style": "normal", "checked": false, "message": "train ka waiting ticket confirm hoga kya, WL 23 hai"}
+{"id": 270, "language": "hinglish", "style": "normal", "checked": false, "message": "account ka naam [NAME Phoolwati], IFSC [IFSC SBIN0011583], cheque bounce kyu hua?"}
+{"id": 271, "language": "hinglish", "style": "odd spacing", "checked": false, "message": "kal   subah   6   baje   uthana   hai   ,   alarm   ka   message"}
+{"id": 272, "language": "english", "style": "misspelled", "checked": false, "message": "pls wriet a mail to [NAME Abhishek], i wil not com to ofice tomorow"}
+{"id": 273, "language": "english", "style": "normal", "checked": false, "message": "Is it risky to print my UPI ID [UPI 9620558137@ybl] on a visiting card?"}
+{"id": 274, "language": "english", "style": "normal", "checked": false, "message": "What rhymes with [NAME Kabir]? It is for a lullaby."}
+{"id": 275, "language": "english", "style": "normal", "checked": false, "message": "I run a bakery. A regular, Mrs [NAME Eapen], wants an eggless plum cake. Any recipe?"}
+{"id": 276, "language": "hinglish", "style": "normal", "checked": false, "message": "gaadi [NAME Balwinder] ke naam pe hai aur chalaan mere number [PHONE 9780036451] pe aa raha hai"}
+{"id": 277, "language": "english", "style": "normal", "checked": false, "message": "Our maps stopped loading after the billing change, key=[API_KEY AIzaIMPOVJSY2NR4QVU~~Oa_at34yQLRz1D6RnSyc] in the script tag."}
+{"id": 278, "language": "english", "style": "normal", "checked": false, "message": "Text me the code on [PHONE 62014 83957]. Say this in formal English."}
+{"id": 279, "language": "hinglish", "style": "normal", "checked": false, "message": "main [PLACE Patna] se hu aur [PLACE delhi] me job dhund raha hu, cv me kya likhu"}
+{"id": 280, "language": "english", "style": "normal", "checked": false, "message": "I am writing a eulogy for my grandfather, [NAME Raghunandan Prasad Sinha]. He was a railway guard and loved crosswords."}
+{"id": 281, "language": "english", "style": "normal", "checked": false, "message": "How do I load this in pandas?\nid,name,city\n1,[NAME Arunima Das],[PLACE Silchar]\n2,[NAME Kunal Rastogi],[PLACE Agra]"}
+{"id": 282, "language": "hinglish", "style": "normal", "checked": false, "message": "sarpanch [NAME Dhaniram Meena] ke naam ek application, hamare gaon me nal nahi hai"}
+{"id": 283, "language": "english", "style": "normal", "checked": false, "message": "Make a certificate text: this is to certify that [NAME Bhuvaneshwari R] completed the first aid course."}
+{"id": 284, "language": "hinglish", "style": "misspelled", "checked": false, "message": "[NAME Rukmini] mausi ki tabyt kharab h, get wel sn msg"}
+{"id": 285, "language": "english", "style": "normal", "checked": false, "message": "What is the best way to remove turmeric stains from a white shirt?"}
+{"id": 286, "language": "hinglish", "style": "normal", "checked": false, "message": "papa ke dost [NAME Anwar] chacha hospital me hai, haal poochne ka message"}
+{"id": 287, "language": "hinglish", "style": "normal", "checked": false, "message": "ghar pe AC ki service kaise kare"}
+{"id": 288, "language": "english", "style": "normal", "checked": false, "message": "School circular: annual day will be anchored by [NAME Vihaan Shetty] of 8C and [NAME Mehak Arora] of 9A."}
+{"id": 289, "language": "english", "style": "normal", "checked": false, "message": "Five lines for the wedding card of [NAME Nikhil] and [NAME Aishwarya], please. The date is in December."}
+{"id": 290, "language": "hinglish", "style": "normal", "checked": false, "message": "kal [NAME Neha] ke ghar jaana hai, kya gift le jaun?"}

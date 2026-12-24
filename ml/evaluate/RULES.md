@@ -57,3 +57,20 @@ passwords or most API keys.
 They are taken from MaskMitra's leaks in a fixed order: passwords and API keys, then Aadhaar and PAN, then
 UPI, IFSC, phone and email, then addresses and names. Completely visible items come before partly visible
 ones. Each different cause is listed once.
+
+# The second exam
+
+Written on 25 December 2026, **before the new training**. Again, the Git history shows the order.
+
+The first exam showed that the name model knew too few names, so the training gets many more. After that,
+the first exam is not fair any more: its mistakes are known. It may be used for practice from now on.
+
+- The 290 new messages are in `data/exam_2.jsonl`. The marks and the counting stay the same.
+- **Names are as people have them.** Common ones are allowed, even if the training has them, because real
+  users have common names too. The recall for names of which the training had no word is reported by itself.
+- The new names for the training are not chosen by looking at these messages.
+- No sentence pattern of the training is used again, neither of the old training nor of the new one.
+- Four systems take it: MaskMitra with the old name model, MaskMitra with the new one, and Presidio with
+  and without its Indian rules.
+- The training is finished before the exam is run. Whatever it shows, the model is not changed because of it.
+- The same AI assistant as before wrote the messages, and no person has checked the marks.
